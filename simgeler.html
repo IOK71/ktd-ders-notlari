@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simgeler ve Kısaltmalar · Kısmi Türevli Denklemler</title>
+<meta name="claude:search" content="Kısmi Türevli Denklemler ders notlarının etkileşimli web sürümü: bölüm bölüm kayan sayfalar, MathJax ile denklemler, kaydırıcılı ve sürüklenebilir grafikler, tıklayınca açılan örnek ve alıştırma çözümleri. Çevrim içi ders kitabı, KTD, PDE textbook.">
+<link rel="stylesheet" href="assets/ktd.css">
+<link rel="stylesheet" href="assets/jsxgraph.css">
+<script src="assets/mathjax-ayar.js"></script>
+<script defer src="assets/mathjax/tex-chtml.js"></script>
+<script defer src="assets/jsxgraphcore.js"></script>
+<script defer src="assets/etkilesim.js"></script>
+<script defer src="assets/ktd.js"></script>
+
+</head>
+<body data-sayfa="simgeler">
+<div id="ilerleme"></div>
+<header class="ust">
+  <button id="menu-dugme" aria-label="İçindekiler">☰</button>
+  <a class="ust-baslik" href="index.html">Kısmi Türevli Denklemler</a>
+  <span class="ust-alt">Ders Notları · I. ve II. Dönem</span>
+  <span class="ust-arac">
+    <button id="cozum-ac" title="Sayfadaki bütün çözümleri aç/kapat">Çözümleri aç</button>
+  </span>
+</header>
+<nav id="yan" aria-label="İçindekiler"><div class="yan-ic"><a class="yan-kapak" href="index.html">Kapak ve Önsöz</a><div class="yan-donem">I. Dönem</div><ol class="yan-bolumler"><li class=""><a href="bolum01.html"><span class="bno">1</span> Temel Kavramlar ve KTD’lerin Oluşumu</a></li><li class=""><a href="bolum02.html"><span class="bno">2</span> Birinci Basamaktan Lineer ve Yarı Lineer Denklemler</a></li><li class=""><a href="bolum03.html"><span class="bno">3</span> Birinci Basamaktan Lineer Olmayan Denklemler</a></li><li class=""><a href="bolum04.html"><span class="bno">4</span> Yüksek Basamaktan Lineer Denklemler</a></li></ol><div class="yan-donem">II. Dönem</div><ol class="yan-bolumler"><li class=""><a href="bolum05.html"><span class="bno">5</span> Değişken Katsayılı Denklemler ve Sınıflandırma</a></li><li class=""><a href="bolum06.html"><span class="bno">6</span> Dalga Denklemi</a></li><li class=""><a href="bolum07.html"><span class="bno">7</span> Isı Denklemi</a></li><li class=""><a href="bolum08.html"><span class="bno">8</span> Laplace Denklemi</a></li></ol><div class="yan-donem">Ek</div><ul class="yan-ek"><li class="aktif"><a href="simgeler.html">Simgeler ve Kısaltmalar</a></li><li class=""><a href="kaynakca.html">Kaynakça</a></li><li class=""><a href="dizin.html">Dizin</a></li></ul></div></nav>
+<main id="icerik">
+<div class="bolum-ust"><h1>Simgeler ve Kısaltmalar</h1></div><div class="simgeler"><h3 id="alt-kisaltmalar">Kısaltmalar</h3>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">KTD</td>
+<td style="text-align: left;">Kısmi türevli denklem</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ADD</td>
+<td style="text-align: left;">Adi diferansiyel denklem</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bkz.</td>
+<td style="text-align: left;">Bakınız</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alt-degiskenler-ve-turevler">Değişkenler ve türevler</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Simge</th>
+<th style="text-align: left;">Anlamı</th>
+<th style="text-align: right;">İlk geçtiği yer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x,\,y,\,t\)</span></td>
+<td style="text-align: left;">Bağımsız değişkenler (<span class="math inline">\(t\)</span> genellikle zaman)</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(u,\ z\)</span></td>
+<td style="text-align: left;">Bağımlı değişken (aranan fonksiyon); iki değişkenli durumda <span class="math inline">\(z=z(x,y)\)</span></td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(u_x,\ \frac{\partial u}{\partial x}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u\)</span>’nun <span class="math inline">\(x\)</span>’e göre kısmi türevi</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(u_{xy},\ \frac{\partial^2 u}{\partial x\,\partial y}\)</span></td>
+<td style="text-align: left;">Önce <span class="math inline">\(x\)</span>’e, sonra <span class="math inline">\(y\)</span>’ye göre ikinci kısmi türev</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p,\ q\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(p=z_x,\ q=z_y\)</span> (Monge gösterimi)</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(r,\ s,\ t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(r=z_{xx},\ s=z_{xy},\ t=z_{yy}\)</span> (Monge gösterimi)</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\frac{\partial(u,v)}{\partial(x,y)}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u,v\)</span> fonksiyonlarının <span class="math inline">\(x,y\)</span>’ye göre Jacobi determinantı</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\nabla u\)</span></td>
+<td style="text-align: left;">Gradyan: <span class="math inline">\((u_x,u_y)\)</span> ya da <span class="math inline">\((u_x,u_y,u_z)\)</span></td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Delta u\)</span></td>
+<td style="text-align: left;">Laplace operatörü: <span class="math inline">\(u_{xx}+u_{yy}\,(+u_{zz})\)</span></td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L[u]\)</span></td>
+<td style="text-align: left;">Lineer diferansiyel operatörün <span class="math inline">\(u\)</span>’ya uygulanışı</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P,\,Q,\,R\)</span></td>
+<td style="text-align: left;">Lagrange denkleminin katsayıları: <span class="math inline">\(Pp+Qq=R\)</span></td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\xi,\ \eta\)</span></td>
+<td style="text-align: left;">Karakteristik (yeni) değişkenler</td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">İntegrasyon çarpanı ya da Lagrange çarpanları</td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(u_1,\ u_2\)</span></td>
+<td style="text-align: left;">Karakteristik sistemin bağımsız ilk integralleri</td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Gamma\)</span></td>
+<td style="text-align: left;">Cauchy probleminde başlangıç eğrisi</td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">Cauchy probleminde enine kesme determinantı: <span class="math inline">\(J=x&#39;Q-y&#39;P\)</span></td>
+<td style="text-align: right;">Bölüm 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alt-denklemler-operatorler-ve-donusumler">Denklemler, operatörler ve dönüşümler</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Simge</th>
+<th style="text-align: left;">Anlamı</th>
+<th style="text-align: right;">İlk geçtiği yer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F(x,y,z,p,q)\)</span></td>
+<td style="text-align: left;">Birinci basamaktan genel (lineer olmayan) denklem</td>
+<td style="text-align: right;">Bölüm 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\([F,G]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F\)</span> ile <span class="math inline">\(G\)</span>’nin kroşesi (Jacobi parantezi; bağdaşabilirlik koşulunda)</td>
+<td style="text-align: right;">Bölüm 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p_1,\ q_1\)</span></td>
+<td style="text-align: left;">Dönüşümden sonra yeni değişkenlere göre kısmi türevler</td>
+<td style="text-align: right;">Bölüm 3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(D_x,\ D_y\)</span></td>
+<td style="text-align: left;">Kısmi türev operatörleri: <span class="math inline">\(D_x=\partial/\partial x\)</span>, <span class="math inline">\(D_y=\partial/\partial y\)</span></td>
+<td style="text-align: right;">Bölüm 4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F(D_x,D_y)\)</span></td>
+<td style="text-align: left;">Sabit katsayılı lineer diferansiyel operatör (operatör polinomu)</td>
+<td style="text-align: right;">Bölüm 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A,\ B,\ C\)</span></td>
+<td style="text-align: left;">İkinci basamaktan denklemde <span class="math inline">\(u_{xx},\,u_{xy},\,u_{yy}\)</span> katsayıları</td>
+<td style="text-align: right;">Bölüm 5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;">Diskriminant: <span class="math inline">\(\Delta=B^2-4AC\)</span> (tip belirleme; <span class="math inline">\(\Delta u\)</span> ile karıştırılmamalı)</td>
+<td style="text-align: right;">Bölüm 5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(A^*,\ B^*,\ C^*\)</span></td>
+<td style="text-align: left;">Değişken değiştirmeden sonraki yeni katsayılar</td>
+<td style="text-align: right;">Bölüm 5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">Dalga hızı: <span class="math inline">\(c=\sqrt{T/\rho}\)</span> (<span class="math inline">\(T\)</span> gerilme, <span class="math inline">\(\rho\)</span> birim uzunluğun kütlesi)</td>
+<td style="text-align: right;">Bölüm 6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f,\ g\)</span></td>
+<td style="text-align: left;">Başlangıç verileri: <span class="math inline">\(u(x,0)=f(x)\)</span>, <span class="math inline">\(u_t(x,0)=g(x)\)</span></td>
+<td style="text-align: right;">Bölüm 6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Delta\)</span></td>
+<td style="text-align: left;">Bölüm 6’da: bir noktanın karakteristik üçgeni</td>
+<td style="text-align: right;">Bölüm 6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\lambda_n,\ X_n\)</span></td>
+<td style="text-align: left;">Özdeğerler ve özfonksiyonlar</td>
+<td style="text-align: right;">Bölüm 6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(A_n,\ B_n\)</span></td>
+<td style="text-align: left;">Fourier serisi katsayıları</td>
+<td style="text-align: right;">Bölüm 6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">Difüzyon (ısı yayılma) sabiti: <span class="math inline">\(k=\kappa/(\sigma\rho)\)</span></td>
+<td style="text-align: right;">Bölüm 7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(q,\ \kappa\)</span></td>
+<td style="text-align: left;">Isı akısı ve ısı iletkenlik katsayısı: <span class="math inline">\(q=-\kappa u_x\)</span></td>
+<td style="text-align: right;">Bölüm 7</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(v(x)\)</span></td>
+<td style="text-align: left;">Kararlı durum çözümü</td>
+<td style="text-align: right;">Bölüm 7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\partial u/\partial n\)</span></td>
+<td style="text-align: left;">Dış normal doğrultusundaki türev</td>
+<td style="text-align: right;">Bölüm 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(r,\ \theta\)</span></td>
+<td style="text-align: left;">Kutupsal koordinatlar: <span class="math inline">\(x=r\cos\theta\)</span>, <span class="math inline">\(y=r\sin\theta\)</span></td>
+<td style="text-align: right;">Bölüm 8</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">Poisson çekirdeği</td>
+<td style="text-align: right;">Bölüm 8</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alt-kumeler-ve-fonksiyon-siniflari">Kümeler ve fonksiyon sınıfları</h3>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mathbb{R},\ \mathbb{R}^n\)</span></td>
+<td style="text-align: left;">Reel sayılar, <span class="math inline">\(n\)</span> boyutlu reel uzay</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\Omega\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathbb{R}^n\)</span>’de açık bölge (denklemin tanımlı olduğu küme)</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C^k(\Omega)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Omega\)</span>’da <span class="math inline">\(k\)</span>. basamağa kadar sürekli kısmi türevleri olan fonksiyonlar</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f,\,g,\,h,\,\phi\)</span></td>
+<td style="text-align: left;">Keyfi (türevlenebilir) fonksiyonlar</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(a,\,b,\,c\)</span></td>
+<td style="text-align: left;">Keyfi sabitler (parametreler)</td>
+<td style="text-align: right;">Bölüm 1</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alt-zorluk-duzeyleri">Zorluk düzeyleri</h3>
+<table>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Temel: tanımın veya yöntemin doğrudan uygulanması</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Orta: birkaç adımlı hesap ya da yöntem seçimi gerektirir</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">İleri: genelleme, kanıt ya da birden çok fikrin birleşimi</td>
+</tr>
+</tbody>
+</table>
+</div>
+<nav class="sayfa-gecis"></nav>
+<footer class="alt">Prof. Dr. İ. Onur Kıymaz · Kırşehir Ahi Evran Üniversitesi · 2026</footer>
+</main>
+</body>
+</html>

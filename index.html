@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapak · Kısmi Türevli Denklemler</title>
+<meta name="claude:search" content="Kısmi Türevli Denklemler ders notlarının etkileşimli web sürümü: bölüm bölüm kayan sayfalar, MathJax ile denklemler, kaydırıcılı ve sürüklenebilir grafikler, tıklayınca açılan örnek ve alıştırma çözümleri. Çevrim içi ders kitabı, KTD, PDE textbook.">
+<link rel="stylesheet" href="assets/ktd.css">
+<link rel="stylesheet" href="assets/jsxgraph.css">
+<script src="assets/mathjax-ayar.js"></script>
+<script defer src="assets/mathjax/tex-chtml.js"></script>
+<script defer src="assets/jsxgraphcore.js"></script>
+<script defer src="assets/etkilesim.js"></script>
+<script defer src="assets/ktd.js"></script>
+
+</head>
+<body data-sayfa="index">
+<div id="ilerleme"></div>
+<header class="ust">
+  <button id="menu-dugme" aria-label="İçindekiler">☰</button>
+  <a class="ust-baslik" href="index.html">Kısmi Türevli Denklemler</a>
+  <span class="ust-alt">Ders Notları · I. ve II. Dönem</span>
+  <span class="ust-arac">
+    <button id="cozum-ac" title="Sayfadaki bütün çözümleri aç/kapat">Çözümleri aç</button>
+  </span>
+</header>
+<nav id="yan" aria-label="İçindekiler"><div class="yan-ic"><a class="yan-kapak aktif" href="index.html">Kapak ve Önsöz</a><div class="yan-donem">I. Dönem</div><ol class="yan-bolumler"><li class=""><a href="bolum01.html"><span class="bno">1</span> Temel Kavramlar ve KTD’lerin Oluşumu</a></li><li class=""><a href="bolum02.html"><span class="bno">2</span> Birinci Basamaktan Lineer ve Yarı Lineer Denklemler</a></li><li class=""><a href="bolum03.html"><span class="bno">3</span> Birinci Basamaktan Lineer Olmayan Denklemler</a></li><li class=""><a href="bolum04.html"><span class="bno">4</span> Yüksek Basamaktan Lineer Denklemler</a></li></ol><div class="yan-donem">II. Dönem</div><ol class="yan-bolumler"><li class=""><a href="bolum05.html"><span class="bno">5</span> Değişken Katsayılı Denklemler ve Sınıflandırma</a></li><li class=""><a href="bolum06.html"><span class="bno">6</span> Dalga Denklemi</a></li><li class=""><a href="bolum07.html"><span class="bno">7</span> Isı Denklemi</a></li><li class=""><a href="bolum08.html"><span class="bno">8</span> Laplace Denklemi</a></li></ol><div class="yan-donem">Ek</div><ul class="yan-ek"><li class=""><a href="simgeler.html">Simgeler ve Kısaltmalar</a></li><li class=""><a href="kaynakca.html">Kaynakça</a></li><li class=""><a href="dizin.html">Dizin</a></li></ul></div></nav>
+<main id="icerik">
+
+<section class="kapak">
+  <div class="kapak-yazi">
+    <h1>Kısmi Türevli Denklemler</h1>
+    <div class="kapak-alt">Ders Notları · I. ve II. Dönem</div>
+    <div class="kapak-cizgi"></div>
+    <div class="kapak-hedef">Lisans Matematik Öğrencileri İçin</div>
+    <div class="kapak-yazar">Prof. Dr. İ. Onur Kıymaz<br><span>Kırşehir Ahi Evran Üniversitesi<br>Fen Edebiyat Fakültesi, Matematik Bölümü</span></div>
+  </div>
+  <img class="kapak-resim" src="sekiller/sekil-bd2f784dff62.png" alt="">
+</section>
+<section class="kartlar"><div class="kart-donem"><h3>I. Dönem</h3><ol><li><a href="bolum01.html"><span class="bno">1</span>Temel Kavramlar ve KTD’lerin Oluşumu</a></li><li><a href="bolum02.html"><span class="bno">2</span>Birinci Basamaktan Lineer ve Yarı Lineer Denklemler</a></li><li><a href="bolum03.html"><span class="bno">3</span>Birinci Basamaktan Lineer Olmayan Denklemler</a></li><li><a href="bolum04.html"><span class="bno">4</span>Yüksek Basamaktan Lineer Denklemler</a></li></ol></div><div class="kart-donem"><h3>II. Dönem</h3><ol><li><a href="bolum05.html"><span class="bno">5</span>Değişken Katsayılı Denklemler ve Sınıflandırma</a></li><li><a href="bolum06.html"><span class="bno">6</span>Dalga Denklemi</a></li><li><a href="bolum07.html"><span class="bno">7</span>Isı Denklemi</a></li><li><a href="bolum08.html"><span class="bno">8</span>Laplace Denklemi</a></li></ol></div></section>
+<section class="onsoz"><h2 id="onsoz">Önsöz</h2><p>Bu notlar, iki dönemlik bir lisans dersi olan <em>Kısmi Türevli Denklemler</em> için yıllar içinde biriken el yazısı ders notlarının yeniden düzenlenmiş hâlidir. Amaç, matematik bölümü öğrencilerinin derste anlatılanları kendi başına da takip edebileceği, sade ama eksiksiz bir metin sunmaktır.</p>
+<p>Kitap iki dönemlik içerik olarak düzenlenmiştir. <strong>I. Dönem</strong> (Bölüm 1–4) birinci basamaktan denklemleri ve sabit katsayılı yüksek basamaktan lineer denklemleri; <strong>II. Dönem</strong> (Bölüm 5–8) ise ikinci basamaktan denklemlerin sınıflandırılmasını ve matematiksel fiziğin üç temel denklemini (dalga, ısı ve Laplace denklemleri) ele alır.</p>
+<p>Her bölüm aynı düzende ilerler:</p>
+<ul>
+<li><p>Bölüm başında <em>hedefler</em> ve o bölümde gerekecek önceki bilgileri özetleyen kısa bir <em>ön bilgi hatırlatması</em> yer alır.</p></li>
+<li><p>Konu anlatımı, renkli kutularla desteklenir:</p></li>
+</ul>
+<div class="ortala"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Kutu</strong></th>
+<th style="text-align: left;">İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong><span>Tanım</span></strong></td>
+<td style="text-align: left;">Kavramın kesin tanımı</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span>Teorem</span></strong></td>
+<td style="text-align: left;">Kanıtlanan veya kullanılan önemli sonuçlar</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span>Yöntem</span></strong></td>
+<td style="text-align: left;">Adım adım uygulanacak işlem sırası</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span>Örnek</span></strong></td>
+<td style="text-align: left;">Tam çözümlü örnek (<span><span class="math inline">\(\blacktriangleleft\)</span></span> çözümün bittiğini gösterir)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span>Dikkat</span></strong></td>
+<td style="text-align: left;">Sık yapılan hatalar ve ince noktalar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span>Not</span></strong></td>
+<td style="text-align: left;">Terminoloji, tarihçe, ileri bölümlere bağlantı</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong><span>Hatırlatma</span></strong></td>
+<td style="text-align: left;">Önceki derslerden gereken bilgiler</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li><p>Bölüm sonundaki <em>alıştırmalar</em> üç zorluk düzeyine ayrılmıştır: ★ Temel ★★ Orta ★★★ İleri. Bu web sürümünde her alıştırmanın cevabı ve adım adım çözümü, alıştırmanın altında tıklayınca açılır.</p></li>
+<li><p>Her bölüm, konuyu iyi anlatan seçilmiş web sayfaları ve video bağlantılarıyla biter.</p></li>
+</ul>
+<p>Kitabın başında içindekiler, listeler ve simgeler; sonunda cevap anahtarı, kaynakça [<a href="kaynakca.html#sneddon">1</a>, <a href="kaynakca.html#strauss">2</a>, <a href="kaynakca.html#haberman">4</a>, <a href="kaynakca.html#zachmanoglou">5</a>] ve dizin bulunur.</p>
+<div class="flushright">
+<p>Prof. Dr. İ. Onur Kıymaz<br />
+2026</p>
+</div>
+
+<div class="kutu notkutusu"><div class="kutu-baslik">Web sürümünü kullanma</div><div class="kutu-govde">
+<ul><li>Soldaki içindekiler menüsü bölümler ve kısımlar arasında gezinmeyi sağlar; telefonda ☰ düğmesiyle açılır.</li>
+<li>Örneklerin çözümleri, alıştırmaların cevapları ve adım adım çözümleri başlıklarına tıklayınca açılır. Üst çubuktaki <em>Çözümleri aç</em> düğmesi sayfadaki hepsini birden açar.</li>
+<li>“Etkileşimli” kutulardaki grafiklerde kaydırıcıları oynatabilir, noktaları sürükleyebilirsiniz. Grafiği kaydırmak için iki parmak (ya da fare), yakınlaştırmak için Shift + fare tekerleği kullanılır.</li>
+<li>Denklem, teorem ve şekil numaraları tıklanabilir bağlantılardır ve basılı kitaptakiyle aynıdır.</li></ul></div></div>
+</section>
+<nav class="sayfa-gecis"><a class="sonraki" href="bolum01.html">Bölüm 1: Temel Kavramlar ve KTD’lerin Oluşumu →</a></nav>
+<footer class="alt">Prof. Dr. İ. Onur Kıymaz · Kırşehir Ahi Evran Üniversitesi · 2026</footer>
+</main>
+</body>
+</html>
