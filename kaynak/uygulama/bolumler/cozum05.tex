@@ -1,0 +1,734 @@
+\chapter{Değişken Katsayılı Denklemler ve Sınıflandırma}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Doğrudan çözülebilen tipler: integralleme, $v=u_x$ ya da $v=u_y$
+        dönüşümü, parametreli ADD (Kısım~\dn{sec:ozeltip5}).
+  \item Euler--Poisson--Darboux denklemi ve genelleştirilmesi
+        (Kısım~\dn{sec:epd}, Örnek~\dn{orn:epdgenel}); Euler tipi
+        denklemler, $x=e^\xi$, $y=e^\eta$ (Kısım~\dn{sec:euler}).
+  \item Diskriminant $\Delta=B^2-4AC$ ve tip (Tanım~\dn{tan:tip});
+        dönüşüm formülleri ve \dneq{eq:diskdonusum}.
+  \item Karakteristik denklem \dneq{eq:karakteristik2}; hiperbolik, parabolik,
+        eliptik kanonik formlar (Kısım~\dn{sec:kanonik}).
+  \item Birinci basamaktan türevleri yok eden $u=v\,e^{a\xi+b\eta}$ dönüşümü
+        (Kısım~\dn{sec:basitlestirme}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{Doğrudan çözülebilen tipler}
+
+\begin{soru}{1}
+$u_{xy}=x^2y$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Denklemde tek bir ikinci türev var; iki kez integral alacağız
+(Kısım~\dn{sec:ozeltip5}, I.~tip).
+
+\adim{$y$'ye göre integral} $u_{xy}=(u_x)_y$ olduğundan, $x$ sabit tutularak
+\[
+  u_x=\frac{x^2y^2}{2}+h(x).
+\]
+İntegral ``sabiti'' $y$'ye bağlı olamaz ama $x$'in keyfi bir fonksiyonu
+olabilir.
+
+\adim{$x$'e göre integral} $y$ sabit tutularak
+\[
+  u=\frac{x^3y^2}{6}+\int h(x)\,dx+g(y).
+\]
+$f(x)=\int h(x)\,dx$ de keyfi bir fonksiyondur.
+
+\saglama $u_x=\tfrac12x^2y^2+f'(x)$ ve $u_{xy}=x^2y$.
+
+\begin{sonuc}
+$u(x,y)=\dfrac16\,x^3y^2+f(x)+g(y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$x\,u_{xx}=2y$ denkleminin ($x>0$) genel çözümünü bulunuz.
+\end{soru}
+
+\cozum $x>0$ olduğundan $x$'e bölebiliriz: $u_{xx}=2y/x$. Yalnız $x$'e göre
+türev var; $y$ parametre gibi davranır.
+
+\adim{Birinci integral}
+\[
+  u_x=2y\int\frac{dx}{x}=2y\ln x+f(y).
+\]
+
+\adim{İkinci integral} $\int\ln x\,dx=x\ln x-x$ (kısmi integrasyon) olduğundan
+\[
+  u=2y\,(x\ln x-x)+x\,f(y)+g(y).
+\]
+
+\saglama $u_x=2y(\ln x+1-1)+f(y)=2y\ln x+f(y)$ ve $u_{xx}=2y/x$, yani
+$x\,u_{xx}=2y$.
+
+\begin{notkutusu}
+$-2xy$ terimi $x\,f(y)$ terimine katılabilir ($f(y)-2y$ yine keyfi bir
+fonksiyondur). Bu yüzden genel çözüm kısaca
+$u=2xy\ln x+x\,f(y)+g(y)$ biçiminde de yazılabilir.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,y)=2y\,(x\ln x-x)+x\,f(y)+g(y)$ \;(eşdeğer olarak
+$u=2xy\ln x+x\,f(y)+g(y)$), \;$x>0$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xy}+u_x=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Bir ikinci ve bir birinci türev var: Kısım~\dn{sec:ozeltip5}'deki
+II.~tip.
+
+\adim{$v=u_x$ dönüşümü} $u_{xy}=v_y$ olduğundan denklem
+\[
+  v_y+v=0
+\]
+olur. Bu, $x$'in parametre olduğu birinci basamaktan bir ADD'dir.
+
+\adim{ADD'nin çözümü} $\dfrac{dv}{v}=-dy$ ile
+\[
+  v=f(x)\,e^{-y}.
+\]
+
+\adim{$u$'ya dönüş} $u_x=f(x)\,e^{-y}$ eşitliğinin $x$'e göre integrali
+\[
+  u=e^{-y}\int f(x)\,dx+g(y)=e^{-y}F(x)+g(y).
+\]
+
+\saglama $u_x=e^{-y}F'(x)$, $u_{xy}=-e^{-y}F'(x)$ ve $u_{xy}+u_x=0$.
+
+\begin{sonuc}
+$u(x,y)=e^{-y}F(x)+g(y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}-u_x=e^{x+y}$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Yalnız $x$'e göre türevler var: $y$'yi parametre sayıp sabit katsayılı
+ikinci basamaktan bir ADD gibi çözeceğiz (Kısım~\dn{sec:ozeltip5}, IV.~tip).
+
+\adim{Homojen kısım} Karakteristik denklem $m^2-m=0$, kökler $m=0$ ve $m=1$:
+\[
+  u_h=f(y)+g(y)\,e^{x}.
+\]
+
+\adim{Özel çözümün biçimi} Sağ taraf $e^{x}\cdot e^{y}$'dir. $x$'e göre
+bakıldığında $e^{x}$, homojen çözümün içindedir ($m=1$ kök). ADD'lerdeki
+rezonans kuralına göre bir $x$ çarpanı ekleriz:
+\[
+  u_p=A\,x\,e^{x+y}.
+\]
+
+\adim{Katsayı} $(u_p)_x=A(1+x)e^{x+y}$ ve $(u_p)_{xx}=A(2+x)e^{x+y}$
+olduğundan
+\[
+  (u_p)_{xx}-(u_p)_x=A\,e^{x+y}=e^{x+y}\quad\Longrightarrow\quad A=1 .
+\]
+
+\adim{Genel çözüm}
+\[
+  u(x,y)=f(y)+g(y)\,e^{x}+x\,e^{x+y}.
+\]
+
+\begin{notkutusu}[Başka bir yol]
+$v=u_x$ ile denklem $v_x-v=e^{x+y}$ olur. İntegrasyon çarpanı $e^{-x}$:
+$(e^{-x}v)_x=e^{y}$, buradan $v=(x\,e^{y}+h(y))\,e^{x}$. Bir kez daha $x$'e
+göre integral alınırsa
+\[
+  u=(x-1)\,e^{x+y}+h(y)\,e^{x}+f(y)
+\]
+bulunur. $-e^{x+y}$ terimi $g(y)e^{x}$ terimine katılırsa aynı sonuç çıkar.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,y)=f(y)+g(y)\,e^{x}+x\,e^{x+y}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}+y^2u=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Yine yalnız $x$'e göre türevler var; $y$ parametredir.
+
+\adim{Karakteristik denklem} Sabit bir $y$ için $u''+y^2u=0$ ADD'sinin
+karakteristik denklemi
+\[
+  m^2+y^2=0\quad\Longrightarrow\quad m=\pm\,iy .
+\]
+
+\adim{Genel çözüm} Karmaşık eşlenik kökler $\pm iy$ için reel çözümler
+$\cos(xy)$ ve $\sin(xy)$'dir. Sabitler yerine $y$'nin keyfi fonksiyonları
+gelir:
+\[
+  u(x,y)=f(y)\cos(xy)+g(y)\sin(xy).
+\]
+
+\saglama $u_{xx}=-y^2f(y)\cos(xy)-y^2g(y)\sin(xy)=-y^2u$.
+
+\begin{notkutusu}[$y=0$ doğrusu]
+$y=0$ için denklem $u_{xx}=0$ olur ve çözüm $a+bx$ biçimindedir. Yukarıdaki
+formül $y=0$'da yalnızca $f(0)$ sabitini verir; çünkü $\sin(xy)$ orada
+özdeş olarak sıfırdır. İki kök $y=0$'da çakışır (çift kök $m=0$). Bütün
+düzlemde geçerli bir yazım için ikinci çözüm $\sin(xy)/y$ alınabilir; bu
+fonksiyon $y\to0$ için $x$'e gider:
+\[
+  u=f(y)\cos(xy)+h(y)\,\frac{\sin(xy)}{y}.
+\]
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,y)=f(y)\cos(xy)+g(y)\sin(xy)$ \;($y\neq0$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$(x+y)\,u_{xy}+u_x+u_y=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Bilinen tipe benzetme} Örnek~\dn{orn:epdgenel}'daki
+$(ax-by)\,u_{xy}-b\,u_x+a\,u_y=0$ denkleminde $a=1$, $b=-1$ alınırsa
+\[
+  (x+y)\,u_{xy}+u_x+u_y=0
+\]
+elde edilir. Yani verilen denklem genelleştirilmiş EPD denklemidir.
+
+\adim{$w=(x+y)\,u$ dönüşümü} Doğrudan görelim:
+\[
+  w_x=u+(x+y)\,u_x,\qquad
+  w_{xy}=u_y+u_x+(x+y)\,u_{xy}.
+\]
+Son ifade tam olarak denklemin sol tarafıdır. Dolayısıyla denklem
+\[
+  w_{xy}=0
+\]
+hâline gelir.
+
+\adim{Genel çözüm} $w_{xy}=0$ iki kez integrallenirse $w=f(x)+g(y)$ olur.
+Buradan $x+y\neq0$ bölgesinde
+\[
+  u(x,y)=\frac{f(x)+g(y)}{x+y}.
+\]
+
+\saglama $w=(x+y)u=f(x)+g(y)$ için $w_{xy}=0$; yukarıdaki özdeşlik gereği
+$(x+y)u_{xy}+u_x+u_y=0$.
+
+\begin{sonuc}
+$u(x,y)=\dfrac{f(x)+g(y)}{x+y}$ \;($x+y\neq0$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$x^2u_{xx}-y^2u_{yy}=0$ denkleminin ($x,y>0$) genel çözümünü Euler
+dönüşümüyle bulunuz.
+\end{soru}
+
+\cozum Her terimde $x$'in kuvveti $x$-türevinin basamağına, $y$'nin kuvveti
+$y$-türevinin basamağına eşittir: Euler tipi denklem.
+
+\adim{Dönüşüm} $x=e^{\xi}$, $y=e^{\eta}$ ($x,y>0$) ile
+\[
+  x^2D_x^2=D_\xi(D_\xi-1),\qquad y^2D_y^2=D_\eta(D_\eta-1).
+\]
+
+\adim{Sabit katsayılı denklem}
+\[
+  D_\xi^2-D_\xi-D_\eta^2+D_\eta=(D_\xi-D_\eta)(D_\xi+D_\eta)-(D_\xi-D_\eta)
+  =(D_\xi-D_\eta)(D_\xi+D_\eta-1).
+\]
+Denklem $(D_\xi-D_\eta)(D_\xi+D_\eta-1)\,u=0$ olur.
+
+\adim{Çarpanların katkısı} Tablo~\dn{tab:carpankatki}:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_\xi-D_\eta$ ($\alpha=1$, $\beta=-1$, $\gamma=0$): $f(\xi+\eta)$,
+  \item $D_\xi+D_\eta-1$ ($\alpha=\beta=1$, $\gamma=-1$): $e^{\xi}g(\xi-\eta)$.
+\end{itemize}
+
+\adim{Eski değişkenler} $\xi+\eta=\ln(xy)$, $\xi-\eta=\ln(x/y)$, $e^\xi=x$:
+\[
+  u=f\big(\ln(xy)\big)+x\,g\big(\ln(x/y)\big)=F(xy)+x\,G\Big(\frac xy\Big),
+\]
+burada $F=f\circ\ln$ ve $G=g\circ\ln$ yeni keyfi fonksiyonlardır.
+
+\saglama $u=x\,G(x/y)$ için $w=x/y$ yazalım. Türevler
+\[
+  u_{xx}=\frac{2}{y}\,G'+\frac{x}{y^2}\,G'',\qquad
+  u_{yy}=\frac{2x^2}{y^3}\,G'+\frac{x^3}{y^4}\,G''
+\]
+olur. Bunlardan $x^2u_{xx}=y^2u_{yy}$ bulunur. $u=F(xy)$ için de
+\[
+  x^2u_{xx}=x^2y^2F''=y^2u_{yy}.
+\]
+
+\begin{sonuc}
+$u(x,y)=F(xy)+x\,G\Big(\dfrac xy\Big)$ \;($x,y>0$).
+\end{sonuc}
+
+% =====================================================================
+\kisim{Sınıflandırma}
+
+\begin{soru}{1}
+Tiplerini belirleyiniz: (a) $u_{xx}+2u_{xy}+5u_{yy}=0$,
+(b) $u_{xx}-2u_{xy}+u_{yy}=0$, (c) $3u_{xx}+7u_{xy}+2u_{yy}=0$.
+\end{soru}
+
+\cozum Tanım~\dn{tan:tip}: $\Delta=B^2-4AC$; $\Delta>0$ hiperbolik,
+$\Delta=0$ parabolik, $\Delta<0$ eliptik. Katsayılar sabit olduğundan tip tüm
+düzlemde aynıdır.
+
+\adim{(a)} $A=1$, $B=2$, $C=5$: $\Delta=4-20=-16<0$, \emph{eliptik}.
+
+\adim{(b)} $A=1$, $B=-2$, $C=1$: $\Delta=4-4=0$, \emph{parabolik}.
+
+\adim{(c)} $A=3$, $B=7$, $C=2$: $\Delta=49-24=25>0$, \emph{hiperbolik}.
+
+\begin{uyari}
+$B$, $u_{xy}$'nin katsayısının \emph{tamamıdır}. Bazı kitaplar denklemi
+$Au_{xx}+2Bu_{xy}+Cu_{yy}$ biçiminde yazar ve $B^2-AC$ kullanır. İki yazım
+aynı sonucu verir ama karıştırılmamalıdır.
+\end{uyari}
+
+\begin{sonuc}
+(a) $\Delta=-16$: eliptik; (b) $\Delta=0$: parabolik; (c) $\Delta=25$:
+hiperbolik.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+Tricomi denklemi $y\,u_{xx}+u_{yy}=0$'ın tipini düzlemin her bölgesinde
+belirleyiniz.
+\end{soru}
+
+\cozum
+\adim{Diskriminant} $A=y$, $B=0$, $C=1$:
+\[
+  \Delta=0-4\cdot y\cdot1=-4y .
+\]
+
+\adim{Bölgeler} $\Delta$'nın işareti yalnız $y$'ye bağlıdır
+(Şekil~\ref{fig:c5-tricomi}):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $y>0$ (üst yarı düzlem): $\Delta<0$, \emph{eliptik},
+  \item $y=0$ ($x$ ekseni): $\Delta=0$, \emph{parabolik},
+  \item $y<0$ (alt yarı düzlem): $\Delta>0$, \emph{hiperbolik}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \fill[ktdacikmavi] (-3,0) rectangle (3,1.5);
+  \fill[ktdacikturuncu] (-3,-1.5) rectangle (3,0);
+  \draw[ktdkirmizi,very thick] (-3,0) -- (3,0);
+  \draw[-{Stealth}] (-3.2,0) -- (3.3,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-1.7) -- (0,1.8) node[above]{$y$};
+  \node[ktdmavi,font=\sffamily\bfseries\small] at (-1.6,0.8) {eliptik};
+  \node[ktdturuncu,font=\sffamily\bfseries\small] at (-1.6,-0.8) {hiperbolik};
+  \node[ktdkirmizi,font=\sffamily\small,anchor=south] at (1.8,0.05) {parabolik};
+  \node at (1.6,0.8) {$\Delta=-4y<0$};
+  \node at (1.6,-0.8) {$\Delta=-4y>0$};
+\end{tikzpicture}
+\caption[Alıştırma 5.9: Tricomi denkleminin tip bölgeleri]{Alıştırma~5.9:
+Tricomi denklemi üst yarı düzlemde eliptik, alt yarı düzlemde hiperbolik,
+$x$ ekseni üzerinde paraboliktir.}
+\label{fig:c5-tricomi}
+\end{figure}
+
+\begin{notkutusu}
+Tricomi denklemi, ses hızına yakın (transonik) akışların modelidir: eliptik
+bölge sesaltı, hiperbolik bölge sesüstü akışa karşılık gelir. Tipin bir
+bölgede değiştiği denklemlere \emph{karma tipli} denklemler denir.
+\end{notkutusu}
+
+\begin{sonuc}
+$\Delta=-4y$: $y>0$'da eliptik, $y=0$'da parabolik, $y<0$'da hiperbolik.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+\dneq{eq:diskdonusum} eşitliğini $A^*$, $B^*$, $C^*$ formüllerinden
+yararlanarak doğrulayınız.
+\end{soru}
+
+\cozum Yazıyı kısaltmak için
+\[
+  a=\xi_x,\qquad b=\xi_y,\qquad c=\eta_x,\qquad d=\eta_y,\qquad J=ad-bc
+\]
+diyelim. Dönüşüm formülleri:
+\[
+  A^*=Aa^2+Bab+Cb^2,\quad B^*=2Aac+B(ad+bc)+2Cbd,\quad C^*=Ac^2+Bcd+Cd^2 .
+\]
+
+\adim{$(B^*)^2$'yi açma}
+\[
+\begin{aligned}
+  (B^*)^2={}&4A^2a^2c^2+B^2(ad+bc)^2+4C^2b^2d^2\\
+  &+4AB\,ac(ad+bc)+8AC\,abcd+4BC\,bd(ad+bc).
+\end{aligned}
+\]
+
+\adim{$4A^*C^*$'yi açma}
+\[
+\begin{aligned}
+  4A^*C^*={}&4A^2a^2c^2+4AB\,(a^2cd+abc^2)+4AC\,(a^2d^2+b^2c^2)\\
+  &+4B^2\,abcd+4BC\,(abd^2+b^2cd)+4C^2b^2d^2 .
+\end{aligned}
+\]
+
+\adim{Farkı katsayılara göre toplama}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item $A^2$ ve $C^2$ terimleri aynıdır ve sadeleşir.
+  \item $AB$: $4ac(ad+bc)-4(a^2cd+abc^2)=0$. \quad $BC$:
+        $4bd(ad+bc)-4(abd^2+b^2cd)=0$.
+  \item $B^2$: $(ad+bc)^2-4abcd=(ad-bc)^2=J^2$.
+  \item $AC$: $8abcd-4(a^2d^2+b^2c^2)=-4(ad-bc)^2=-4J^2$.
+\end{itemize}
+
+\adim{Sonuç} Geriye kalan
+\[
+  (B^*)^2-4A^*C^*=B^2J^2-4ACJ^2=J^2\,(B^2-4AC).
+\]
+
+\begin{notkutusu}[Matris yorumu]
+Esas kısım $M=\begin{pmatrix}A&B/2\\ B/2&C\end{pmatrix}$ simetrik matrisiyle
+temsil edilir ve $\det M=-\tfrac14(B^2-4AC)$ olur. Formüller, yeni matrisin
+\[
+  M^*=\mathcal J\,M\,\mathcal J^{T},\qquad
+  \mathcal J=\begin{pmatrix}\xi_x&\xi_y\\ \eta_x&\eta_y\end{pmatrix}
+\]
+olduğunu söyler. Determinantın çarpımsallığından $\det M^*=J^2\det M$ çıkar;
+bu da \dneq{eq:diskdonusum} eşitliğinin tek satırlık kanıtıdır.
+\end{notkutusu}
+
+\begin{sonuc}
+Açılım sonucunda yalnız $B^2$ ve $AC$ terimleri kalır:
+$(B^*)^2-4A^*C^*=(B^2-4AC)(\xi_x\eta_y-\xi_y\eta_x)^2$.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Kanonik formlar ve genel çözüm}
+
+\begin{soru}{2}
+$u_{xx}+4u_{xy}+3u_{yy}=0$ denklemini kanonik forma getirip genel
+çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tip} $\Delta=16-12=4>0$: hiperbolik.
+
+\adim{Karakteristikler} $\lambda=dy/dx$ için
+$\lambda^2-4\lambda+3=0$, kökler $\lambda=1$ ve $\lambda=3$.
+Karakteristikler $y-x=c_1$ ve $y-3x=c_2$ doğrularıdır:
+\[
+  \xi=y-x,\qquad \eta=y-3x\qquad (J=\xi_x\eta_y-\xi_y\eta_x=-1+3=2\neq0).
+\]
+
+\adim{Türevler} $\xi_x=-1$, $\xi_y=1$, $\eta_x=-3$, $\eta_y=1$:
+\[
+\begin{aligned}
+  u_{xx}&=u_{\xi\xi}+6u_{\xi\eta}+9u_{\eta\eta},\\
+  u_{xy}&=-u_{\xi\xi}-4u_{\xi\eta}-3u_{\eta\eta},\\
+  u_{yy}&=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}.
+\end{aligned}
+\]
+
+\adim{Kanonik form} $u_{xx}+4u_{xy}+3u_{yy}$ toplamında $u_{\xi\xi}$
+katsayısı $1-4+3=0$, $u_{\eta\eta}$ katsayısı $9-12+3=0$, $u_{\xi\eta}$
+katsayısı $6-16+6=-4$ olur:
+\[
+  -4u_{\xi\eta}=0\quad\Longrightarrow\quad u_{\xi\eta}=0 .
+\]
+
+\adim{Genel çözüm} $u=f(\xi)+g(\eta)$, yani
+\[
+  u(x,y)=f(y-x)+g(y-3x).
+\]
+
+\saglama Bölüm~4'ün yöntemiyle: $D_x^2+4D_xD_y+3D_y^2=(D_x+D_y)(D_x+3D_y)$
+ve katkılar $f(x-y)$, $g(3x-y)$; argümanların işareti dışında aynı sonuç.
+
+\begin{sonuc}
+Kanonik form $u_{\xi\eta}=0$ \;($\xi=y-x$, $\eta=y-3x$); genel çözüm
+$u=f(y-x)+g(y-3x)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}-2u_{xy}+u_{yy}=0$ denklemini kanonik forma getirip genel
+çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tip} $\Delta=4-4=0$: parabolik.
+
+\adim{Karakteristik} $\lambda^2+2\lambda+1=0$, çift kök $\lambda=-1$:
+$y+x=c$. $\xi=x+y$ alırız; ikinci değişkeni bağımsız olacak biçimde en basit
+seçeriz: $\eta=y$. ($J=1\cdot1-1\cdot0=1\neq0$.)
+
+\adim{Türevler} $u_x=u_\xi$, $u_y=u_\xi+u_\eta$ olduğundan
+\[
+  u_{xx}=u_{\xi\xi},\qquad u_{xy}=u_{\xi\xi}+u_{\xi\eta},\qquad
+  u_{yy}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta}.
+\]
+
+\adim{Kanonik form}
+\[
+  u_{xx}-2u_{xy}+u_{yy}=(1-2+1)\,u_{\xi\xi}+(-2+2)\,u_{\xi\eta}+u_{\eta\eta}
+  =u_{\eta\eta}=0 .
+\]
+
+\adim{Genel çözüm} $\eta$'ya göre iki kez integral: $u=f(\xi)+\eta\,g(\xi)$:
+\[
+  u(x,y)=f(x+y)+y\,g(x+y).
+\]
+
+\begin{notkutusu}
+Bölüm~4'teki katlı çarpan kuralı (Alıştırma~4.7'ye benzer biçimde)
+$u=f(x+y)+x\,g(x+y)$ verir. İki yazım aynıdır:
+$x\,g(x+y)=(x+y)\,g(x+y)-y\,g(x+y)$ ve $(x+y)g(x+y)$ terimi $f(x+y)$'ye
+katılır.
+\end{notkutusu}
+
+\begin{sonuc}
+Kanonik form $u_{\eta\eta}=0$ \;($\xi=x+y$, $\eta=y$); genel çözüm
+$u=f(x+y)+y\,g(x+y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u_{xx}+2u_{xy}+5u_{yy}=0$ denklemini kanonik forma getiriniz.
+\end{soru}
+
+\cozum
+\adim{Tip} $\Delta=4-20=-16<0$: eliptik (Alıştırma~5.8(a)).
+
+\adim{Karmaşık karakteristikler} $\lambda^2-2\lambda+5=0$, kökler
+$\lambda=1\pm2i$. Karakteristikler $y-\lambda x=c$, yani
+\[
+  y-x\mp2ix=c .
+\]
+Reel ve sanal kısımlardan
+\[
+  \alpha=y-x,\qquad \beta=2x\qquad(J=-1\cdot0-1\cdot2=-2\neq0).
+\]
+($\beta=-2x$ seçmek de aynı sonucu verir.)
+
+\adim{Türevler} $\alpha_x=-1$, $\alpha_y=1$, $\beta_x=2$, $\beta_y=0$:
+\[
+  u_x=-u_\alpha+2u_\beta,\qquad u_y=u_\alpha,
+\]
+\[
+  u_{xx}=u_{\alpha\alpha}-4u_{\alpha\beta}+4u_{\beta\beta},\qquad
+  u_{xy}=-u_{\alpha\alpha}+2u_{\alpha\beta},\qquad u_{yy}=u_{\alpha\alpha}.
+\]
+
+\adim{Kanonik form} $u_{\alpha\alpha}$ katsayısı $1-2+5=4$, $u_{\alpha\beta}$
+katsayısı $-4+4=0$, $u_{\beta\beta}$ katsayısı $4$:
+\[
+  4\,(u_{\alpha\alpha}+u_{\beta\beta})=0\quad\Longrightarrow\quad
+  u_{\alpha\alpha}+u_{\beta\beta}=0 .
+\]
+
+\begin{notkutusu}
+Kanonik form Laplace denklemidir. Dolayısıyla verilen denklemin çözümleri,
+$\alpha=y-x$, $\beta=2x$ değişkenlerinde harmonik fonksiyonlardır; örneğin
+$u=\alpha^2-\beta^2=(y-x)^2-4x^2$ bir çözümdür. (Denetim: $u_{xx}=-6$,
+$u_{xy}=-2$, $u_{yy}=2$ ve $-6-4+10=0$.)
+\end{notkutusu}
+
+\begin{sonuc}
+$\alpha=y-x$, $\beta=2x$ ile kanonik form $u_{\alpha\alpha}+u_{\beta\beta}=0$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$x,y>0$ için $x^2u_{xx}-y^2u_{yy}=0$ denklemini karakteristik koordinatlarla
+kanonik forma getiriniz.
+\end{soru}
+
+\cozum
+\adim{Tip} $A=x^2$, $B=0$, $C=-y^2$: $\Delta=4x^2y^2>0$, hiperbolik.
+
+\adim{Karakteristikler}
+\[
+  x^2\Big(\frac{dy}{dx}\Big)^2-y^2=0\quad\Longrightarrow\quad
+  \frac{dy}{dx}=\pm\frac yx .
+\]
+Eksi işaretle $\frac{dy}{y}=-\frac{dx}{x}$, yani $xy=c_1$; artı işaretle
+$\frac{dy}{y}=\frac{dx}{x}$, yani $y/x=c_2$ (Şekil~\ref{fig:c5-kar}).
+\[
+  \xi=xy,\qquad \eta=\frac yx,\qquad J=y\cdot\frac1x-x\cdot\Big(-\frac{y}{x^2}\Big)=\frac{2y}{x}\neq0 .
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.4cm,height=6.4cm,xmin=0,xmax=3.2,ymin=0,ymax=3.2,
+    axis equal image,xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty]
+  \addplot[ktdmavi,thick,domain=0.16:3.2,samples=60] {0.5/x};
+  \addplot[ktdmavi,thick,domain=0.32:3.2,samples=60] {1/x};
+  \addplot[ktdmavi,thick,domain=0.63:3.2,samples=60] {2/x};
+  \addplot[ktdmavi,thick,domain=1.25:3.2,samples=60] {4/x};
+  \addplot[ktdturuncu,thick,domain=0:3.2,samples=2] {0.4*x};
+  \addplot[ktdturuncu,thick,domain=0:3.2,samples=2] {x};
+  \addplot[ktdturuncu,thick,domain=0:1.6,samples=2] {2*x};
+  \addplot[ktdturuncu,thick,domain=0:0.8,samples=2] {4*x};
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 5.14: karakteristik eğriler]{Alıştırma~5.14: birinci
+çeyrekte karakteristikler $xy=c_1$ hiperbolleri (mavi) ve $y/x=c_2$
+ışınları (turuncu).}
+\label{fig:c5-kar}
+\end{figure}
+
+\adim{Birinci türevler} $\xi_x=y$, $\xi_y=x$, $\eta_x=-y/x^2$, $\eta_y=1/x$:
+\[
+  u_x=y\,u_\xi-\frac{y}{x^2}\,u_\eta,\qquad u_y=x\,u_\xi+\frac1x\,u_\eta .
+\]
+
+\adim{İkinci türevler} Zincir kuralı bir kez daha uygulanırsa
+\[
+  u_{xx}=y^2u_{\xi\xi}-\frac{2y^2}{x^2}\,u_{\xi\eta}+\frac{y^2}{x^4}\,u_{\eta\eta}
+  +\frac{2y}{x^3}\,u_\eta,
+\]
+\[
+  u_{yy}=x^2u_{\xi\xi}+2u_{\xi\eta}+\frac{1}{x^2}\,u_{\eta\eta}.
+\]
+($u_{xx}$'teki son terim $\eta_{xx}=2y/x^3$'ten gelir; $\xi_{xx}=\xi_{yy}=\eta_{yy}=0$.)
+
+\adim{Yerine yazma}
+\[
+\begin{aligned}
+  x^2u_{xx}&=x^2y^2u_{\xi\xi}-2y^2u_{\xi\eta}+\frac{y^2}{x^2}\,u_{\eta\eta}+\frac{2y}{x}\,u_\eta,\\
+  y^2u_{yy}&=x^2y^2u_{\xi\xi}+2y^2u_{\xi\eta}+\frac{y^2}{x^2}\,u_{\eta\eta}.
+\end{aligned}
+\]
+Farkta $u_{\xi\xi}$ ve $u_{\eta\eta}$ sadeleşir:
+\[
+  -4y^2\,u_{\xi\eta}+\frac{2y}{x}\,u_\eta=0 .
+\]
+
+\adim{Yeni değişkenlerle yazma} $y^2=xy\cdot\frac yx=\xi\eta$ ve
+$\frac yx=\eta$ olduğundan
+\[
+  -4\xi\eta\,u_{\xi\eta}+2\eta\,u_\eta=0
+  \quad\Longrightarrow\quad u_{\xi\eta}=\frac{1}{2\xi}\,u_\eta .
+\]
+
+\adim{Alıştırma 5.7 ile karşılaştırma} Genel çözüm
+$u=F(xy)+x\,G(x/y)$ idi. $x=\sqrt{\xi/\eta}$ olduğundan ikinci terim
+$\sqrt\xi\,H(\eta)$ biçimindedir. $u=F(\xi)+\sqrt\xi\,H(\eta)$ için
+$u_\eta=\sqrt\xi\,H'$ ve $u_{\xi\eta}=H'/(2\sqrt\xi)=u_\eta/(2\xi)$ olur;
+kanonik form gerçekten sağlanır.
+
+\begin{sonuc}
+$\xi=xy$, $\eta=y/x$ ile
+$-4\xi\eta\,u_{\xi\eta}+2\eta\,u_\eta=0$, yani
+$u_{\xi\eta}=\dfrac{u_\eta}{2\xi}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xy}+u_x-2u_y+u=0$ denklemine $u=v\,e^{ax+by}$ dönüşümünü uygulayarak
+$v$ için birinci basamaktan türev içermeyen bir denklem elde ediniz.
+\end{soru}
+
+\cozum Örnek~\dn{orn:usteldonusum}'daki yolu izleyeceğiz. Formülü doğrudan
+kullanmak yerine önce türevleri hesaplayalım, sonra sonucu formülle
+karşılaştıralım. $E=e^{ax+by}$ yazalım.
+
+\adim{Türevler}
+\[
+  u_x=(v_x+av)\,E,\qquad u_y=(v_y+bv)\,E,\qquad
+  u_{xy}=(v_{xy}+a\,v_y+b\,v_x+ab\,v)\,E .
+\]
+
+\adim{Yerine yazma} Denklemde yerine koyup $E\neq0$ ile bölersek
+\[
+  v_{xy}+(b+1)\,v_x+(a-2)\,v_y+(ab+a-2b+1)\,v=0
+\]
+bulunur.
+
+\adim{$a$ ve $b$'nin seçimi} Birinci türevlerin katsayıları sıfır olmalıdır:
+\[
+  b+1=0,\quad a-2=0\quad\Longrightarrow\quad a=2,\quad b=-1 .
+\]
+Bu değerlerle $ab+a-2b+1=-2+2+2+1=3$ olur ve denklem
+\[
+  v_{xy}+3v=0,\qquad\text{yani}\qquad v_{xy}=-3v
+\]
+biçimini alır.
+
+\saglama Denklemi $u_{xy}=-u_x+2u_y-u$ biçiminde yazalım. Buradan
+$a_1=-1$, $a_2=2$ ve $a_3=-1$ okunur. \dneq{eq:sadehiperbolik} formülü
+$a=a_2=2$, $b=a_1=-1$ seçimini ve
+\[
+  v_{xy}=(a_1a_2+a_3)\,v=(-2-1)\,v=-3v
+\]
+sonucunu verir. İki yol aynı sonuca ulaşır.
+
+\begin{notkutusu}
+Örnek~\dn{orn:usteldonusum}'daki denklemde $u$'lu terim yoktu ($a_3=0$).
+Burada $a_3=-1$ olduğundan $v$'nin katsayısına $a_1a_2$'ye ek olarak $a_3$
+de katkı verir.
+\end{notkutusu}
+
+\begin{sonuc}
+$a=2$, $b=-1$, yani $u=v\,e^{2x-y}$ dönüşümüyle $v_{xy}=-3v$ elde edilir.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u_{xx}-u_{yy}+2u_x=0$ denkleminin kanonik formunu yazıp birinci
+basamaktan türevleri yok ediniz.
+\end{soru}
+
+\cozum
+\adim{Tip ve karakteristikler} $\Delta=0+4=4>0$: hiperbolik.
+$\lambda^2-1=0$, $\lambda=\pm1$: karakteristikler $y\mp x=c$. Simetri için
+\[
+  \xi=x+y,\qquad \eta=x-y\qquad(J=-2\neq0).
+\]
+
+\adim{Türevler} $u_x=u_\xi+u_\eta$, $u_y=u_\xi-u_\eta$ ve
+\[
+  u_{xx}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta},\qquad
+  u_{yy}=u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}.
+\]
+
+\adim{Kanonik form} $u_{xx}-u_{yy}=4u_{\xi\eta}$ ve $2u_x=2(u_\xi+u_\eta)$:
+\[
+  4u_{\xi\eta}+2u_\xi+2u_\eta=0\quad\Longrightarrow\quad
+  u_{\xi\eta}=-\frac12\,u_\xi-\frac12\,u_\eta .
+\]
+
+\adim{Üstel dönüşüm} Kısım~\dn{sec:basitlestirme}'deki gösterimle
+$a_1=a_2=-\frac12$, $a_3=0$. $a=a_2$, $b=a_1$ seçilir:
+\[
+  u=v\,e^{-(\xi+\eta)/2}.
+\]
+\dneq{eq:sadehiperbolik} formülüne göre
+\[
+  v_{\xi\eta}=(a_1a_2+a_3)\,v=\frac14\,v .
+\]
+
+\saglama $-(\xi+\eta)/2=-x$ olduğundan dönüşüm $u=v\,e^{-x}$'tir. Doğrudan
+hesapla
+\[
+  u_{xx}-u_{yy}+2u_x=e^{-x}\big(v_{xx}-v_{yy}-v\big)
+\]
+bulunur. Yani $v_{xx}-v_{yy}=v$ olmalıdır. $v_{xx}-v_{yy}=4v_{\xi\eta}$
+olduğundan $v_{\xi\eta}=\tfrac14v$ elde edilir.
+
+\begin{sonuc}
+$\xi=x+y$, $\eta=x-y$ ile $u_{\xi\eta}=-\tfrac12u_\xi-\tfrac12u_\eta$;
+$u=v\,e^{-(\xi+\eta)/2}=v\,e^{-x}$ ile $v_{\xi\eta}=\tfrac14\,v$.
+\end{sonuc}

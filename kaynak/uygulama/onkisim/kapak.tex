@@ -1,0 +1,64 @@
+% ------------------------------- KAPAK --------------------------------
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ktdmavi] (current page.south west) rectangle (current page.north east);
+  % dekoratif yüzey: z = f(x+y) + g(x-y) tipinde iki dalga
+  \node[anchor=center,opacity=0.9] at ([yshift=-1.6cm]current page.center) {%
+    \begin{tikzpicture}
+      \begin{axis}[view={120}{32},width=15cm,height=12cm,axis lines=none,
+          colormap={kapak}{rgb255=(31,78,121) rgb255=(90,150,200) rgb255=(235,240,248) rgb255=(230,160,80)},
+          domain=-3:3,y domain=-3:3,samples=40,samples y=40]
+        \addplot3[surf,shader=faceted interp,draw=white,line width=0.05pt,opacity=0.95]
+          {1.4*exp(-1.2*(x+y-1.2)^2)+exp(-1.2*(x-y+1.0)^2)};
+      \end{axis}
+    \end{tikzpicture}};
+  \node[anchor=north west,text width=13.5cm,align=left,text=white,font=\sffamily]
+    at ([xshift=1.6cm,yshift=-2.2cm]current page.north west)
+    {{\fontsize{34}{40}\selectfont\bfseries Kısmi\hspace{0.32em}Türevli\\[2pt] Denklemler}\\[14pt]
+     {\Large Çözümlü Alıştırmalar}};
+  \node[anchor=south west,text=white,font=\sffamily,align=left]
+    at ([xshift=1.6cm,yshift=1.8cm]current page.south west)
+    {{\large\kitapyazari}\\[3pt]{\small\kitapkurumu}\\{\small\kitapbirimi}};
+  \node[anchor=south east,text=white,font=\sffamily\small]
+    at ([xshift=-1.6cm,yshift=1.8cm]current page.south east)
+    {\kitapyili};
+  \draw[white,line width=1.2pt] ([xshift=1.6cm,yshift=-6.6cm]current page.north west)
+    -- ++(4cm,0);
+\end{tikzpicture}
+\end{titlepage}
+
+% Kapak arkası boş
+\thispagestyle{empty}\null\cleardoublepage
+
+% ------------------------------- İÇ KAPAK -----------------------------
+\begin{titlepage}
+\centering\sffamily
+\vspace*{3cm}
+{\Huge\bfseries\color{ktdmavi}\kitapbasligi\par}
+\vspace{0.6cm}
+{\Large\kitapaltbasligi\par}
+\vspace{0.4cm}
+{\color{ktdmavi}\rule{5cm}{1pt}\par}
+\vspace{0.4cm}
+{\normalsize Lisans Matematik Öğrencileri İçin\par}
+\vfill
+{\Large\kitapyazari\par}
+\vspace{0.3cm}
+{\large\kitapkurumu\par}
+\vspace{0.1cm}
+{\normalsize\kitapbirimi\par}
+\vspace{2cm}
+{\large\kitapyili\par}
+\end{titlepage}
+
+% ------------------------------- KÜNYE --------------------------------
+\thispagestyle{empty}
+\null\vfill
+{\small\sffamily
+\noindent\textbf{\kitapbasligi} --- \kitapaltbasligi\\[4pt]
+\noindent\kitapyazari\\ \kitapkurumu, \kitapbirimi\\[4pt]
+\noindent Bu kitap \today\ tarihinde LuaLaTeX ile dizilmiştir.\\[4pt]
+\noindent Şekiller TikZ/pgfplots ile hazırlanmıştır.\\[4pt]
+\noindent Bu kitap, aynı yazarın \emph{Kısmi Türevli Denklemler --- Ders Notları}
+kitabındaki bölüm sonu alıştırmalarının ayrıntılı çözümlerini içerir.\par}
+\cleardoublepage

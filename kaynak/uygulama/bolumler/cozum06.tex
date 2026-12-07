@@ -1,0 +1,702 @@
+\chapter{Dalga Denklemi}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item D'Alembert formülü (Teorem~\dn{teo:dalembert}, \dneq{eq:dalembert}):
+        \[
+          u(x,t)=\frac{f(x+ct)+f(x-ct)}{2}+\frac1{2c}\int_{x-ct}^{x+ct}g(s)\,ds .
+        \]
+  \item İyi kurulmuş problem (Tanım~\dn{tan:iyikurulmus}) ve verilere
+        sürekli bağımlılık (Teorem~\dn{teo:surekli}).
+  \item Bağımlılık bölgesi ve karakteristik üçgen (Tanım~\dn{tan:bagimlilik});
+        genelleştirilmiş çözümler (Kısım~\dn{sec:genellestirilmis}).
+  \item Homojen olmayan denklem: karakteristik üçgen $\Delta$ üzerinde
+        $\frac1{2c}\iint_\Delta F$ terimi (Teorem~\dn{teo:duhamel}).
+  \item Uçları sabit tel: tek genişletme (Kısım~\dn{sec:tekgenisletme}) ve
+        Fourier serisi çözümü (Teorem~\dn{teo:fourier6}, \dneq{eq:katsayi6}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{D'Alembert formülü}
+
+\begin{soru}{1}
+$u_{tt}=9u_{xx}$, $u(x,0)=\cos x$, $u_t(x,0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Veriler} $c^2=9$, yani $c=3$; $f(x)=\cos x$, $g(x)=0$. $f\in C^2$ ve
+$g\in C^1$ olduğundan Teorem~\dn{teo:dalembert} uygulanır.
+
+\adim{D'Alembert formülü} $g=0$ olduğundan integral terimi yoktur:
+\[
+  u(x,t)=\frac{\cos(x+3t)+\cos(x-3t)}{2}.
+\]
+
+\adim{Sadeleştirme} $\cos(a+b)+\cos(a-b)=2\cos a\cos b$ özdeşliğiyle
+\[
+  u(x,t)=\cos x\,\cos3t .
+\]
+
+\saglama $u_{tt}=-9\cos x\cos3t$ ve $u_{xx}=-\cos x\cos3t$, yani
+$u_{tt}=9u_{xx}$. Ayrıca $u(x,0)=\cos x$ ve $u_t(x,0)=-3\cos x\sin0=0$.
+
+\begin{notkutusu}
+Sonuç bir \emph{durağan dalgadır} (Örnek~\dn{orn:dal1} ile karşılaştırınız):
+sağa ve sola giden iki eşit dalganın toplamı, uzayda yerinde duran ve
+genliği $\cos3t$ ile salınan bir profil verir. $\cos x=0$ olan noktalar
+($x=\frac\pi2+k\pi$) hiç hareket etmez; bunlar \emph{düğüm noktalarıdır}.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,t)=\cos x\,\cos3t$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u_{tt}=u_{xx}$, $u(x,0)=0$, $u_t(x,0)=\cos x$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Veriler} $c=1$, $f=0$, $g(x)=\cos x$.
+
+\adim{D'Alembert formülü} Yalnız integral terimi kalır:
+\[
+  u(x,t)=\frac12\int_{x-t}^{x+t}\cos s\,ds=\frac12\big[\sin(x+t)-\sin(x-t)\big].
+\]
+
+\adim{Sadeleştirme} $\sin(a+b)-\sin(a-b)=2\cos a\sin b$ ile
+\[
+  u(x,t)=\cos x\,\sin t .
+\]
+
+\saglama $u_{tt}=-\cos x\sin t=u_{xx}$; $u(x,0)=0$; $u_t(x,0)=\cos x\cos0=\cos x$.
+
+\begin{sonuc}
+$u(x,t)=\cos x\,\sin t$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u_{tt}=4u_{xx}$, $u(x,0)=x^2$, $u_t(x,0)=x$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Veriler} $c=2$, $f(x)=x^2$, $g(x)=x$.
+
+\adim{Birinci kısım}
+\[
+  \frac{(x+2t)^2+(x-2t)^2}{2}=\frac{2x^2+8t^2}{2}=x^2+4t^2 .
+\]
+
+\adim{İntegral kısmı}
+\[
+  \frac{1}{4}\int_{x-2t}^{x+2t}s\,ds=\frac18\big[(x+2t)^2-(x-2t)^2\big]
+  =\frac18\cdot8xt=xt .
+\]
+
+\adim{Çözüm}
+\[
+  u(x,t)=x^2+4t^2+xt .
+\]
+
+\saglama $u_{tt}=8$, $u_{xx}=2$ ve $8=4\cdot2$. $u(x,0)=x^2$ ve
+$u_t(x,0)=(8t+x)\big|_{t=0}=x$.
+
+\begin{sonuc}
+$u(x,t)=x^2+xt+4t^2$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}=c^2u_{xx}$, $u(x,0)=0$ ve $u_t(x,0)=1/(1+x^2)$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{D'Alembert formülü} $f=0$, $g(s)=1/(1+s^2)$ ve
+$\int g(s)\,ds=\arctan s$:
+\[
+  u(x,t)=\frac1{2c}\int_{x-ct}^{x+ct}\frac{ds}{1+s^2}
+  =\frac1{2c}\big[\arctan(x+ct)-\arctan(x-ct)\big].
+\]
+
+\adim{Davranış} Örneğin $x=0$'da $u(0,t)=\frac1c\arctan(ct)$ olur. Bu değer
+$t$ arttıkça artar ve $t\to\infty$ için $\frac{\pi}{2c}$'ye yaklaşır. Her sabit
+$x$ için de $\arctan(x+ct)\to\frac\pi2$ ve $\arctan(x-ct)\to-\frac\pi2$
+olduğundan
+\[
+  \lim_{t\to\infty}u(x,t)=\frac{\pi}{2c}.
+\]
+Başlangıç hızının toplam ``itki''si $\int_{-\infty}^\infty g=\pi$'dir. Tel
+sonunda her noktada $\pi/(2c)$ kadar yer değiştirmiş olarak durur; bu hız
+verisinin, konum verisinden farklı olarak, kalıcı bir yer değiştirme
+bıraktığını gösterir.
+
+\saglama $u_t=\frac12\Big[\frac{1}{1+(x+ct)^2}+\frac{1}{1+(x-ct)^2}\Big]$ olur;
+$t=0$'da $\frac1{1+x^2}$ bulunur. $u$, $F(x+ct)-F(x-ct)$ biçiminde olduğundan
+dalga denklemini sağlar.
+
+\begin{sonuc}
+$u(x,t)=\dfrac{1}{2c}\big[\arctan(x+ct)-\arctan(x-ct)\big]$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$f$ ve $g$ tek fonksiyonlar ise D'Alembert çözümünün her $t$ için
+$u(0,t)=0$ koşulunu sağladığını gösteriniz. $f$ ve $g$ çift ise $u_x(0,t)$
+için ne söylenebilir?
+\end{soru}
+
+\cozum
+\adim{Tek veriler} \dneq{eq:dalembert} formülünde $x=0$ yazalım:
+\[
+  u(0,t)=\frac{f(ct)+f(-ct)}{2}+\frac1{2c}\int_{-ct}^{ct}g(s)\,ds .
+\]
+$f$ tek olduğundan $f(-ct)=-f(ct)$ ve ilk terim sıfırdır. $g$ tek olduğundan
+simetrik $[-ct,ct]$ aralığındaki integrali sıfırdır. Dolayısıyla her $t$
+için $u(0,t)=0$.
+
+\adim{Çift veriler: $u$ da çifttir} $x$ yerine $-x$ yazalım:
+\[
+  u(-x,t)=\frac{f(-x+ct)+f(-x-ct)}{2}+\frac1{2c}\int_{-x-ct}^{-x+ct}g(s)\,ds .
+\]
+$f$ çift olduğundan $f(-x+ct)=f(x-ct)$ ve $f(-x-ct)=f(x+ct)$. İntegralde
+$s=-r$ dönüşümü yapılırsa ve $g(-r)=g(r)$ kullanılırsa integral
+$\int_{x-ct}^{x+ct}g(r)\,dr$ olur. Böylece $u(-x,t)=u(x,t)$ bulunur.
+
+\adim{$u_x(0,t)$} Türevlenebilir çift bir fonksiyonun türevi tektir ve tek
+fonksiyon $0$'da sıfırdır:
+\[
+  u_x(0,t)=0 .
+\]
+Doğrudan da görülebilir:
+$u_x(0,t)=\frac12\big[f'(ct)+f'(-ct)\big]+\frac1{2c}\big[g(ct)-g(-ct)\big]=0$,
+çünkü $f'$ tektir ve $g$ çifttir.
+
+\begin{notkutusu}[Yarı sonsuz tel]
+Bu alıştırma, yarı sonsuz tel problemlerinin anahtarıdır. $x=0$ ucu
+\emph{sabit} ise ($u(0,t)=0$) veriler $x<0$'a \emph{tek} olarak; ucu
+\emph{serbest} ise ($u_x(0,t)=0$) veriler \emph{çift} olarak genişletilir.
+Birincisi Örnek~\dn{orn:yarisonsuz}'da kullanılmıştır.
+\end{notkutusu}
+
+\begin{sonuc}
+Tek $f,g$ için $u(0,t)=0$. Çift $f,g$ için $u$ da $x$'e göre çifttir ve
+$u_x(0,t)=0$ olur.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u$, $u_{tt}=c^2u_{xx}$ denkleminin, $|x|$ büyüdükçe türevleriyle birlikte
+yeterince hızlı sıfıra giden bir çözümü olsun.
+\[
+  E(t)=\frac12\int_{-\infty}^{\infty}\big(u_t^2+c^2u_x^2\big)\,dx
+\]
+enerjisinin zamanla değişmediğini gösteriniz. (İpucu: integral işareti
+altında $t$'ye göre türev alınız; $c^2u_xu_{xt}$ terimine $x$'e göre kısmi
+integrasyon uygulayınız, sonsuzdaki sınır terimleri sıfırdır.)
+\end{soru}
+
+\cozum
+\adim{Türev} Varsayılan hızlı sönüm, integral işareti altında türev almayı
+meşru kılar:
+\[
+  E'(t)=\frac12\int_{-\infty}^{\infty}\big(2u_tu_{tt}+2c^2u_xu_{xt}\big)\,dx
+  =\int_{-\infty}^{\infty}\big(u_tu_{tt}+c^2u_xu_{xt}\big)\,dx .
+\]
+
+\adim{Kısmi integrasyon} İkinci terimde $U=u_x$, $dV=u_{xt}\,dx$ alalım;
+$V=u_t$ olur:
+\[
+  \int_{-\infty}^{\infty}c^2u_xu_{xt}\,dx
+  =\Big[c^2u_xu_t\Big]_{x=-\infty}^{x=\infty}-\int_{-\infty}^{\infty}c^2u_{xx}u_t\,dx
+  =-\int_{-\infty}^{\infty}c^2u_{xx}u_t\,dx .
+\]
+Sınır terimi, $u_x$ ve $u_t$ sonsuzda sıfıra gittiği için kaybolur.
+
+\adim{Denklemi kullanma}
+\[
+  E'(t)=\int_{-\infty}^{\infty}u_t\,\big(u_{tt}-c^2u_{xx}\big)\,dx=0 .
+\]
+Dolayısıyla $E(t)$ sabittir: $E(t)=E(0)$.
+
+\begin{notkutusu}[Fiziksel anlam ve bir sonuç]
+$\frac12u_t^2$ kinetik, $\frac12c^2u_x^2$ potansiyel (gerilme) enerji
+yoğunluğudur; sürtünmesiz telde toplam enerji korunur. Bu basit gözlem
+\emph{teklik} için de kullanılır: aynı verili iki çözümün farkı $w$ için
+$E_w(0)=0$ olur, dolayısıyla her $t$ için $E_w(t)=0$ ve $w_t=w_x=0$ bulunur.
+Bu da $w$'nin sabit, $w(x,0)=0$ olduğundan $w\equiv0$ olması demektir
+(\emph{enerji yöntemi}).
+\end{notkutusu}
+
+\begin{sonuc}
+$E'(t)=\int u_t\,(u_{tt}-c^2u_{xx})\,dx=0$; enerji zamanla değişmez.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Genelleştirilmiş çözümler ve bağımlılık bölgesi}
+
+\begin{soru}{1}
+$u_{tt}=4u_{xx}$ denklemi için $(2,1)$ noktasının bağımlılık bölgesini
+ve karakteristik doğrularını yazınız.
+\end{soru}
+
+\cozum
+\adim{Hız} $c^2=4$, $c=2$.
+
+\adim{Bağımlılık bölgesi} Tanım~\dn{tan:bagimlilik}: $(x_0,t_0)=(2,1)$ için
+\[
+  [x_0-ct_0,\ x_0+ct_0]=[2-2,\ 2+2]=[0,4].
+\]
+
+\adim{Karakteristik doğrular}
+\[
+  x-2t=x_0-2t_0=0,\qquad x+2t=x_0+2t_0=4 .
+\]
+Bu iki doğru ile $x$ ekseni karakteristik üçgeni oluşturur
+(Şekil~\ref{fig:c6-ucgen}). $u(2,1)$ değeri $f$'nin yalnız $0$ ve $4$
+noktalarındaki değerlerine ve $g$'nin $[0,4]$ aralığındaki değerlerine
+bağlıdır.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1,font=\small]
+  \fill[ktdacikmavi] (0,0) -- (2,1) -- (4,0) -- cycle;
+  \draw[-{Stealth}] (-0.6,0) -- (4.8,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-0.3) -- (0,1.6) node[above]{$t$};
+  \draw[ktdmavi,thick] (-0.3,-0.15) -- (2.8,1.4) node[above right]{$x-2t=0$};
+  \draw[ktdturuncu,thick] (4.3,-0.15) -- (1.2,1.4) node[above left]{$x+2t=4$};
+  \draw[ktdkirmizi,line width=2pt] (0,0) -- (4,0);
+  \fill (2,1) circle (1.6pt) node[above=3pt]{$(2,1)$};
+  \node[below] at (0,0) {$0$};
+  \node[below] at (4,0) {$4$};
+  \node[ktdkirmizi,below] at (2,-0.05) {bağımlılık bölgesi};
+\end{tikzpicture}
+\caption[Alıştırma 6.7: karakteristik üçgen]{Alıştırma~6.7: $(2,1)$
+noktasının karakteristik üçgeni (mavi) ve bağımlılık bölgesi $[0,4]$
+(kırmızı).}
+\label{fig:c6-ucgen}
+\end{figure}
+
+\begin{sonuc}
+Bağımlılık bölgesi $[0,4]$; karakteristik doğrular $x-2t=0$ ve $x+2t=4$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}=u_{xx}$, $u_t(x,0)=0$ ve $|x|\le1$ için $u(x,0)=1$, $|x|>1$ için
+$u(x,0)=0$ olsun. $u(0,\tfrac12)$, $u(0,2)$ ve $u(2,\tfrac32)$ değerlerini
+bulunuz.
+\end{soru}
+
+\cozum Kısım~\dn{sec:genellestirilmis}'teki genelleştirilmiş çözüm tanımı sürekli $f$
+içindir. Burada $f$ süreksiz olduğundan D'Alembert formülünü biçimsel olarak
+uyguluyoruz; $u$ karakteristikler boyunca süreksiz olur. $c=1$ ve $g=0$ ile
+\[
+  u(x,t)=\frac{f(x+t)+f(x-t)}{2},\qquad
+  f(x)=\begin{cases}1,&|x|\leq1,\\ 0,&|x|>1.\end{cases}
+\]
+
+\adim{$u(0,\tfrac12)$} $f(\tfrac12)=1$, $f(-\tfrac12)=1$:
+$u=\frac{1+1}{2}=1$.
+
+\adim{$u(0,2)$} $f(2)=0$, $f(-2)=0$: $u=0$.
+
+\adim{$u(2,\tfrac32)$} $f(\tfrac72)=0$, $f(\tfrac12)=1$: $u=\frac{0+1}2=\frac12$.
+
+\adim{Resim} $x\pm t=\pm1$ doğruları $(x,t)$ yarı düzlemini bölgelere ayırır
+(Şekil~\ref{fig:c6-bolgeler}). İki argüman da $[-1,1]$ içindeyse $u=1$,
+yalnızca biri içindeyse $u=\frac12$, hiçbiri değilse $u=0$ olur. Başlangıçtaki
+dikdörtgen darbe, yükseklikleri $\frac12$ olan iki darbeye ayrılır; biri sağa,
+biri sola gider. $t>1$ olduktan sonra iki darbe birbirinden ayrılır ve
+orijinde $u=0$ olur.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.9,yscale=0.9,font=\small]
+  \fill[ktdacikmavi] (-1,0) -- (0,1) -- (1,0) -- cycle;
+  \fill[ktdacikturuncu] (1,0) -- (0,1) -- (1.5,2.5) -- (3.5,2.5) -- cycle;
+  \fill[ktdacikturuncu] (-1,0) -- (0,1) -- (-1.5,2.5) -- (-3.5,2.5) -- cycle;
+  \draw[-{Stealth}] (-4,0) -- (4.2,0) node[right]{$x$};
+  \draw[-{Stealth}] (0,-0.2) -- (0,2.8) node[above]{$t$};
+  \draw[ktdgri] (-1,0) -- (1.5,2.5);
+  \draw[ktdgri] (1,0) -- (3.5,2.5);
+  \draw[ktdgri] (1,0) -- (-1.5,2.5);
+  \draw[ktdgri] (-1,0) -- (-3.5,2.5);
+  \node at (0.35,0.25) {$1$};
+  \node at (1.2,0.75) {$\tfrac12$};
+  \node at (-1.2,0.75) {$\tfrac12$};
+  \node at (0.4,2.1) {$0$};
+  \node at (3.6,0.6) {$0$};
+  \node at (-3.6,0.6) {$0$};
+  \fill[ktdkirmizi] (0,0.5) circle (1.5pt);
+  \fill[ktdkirmizi] (0,2) circle (1.5pt);
+  \fill[ktdkirmizi] (2,1.5) circle (1.5pt) node[right]{$(2,\frac32)$};
+  \node[below] at (-1,0) {$-1$};
+  \node[below] at (1,0) {$1$};
+\end{tikzpicture}
+\caption[Alıştırma 6.8: çözümün değer aldığı bölgeler]{Alıştırma~6.8: $x\pm t=\pm1$
+karakteristikleri düzlemi $u=1$, $u=\frac12$ ve $u=0$ bölgelerine ayırır.
+Kırmızı noktalar sorudaki üç noktadır.}
+\label{fig:c6-bolgeler}
+\end{figure}
+
+\begin{uyari}
+Üç nokta da bölgelerin içindedir. Ama $x\pm t=\pm1$ doğrularının üzerindeki
+noktalarda durum farklıdır. Örneğin $x-t=1$ doğrusu, verinin süreksiz olduğu
+$x=1$ noktasından çıkar. Çözüm bu doğru üzerinde süreksizdir: bir yanında
+$\frac12$, öbür yanında $0$ değerini alır. Doğrunun üzerindeki bir noktada
+($(2,1)$ gibi) formülün verdiği değer, $f$'nin $x=1$'de nasıl tanımlandığına
+bağlıdır. Genelleştirilmiş çözümlerde süreksizlikler karakteristikler boyunca
+taşınır.
+\end{uyari}
+
+\begin{sonuc}
+$u(0,\tfrac12)=1$, \;$u(0,2)=0$, \;$u(2,\tfrac32)=\tfrac12$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}=u_{xx}$, $u(x,0)=0$ ve $|x|\le1$ için $u_t(x,0)=1$, $|x|>1$ için
+$u_t(x,0)=0$ olsun. $u(0,t)$'yi $t\ge0$ için bulunuz.
+\end{soru}
+
+\cozum
+\adim{Formül} $c=1$, $f=0$ olduğundan
+\[
+  u(0,t)=\frac12\int_{-t}^{t}g(s)\,ds .
+\]
+
+\adim{İntegral} $g$, $[-1,1]$'de $1$, dışında $0$'dır. Dolayısıyla integral,
+$[-t,t]$ ile $[-1,1]$ aralıklarının kesişiminin uzunluğudur:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $0\leq t\leq1$: kesişim $[-t,t]$, uzunluk $2t$; $u(0,t)=t$.
+  \item $t\geq1$: kesişim $[-1,1]$, uzunluk $2$; $u(0,t)=1$.
+\end{itemize}
+$g$ süreksiz olduğundan Teorem~\dn{teo:dalembert}'in $g\in C^1$ varsayımı
+sağlanmaz; çözüm genelleştirilmiş anlamdadır. $u$ süreklidir ama $x\pm t=\pm1$
+doğrularında türevi sıçrar.
+
+\adim{Yorum} Orijin, bağımlılık bölgesi $[-t,t]$ hızın sıfırdan farklı olduğu
+bütün aralığı kapsayana kadar ($t=1$) lineer olarak yükselir; sonra artık
+yeni bir ``itki'' almaz ve $1$ yüksekliğinde kalır. $u(0,t)=\min(t,1)$ sürekli
+ama $t=1$'de köşelidir.
+
+\begin{sonuc}
+$u(0,t)=t$ \;($0\leq t\leq1$), \quad $u(0,t)=1$ \;($t\geq1$); yani
+$u(0,t)=\min(t,1)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+(Hadamard örneği) $u_{xx}+u_{yy}=0$, $u(x,0)=0$,
+$u_y(x,0)=\tfrac1n\sin nx$ probleminin çözümünün
+$u_n=\tfrac1{n^2}\sin nx\,\sinh ny$ olduğunu gösteriniz. $n\to\infty$ iken
+verilerin sıfıra gittiğini, buna karşın her $y>0$ için çözümün sınırsız
+büyüdüğünü gösterip problemin iyi kurulmuş olmadığını açıklayınız.
+\end{soru}
+
+\cozum
+\adim{Denklem}
+\[
+  (u_n)_{xx}=-\sin nx\,\sinh ny,\qquad (u_n)_{yy}=\sin nx\,\sinh ny
+\]
+olduğundan $(u_n)_{xx}+(u_n)_{yy}=0$.
+
+\adim{Koşullar} $\sinh0=0$ olduğundan $u_n(x,0)=0$.
+$(u_n)_y=\frac1n\sin nx\,\cosh ny$ ve $\cosh0=1$ olduğundan
+$(u_n)_y(x,0)=\frac1n\sin nx$.
+
+\adim{Veriler sıfıra gider} Her $x$ için
+\[
+  |u_n(x,0)|=0,\qquad |(u_n)_y(x,0)|\leq\frac1n\xrightarrow[n\to\infty]{}0 .
+\]
+Yani veriler, $u\equiv0$ çözümünü veren sıfır verilere düzgün olarak
+yaklaşır.
+
+\adim{Çözümler patlar} Sabit bir $y>0$ için $x=\frac{\pi}{2n}$ noktasında
+$\sin nx=1$ olur ve
+\[
+  \sup_x|u_n(x,y)|=\frac{\sinh ny}{n^2}\geq\frac{e^{ny}-1}{2n^2}
+  \xrightarrow[n\to\infty]{}\infty .
+\]
+Üstel büyüme, $n^2$ ile bölmeyi kolayca yener. Örneğin $y=1$ için $n=10$'da
+verinin büyüklüğü $0{,}1$ iken çözüm yaklaşık $110$'a, $n=20$'de veri $0{,}05$
+iken çözüm yaklaşık $6\cdot10^5$'e ulaşır.
+
+\adim{Neden iyi kurulmuş değil?} Tanım~\dn{tan:iyikurulmus}'in üçüncü
+koşulu, verilerdeki küçük değişikliklerin çözümde küçük değişikliklere yol
+açmasını ister. Burada verilerdeki fark ($u_n$ ile $0$ arasında) istediğimiz
+kadar küçük olabildiği hâlde, çözümlerdeki fark her $y>0$ yüksekliğinde
+istediğimiz kadar büyüktür. Çözüm verilere sürekli bağlı değildir; problem
+(Hadamard anlamında) iyi kurulmuş değildir.
+
+\begin{notkutusu}[Dalga denklemiyle karşılaştırma]
+Aynı tür başlangıç verisi dalga denklemi ($u_{tt}=u_{xx}$) için verilseydi
+çözüm $u_n=\frac1{n^2}\sin nx\,\sin nt$ olurdu ve $|u_n|\leq1/n^2$
+kalırdı; Teorem~\dn{teo:surekli} bu kararlılığı garanti eder. Fark,
+denklemin tipindedir: Laplace denklemi eliptiktir ve ona uygun koşullar
+başlangıç değil \emph{sınır} koşullarıdır (Bölüm~8).
+\end{notkutusu}
+
+\begin{sonuc}
+$u_n$ denklemi ve koşulları sağlar. $|u_y(x,0)|\leq1/n\to0$ iken her $y>0$
+için $\sup_x|u_n|=\sinh(ny)/n^2\to\infty$. Çözüm verilere sürekli bağlı
+olmadığından problem iyi kurulmuş değildir.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Homojen olmayan denklem}
+
+\begin{soru}{1}
+$u_{tt}-u_{xx}=2$, $u(x,0)=u_t(x,0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Formül} Veriler sıfır olduğundan Teorem~\dn{teo:duhamel}'daki yalnız son
+terim kalır ($c=1$):
+\[
+  u(x,t)=\frac12\iint_\Delta 2\,d\xi\,d\tau=\text{Alan}(\Delta).
+\]
+
+\adim{Üçgenin alanı} $(x,t)$ noktasının karakteristik üçgeninin tabanı
+$[x-t,x+t]$ (uzunluk $2t$), yüksekliği $t$'dir:
+\[
+  \text{Alan}(\Delta)=\frac12\cdot2t\cdot t=t^2 .
+\]
+
+\adim{Çözüm} $u(x,t)=t^2$.
+
+\saglama $u_{tt}=2$, $u_{xx}=0$, $u(x,0)=0$, $u_t(x,0)=0$.
+
+\begin{notkutusu}
+Kaynak $x$'e bağlı olmadığında çözümü $x$'ten bağımsız aramak da doğaldır:
+$u=T(t)$ için $T''=2$, $T(0)=T'(0)=0$, buradan $T=t^2$.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,t)=t^2$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}-u_{xx}=\sin x$, $u(x,0)=u_t(x,0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Formül} $c=1$, veriler sıfır:
+\[
+  u(x,t)=\frac12\int_0^t\int_{x-(t-\tau)}^{x+(t-\tau)}\sin\xi\,d\xi\,d\tau .
+\]
+
+\adim{İç integral} $s=t-\tau$ yazalım:
+\[
+  \int_{x-s}^{x+s}\sin\xi\,d\xi=\cos(x-s)-\cos(x+s)=2\sin x\,\sin s .
+\]
+
+\adim{Dış integral}
+\[
+  u(x,t)=\frac12\int_0^t2\sin x\,\sin(t-\tau)\,d\tau=\sin x\int_0^t\sin s\,ds
+  =\sin x\,(1-\cos t).
+\]
+
+\begin{notkutusu}[Kısa yol: ayrık çözüm]
+Kaynak $\sin x$ biçiminde olduğundan $u=T(t)\sin x$ denenebilir:
+$T''\sin x+T\sin x=\sin x$, yani $T''+T=1$, $T(0)=T'(0)=0$. Çözüm
+$T=1-\cos t$; aynı sonuç.
+\end{notkutusu}
+
+\saglama $u_{tt}=\sin x\cos t$, $u_{xx}=-\sin x\,(1-\cos t)$. Buradan
+$u_{tt}-u_{xx}=\sin x$. $t=0$'da $u=0$ ve $u_t=\sin x\sin0=0$.
+
+\begin{sonuc}
+$u(x,t)=(1-\cos t)\sin x$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}-4u_{xx}=e^x$, $u(x,0)=u_t(x,0)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Formül} $c=2$, $\frac1{2c}=\frac14$:
+\[
+  u(x,t)=\frac14\int_0^t\int_{x-2(t-\tau)}^{x+2(t-\tau)}e^{\xi}\,d\xi\,d\tau .
+\]
+
+\adim{İç integral} $s=t-\tau$ ile
+\[
+  \int_{x-2s}^{x+2s}e^{\xi}\,d\xi=e^{x}\big(e^{2s}-e^{-2s}\big)=2e^{x}\sinh2s .
+\]
+
+\adim{Dış integral}
+\[
+  u=\frac14\int_0^t2e^x\sinh2s\,ds=\frac{e^x}{4}\big[\cosh2s\big]_0^t
+  =\frac{e^x}{4}\,(\cosh2t-1).
+\]
+
+\adim{Sadeleştirme} $\cosh2t-1=2\sinh^2t$ özdeşliğiyle
+\[
+  u(x,t)=\frac12\,e^x\sinh^2t
+  =\frac18\,e^x\big(e^{2t}-2+e^{-2t}\big).
+\]
+
+\saglama $u_{tt}=\frac12e^x\cdot2\cosh2t=e^x\cosh2t$ ve
+$4u_{xx}=4u=e^x(\cosh2t-1)$ olur. Buradan $u_{tt}-4u_{xx}=e^x$. Ayrıca
+$u(x,0)=0$ ve $u_t(x,0)=\frac12e^x\sinh0=0$.
+
+\begin{sonuc}
+$u(x,t)=\dfrac12\,e^x\sinh^2t=\dfrac18\,e^x\big(e^{2t}-2+e^{-2t}\big)$.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Uçları sabit tel}
+
+\begin{soru}{1}
+$0<x<1$ aralığında $u_{tt}=u_{xx}$ denklemini, $u(x,0)=\sin2\pi x$,
+$u_t(x,0)=0$ ve $u(0,t)=u(1,t)=0$ koşullarıyla birlikte çözünüz.
+\end{soru}
+
+\cozum
+\adim{Fourier serisi} Teorem~\dn{teo:fourier6}'de $L=1$, $c=1$:
+\[
+  u=\sum_{n\geq1}\sin n\pi x\,\big[A_n\cos n\pi t+B_n\sin n\pi t\big].
+\]
+
+\adim{Katsayılar} $u(x,0)=\sum A_n\sin n\pi x=\sin2\pi x$ eşitliği, sinüslerin
+dikliğinden $A_2=1$ ve $n\neq2$ için $A_n=0$ verir. $g=0$ olduğundan bütün
+$B_n=0$.
+
+\adim{Çözüm}
+\[
+  u(x,t)=\sin2\pi x\,\cos2\pi t .
+\]
+
+\saglama $u_{tt}=-4\pi^2u=u_{xx}$; $u(0,t)=u(1,t)=0$; $u(x,0)=\sin2\pi x$;
+$u_t(x,0)=0$. (D'Alembert ile de: $\sin2\pi x$ zaten tek ve 2 periyotludur,
+genişletmeye gerek yoktur; $\frac12[\sin2\pi(x+t)+\sin2\pi(x-t)]$ aynı
+sonucu verir.)
+
+\begin{sonuc}
+$u(x,t)=\sin2\pi x\,\cos2\pi t$ (ikinci mod; $x=\tfrac12$'de düğüm).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{tt}=4u_{xx}$, $0<x<\pi$; $u(x,0)=0$, $u_t(x,0)=\sin x+2\sin3x$;
+$u(0,t)=u(\pi,t)=0$ problemini çözünüz.
+\end{soru}
+
+\cozum
+\adim{Seri} $L=\pi$, $c=2$: modlar $\sin nx\,\big[A_n\cos2nt+B_n\sin2nt\big]$.
+
+\adim{$A_n$} $u(x,0)=0$ olduğundan bütün $A_n=0$.
+
+\adim{$B_n$} $t$'ye göre türev alıp $t=0$ yazalım:
+\[
+  u_t(x,0)=\sum_{n\geq1}2n\,B_n\sin nx=\sin x+2\sin3x .
+\]
+Katsayılar karşılaştırılırsa $2B_1=1$ ve $6B_3=2$, diğerleri sıfır:
+\[
+  B_1=\frac12,\qquad B_3=\frac13 .
+\]
+(\dneq{eq:katsayi6} formülüyle de: $B_1=\frac{2}{1\cdot\pi\cdot2}\int_0^\pi
+\sin^2x\,dx=\frac1\pi\cdot\frac\pi2=\frac12$.)
+
+\adim{Çözüm}
+\[
+  u(x,t)=\frac12\sin x\,\sin2t+\frac13\sin3x\,\sin6t .
+\]
+
+\saglama $u(x,0)=0$ ve $u_t(x,0)=\sin x+2\sin3x$ sağlanır. Ayrıca
+$n=1,3$ için her terimde $u_{tt}=-4n^2u=4u_{xx}$ olur.
+
+\begin{sonuc}
+$u(x,t)=\dfrac12\sin x\,\sin2t+\dfrac13\sin3x\,\sin6t$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+(Çekilmiş tel) $u_{tt}=u_{xx}$, $0<x<1$; $u_t(x,0)=0$; $u(0,t)=u(1,t)=0$
+ve $u(x,0)$, $0\le x\le\tfrac12$ için $x$, $\tfrac12\le x\le1$ için $1-x$
+olsun. Fourier serisi çözümünü bulunuz. Hangi modlar hiç uyarılmaz?
+\end{soru}
+
+\cozum
+\adim{Seri} $L=1$, $c=1$ ve $g=0$ olduğundan $B_n=0$:
+\[
+  u(x,t)=\sum_{n\geq1}A_n\sin n\pi x\,\cos n\pi t,\qquad
+  A_n=2\int_0^1f(x)\sin n\pi x\,dx .
+\]
+
+\adim{İlk yarının integrali} Kısmi integrasyonla
+$\int x\sin kx\,dx=-\frac{x\cos kx}{k}+\frac{\sin kx}{k^2}$. $k=n\pi$ ile
+\[
+  I_n=\int_0^{1/2}x\sin n\pi x\,dx=-\frac{\cos(n\pi/2)}{2n\pi}+\frac{\sin(n\pi/2)}{n^2\pi^2}.
+\]
+
+\adim{İkinci yarı: simetri} $\int_{1/2}^1(1-x)\sin n\pi x\,dx$ integralinde
+$y=1-x$ yazalım. $\sin(n\pi-n\pi y)=-(-1)^n\sin n\pi y$ olduğundan bu integral
+$(-1)^{n+1}I_n$'ye eşittir. Böylece
+\[
+  A_n=2\big(1+(-1)^{n+1}\big)\,I_n .
+\]
+
+\adim{Tek ve çift $n$}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $n$ çift: $1+(-1)^{n+1}=0$, yani $A_n=0$.
+  \item $n$ tek: $\cos(n\pi/2)=0$ olduğundan
+        $I_n=\dfrac{\sin(n\pi/2)}{n^2\pi^2}$ ve $A_n=4I_n$.
+\end{itemize}
+Çift $n$ için $\sin(n\pi/2)=0$ olduğundan iki durum tek formülde birleşir:
+\[
+  A_n=\frac{4\sin(n\pi/2)}{n^2\pi^2}.
+\]
+
+\adim{Çözüm}
+\[
+  u(x,t)=\frac{4}{\pi^2}\sum_{n=1}^{\infty}\frac{\sin(n\pi/2)}{n^2}\,
+  \sin n\pi x\,\cos n\pi t
+\]
+\[
+  =\frac{4}{\pi^2}\Big[\sin\pi x\cos\pi t-\frac19\sin3\pi x\cos3\pi t
+  +\frac1{25}\sin5\pi x\cos5\pi t-\cdots\Big].
+\]
+
+\adim{Uyarılmayan modlar} Çift numaralı modların ($n=2,4,6,\dots$) katsayısı
+sıfırdır. Bu modların özfonksiyonu $\sin n\pi x$, telin çekildiği
+$x=\frac12$ noktasında sıfırdır (düğüm noktası). Genel kural: tel bir
+modun düğüm noktasından çekilirse o mod uyarılmaz. Katsayıların $1/n^2$ gibi
+azalması, köşeli başlangıç biçiminin bir sonucudur.
+
+\adim{Hareketin resmi} Tek ve 2 periyotlu genişletmeyle D'Alembert formülü
+çözümün gerçek biçimini gösterir (Şekil~\ref{fig:c6-tel}): köşe ikiye ayrılır,
+iki köşe uçlara doğru ilerler ve tel yamuk biçimleri alır. $t=\frac12$'de
+tel düzdür, $t=1$'de ilk biçimin ters çevrilmişi olur ve hareket 2
+periyotla tekrar eder.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=10cm,height=5cm,xmin=0,xmax=1,ymin=-0.55,ymax=0.58,
+    xlabel=$x$,ylabel=$u$,xtick={0,0.5,1},ytick={-0.5,0.5},
+    legend style={draw=none,font=\small,at={(0.5,1.03)},anchor=south},legend columns=4]
+  \addplot[ktdmavi,thick] coordinates {(0.000,0.0000) (0.020,0.0200) (0.040,0.0400) (0.060,0.0600) (0.080,0.0800) (0.100,0.1000) (0.120,0.1200) (0.140,0.1400) (0.160,0.1600) (0.180,0.1800) (0.200,0.2000) (0.220,0.2200) (0.240,0.2400) (0.260,0.2600) (0.280,0.2800) (0.300,0.3000) (0.320,0.3200) (0.340,0.3400) (0.360,0.3600) (0.380,0.3800) (0.400,0.4000) (0.420,0.4200) (0.440,0.4400) (0.460,0.4600) (0.480,0.4800) (0.500,0.5000) (0.520,0.4800) (0.540,0.4600) (0.560,0.4400) (0.580,0.4200) (0.600,0.4000) (0.620,0.3800) (0.640,0.3600) (0.660,0.3400) (0.680,0.3200) (0.700,0.3000) (0.720,0.2800) (0.740,0.2600) (0.760,0.2400) (0.780,0.2200) (0.800,0.2000) (0.820,0.1800) (0.840,0.1600) (0.860,0.1400) (0.880,0.1200) (0.900,0.1000) (0.920,0.0800) (0.940,0.0600) (0.960,0.0400) (0.980,0.0200) (1.000,-0.0000)};
+  \addplot[ktdturuncu,thick,dashed] coordinates {(0.000,-0.0000) (0.020,0.0200) (0.040,0.0400) (0.060,0.0600) (0.080,0.0800) (0.100,0.1000) (0.120,0.1200) (0.140,0.1400) (0.160,0.1600) (0.180,0.1800) (0.200,0.2000) (0.220,0.2200) (0.240,0.2400) (0.260,0.2600) (0.280,0.2800) (0.300,0.3000) (0.320,0.3200) (0.340,0.3400) (0.360,0.3500) (0.380,0.3500) (0.400,0.3500) (0.420,0.3500) (0.440,0.3500) (0.460,0.3500) (0.480,0.3500) (0.500,0.3500) (0.520,0.3500) (0.540,0.3500) (0.560,0.3500) (0.580,0.3500) (0.600,0.3500) (0.620,0.3500) (0.640,0.3500) (0.660,0.3400) (0.680,0.3200) (0.700,0.3000) (0.720,0.2800) (0.740,0.2600) (0.760,0.2400) (0.780,0.2200) (0.800,0.2000) (0.820,0.1800) (0.840,0.1600) (0.860,0.1400) (0.880,0.1200) (0.900,0.1000) (0.920,0.0800) (0.940,0.0600) (0.960,0.0400) (0.980,0.0200) (1.000,0.0000)};
+  \addplot[ktdyesil,thick,dotted] coordinates {(0.000,0.0000) (0.020,0.0200) (0.040,0.0400) (0.060,0.0600) (0.080,0.0800) (0.100,0.1000) (0.120,0.1200) (0.140,0.1400) (0.160,0.1600) (0.180,0.1800) (0.200,0.2000) (0.220,0.2000) (0.240,0.2000) (0.260,0.2000) (0.280,0.2000) (0.300,0.2000) (0.320,0.2000) (0.340,0.2000) (0.360,0.2000) (0.380,0.2000) (0.400,0.2000) (0.420,0.2000) (0.440,0.2000) (0.460,0.2000) (0.480,0.2000) (0.500,0.2000) (0.520,0.2000) (0.540,0.2000) (0.560,0.2000) (0.580,0.2000) (0.600,0.2000) (0.620,0.2000) (0.640,0.2000) (0.660,0.2000) (0.680,0.2000) (0.700,0.2000) (0.720,0.2000) (0.740,0.2000) (0.760,0.2000) (0.780,0.2000) (0.800,0.2000) (0.820,0.1800) (0.840,0.1600) (0.860,0.1400) (0.880,0.1200) (0.900,0.1000) (0.920,0.0800) (0.940,0.0600) (0.960,0.0400) (0.980,0.0200) (1.000,0.0000)};
+  \addplot[ktdmor,thick,dashdotted] coordinates {(0.000,0.0000) (0.020,0.0000) (0.040,0.0000) (0.060,0.0000) (0.080,0.0000) (0.100,-0.0000) (0.120,-0.0000) (0.140,-0.0000) (0.160,-0.0000) (0.180,0.0000) (0.200,0.0000) (0.220,0.0000) (0.240,0.0000) (0.260,0.0000) (0.280,0.0000) (0.300,0.0000) (0.320,0.0000) (0.340,0.0000) (0.360,0.0000) (0.380,0.0000) (0.400,0.0000) (0.420,0.0000) (0.440,0.0000) (0.460,0.0000) (0.480,0.0000) (0.500,0.0000) (0.520,0.0000) (0.540,0.0000) (0.560,0.0000) (0.580,0.0000) (0.600,0.0000) (0.620,0.0000) (0.640,0.0000) (0.660,0.0000) (0.680,0.0000) (0.700,-0.0000) (0.720,0.0000) (0.740,-0.0000) (0.760,0.0000) (0.780,-0.0000) (0.800,0.0000) (0.820,0.0000) (0.840,0.0000) (0.860,0.0000) (0.880,0.0000) (0.900,0.0000) (0.920,0.0000) (0.940,0.0000) (0.960,0.0000) (0.980,0.0000) (1.000,0.0000)};
+  \legend{$t=0$,$t=0{,}15$,$t=0{,}3$,$t=0{,}5$}
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 6.16: çekilmiş telin hareketi]{Alıştırma~6.16: çekilmiş
+telin farklı anlardaki biçimi (D'Alembert formülü ve tek genişletmeyle
+hesaplanmıştır). Köşe ikiye ayrılıp uçlara doğru ilerler; tel yamuk
+biçimleri alarak $t=1$'de ters dönmüş üçgene ulaşır.}
+\label{fig:c6-tel}
+\end{figure}
+
+\begin{sonuc}
+$A_n=\dfrac{4\sin(n\pi/2)}{n^2\pi^2}$,
+$u=\dfrac4{\pi^2}\displaystyle\sum_{n=1}^\infty\dfrac{\sin(n\pi/2)}{n^2}\sin n\pi x\cos n\pi t$.
+Çift modlar ($x=\tfrac12$'de düğümü olanlar) uyarılmaz.
+\end{sonuc}

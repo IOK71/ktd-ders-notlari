@@ -1,0 +1,554 @@
+\chapter{Laplace Denklemi}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Harmonik fonksiyon (Tanım~\dn{tan:harmonik}). Bölüm girişindeki
+        hatırlatmada verilen kutupsal Laplace operatörü:
+        \[
+          \Delta u=u_{rr}+\frac1r\,u_r+\frac1{r^2}\,u_{\theta\theta}.
+        \]
+  \item Neumann probleminin koşulu (Tanım~\dn{tan:sinirdeger} ve sonrasındaki not).
+  \item Dikdörtgende Dirichlet problemi (Teorem~\dn{teo:dikdortgen}):
+        \[
+          u=\sum_{n=1}^{\infty}b_n\frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}\sin\frac{n\pi x}{a},
+          \qquad b_n=\frac2a\int_0^af(x)\sin\frac{n\pi x}{a}\,dx .
+        \]
+        Başka bir kenardaki veri için $y\mapsto b-y$ ya da $x\leftrightarrow y$
+        (Örnek~\dn{orn:ikikenar} öncesindeki paragraf).
+  \item Daire için çözüm \dneq{eq:daireseri} (Teorem~\dn{teo:daire}),
+        Poisson formülü (Teorem~\dn{teo:poisson}) ve ortalama değer özelliği
+        (Teorem~\dn{teo:ortalama}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{Harmonik fonksiyonlar ve sınır değer problemleri}
+
+\begin{soru}{1}
+$x^2-y^2$, $e^x\cos y$ ve (başlangıç noktası dışında) $\ln(x^2+y^2)$
+fonksiyonlarının harmonik olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+Her fonksiyon için $u_{xx}+u_{yy}=0$ olduğunu göstereceğiz. Üç fonksiyon da
+tanımlı oldukları bölgede iki kez sürekli türevlenebilirdir.
+
+\adim{$u=x^2-y^2$} $u_{xx}=2$ ve $u_{yy}=-2$ olduğundan toplam sıfırdır.
+
+\adim{$u=e^x\cos y$} $u_{xx}=e^x\cos y$ ve $u_{yy}=-e^x\cos y$ olduğundan
+toplam sıfırdır.
+
+\adim{$u=\ln(x^2+y^2)$} $r^2=x^2+y^2\ne0$ olsun. Birinci türev
+$u_x=2x/r^2$ olur. Bölüm türev kuralıyla, $(r^2)_x=2x$ kullanılarak
+\[
+  u_{xx}=\frac{2r^2-2x\cdot2x}{r^4}=\frac{2(y^2-x^2)}{r^4}
+\]
+bulunur. Fonksiyon $x$ ve $y$'ye göre simetrik olduğundan $x$ ile $y$'nin
+yerleri değiştirilerek
+\[
+  u_{yy}=\frac{2(x^2-y^2)}{r^4}=-u_{xx}
+\]
+elde edilir. Toplam sıfırdır.
+
+\begin{notkutusu}
+$\ln(x^2+y^2)=2\ln r$ fonksiyonu orijinde tanımsızdır; bu yüzden yalnız
+orijin dışında harmoniktir. Kutupsal biçimde de kolayca görülür:
+$u=2\ln r$ için $u_{rr}+\frac1ru_r=-\frac2{r^2}+\frac2{r^2}=0$ olur.
+Bu, daire probleminde $B_0\ln r$ teriminin neden atıldığını da hatırlatır
+(Kısım~\dn{sec:daire}).
+\end{notkutusu}
+
+\begin{sonuc}
+Üç fonksiyon da $u_{xx}+u_{yy}=0$ denklemini sağlar. Üçüncüsü için
+$u_{xx}=2(y^2-x^2)/r^4$ ve $u_{yy}=-u_{xx}$ olur.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u=x^3+\alpha\,xy^2$ fonksiyonunun harmonik olması için $\alpha$ ne
+olmalıdır?
+\end{soru}
+
+\cozum
+\adim{Türevler} $u_{xx}=6x$ ve $u_{yy}=2\alpha x$ bulunur.
+
+\adim{Koşul} $\Delta u=(6+2\alpha)x$ ifadesinin her $x$ için sıfır olması
+gerekir. Bu ancak $6+2\alpha=0$, yani $\alpha=-3$ ile mümkündür.
+
+\saglama $u=x^3-3xy^2$ için $u_{xx}=6x$ ve $u_{yy}=-6x$ olur, toplam sıfırdır.
+Bu fonksiyon, $r^3\cos3\theta$ dairesel harmoniğidir (Alıştırma~8.3).
+
+\begin{sonuc}
+$\alpha=-3$; harmonik fonksiyon $u=x^3-3xy^2$'dir.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+Hatırlatmadaki kutupsal Laplace operatörünü kullanarak $r^n\cos n\theta$ ve
+$r^n\sin n\theta$ fonksiyonlarının harmonik olduğunu gösteriniz.
+\end{soru}
+
+\cozum
+\adim{Türevler} $u=r^n\cos n\theta$ için
+\[
+  u_r=nr^{n-1}\cos n\theta,\qquad u_{rr}=n(n-1)r^{n-2}\cos n\theta,\qquad
+  u_{\theta\theta}=-n^2r^n\cos n\theta .
+\]
+
+\adim{Toplam} Kutupsal Laplace operatörünün üç terimi:
+\[
+  u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}
+  =\big[n(n-1)+n-n^2\big]r^{n-2}\cos n\theta=0 .
+\]
+
+\adim{Sinüs} $u=r^n\sin n\theta$ için aynı hesap yapılır; yalnız
+$\cos n\theta$ yerine $\sin n\theta$ yazılır, çünkü
+$(\sin n\theta)''=-n^2\sin n\theta$'dır. Katsayıların toplamı yine sıfırdır.
+
+\saglama $n=2$ için $r^2\cos2\theta=x^2-y^2$ olur ve bu fonksiyonun harmonik
+olduğunu Alıştırma~8.1'de Kartezyen koordinatlarda görmüştük.
+
+\begin{sonuc}
+Üç terim sırasıyla $n(n-1)$, $n$ ve $-n^2$ katsayılarıyla
+$r^{n-2}\cos n\theta$ verir; toplamları sıfırdır. Sinüs için de aynıdır.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+Diverjans teoremini kullanarak, Neumann probleminin bir çözümü varsa
+$\oint_Cf\,ds=0$ olması gerektiğini gösteriniz. Çözüm varsa neden tek
+olamaz?
+\end{soru}
+
+\cozum
+\adim{Diverjans teoremi} Sınırı $C$ olan $D$ bölgesinde sürekli
+türevlenebilir bir $\mathbf F$ vektör alanı için
+\[
+  \iint_D\nabla\cdot\mathbf F\,dA=\oint_C\mathbf F\cdot\mathbf n\,ds
+\]
+geçerlidir. Burada $\mathbf n$ dış birim normaldir.
+
+\adim{Alanın seçimi} $u$, Neumann probleminin bir çözümü olsun. Vektör
+alanı olarak $u$'nun gradyanını, yani $\mathbf F=\nabla u=(u_x,u_y)$
+alanını seçelim. O zaman
+\[
+  \nabla\cdot\mathbf F=u_{xx}+u_{yy}=\Delta u=0,\qquad
+  \mathbf F\cdot\mathbf n=\nabla u\cdot\mathbf n=\frac{\partial u}{\partial n}=f
+\]
+olur.
+
+\adim{Gerek koşul} Teoremde yerine koyarsak
+\[
+  \oint_Cf\,ds=\oint_C\frac{\partial u}{\partial n}\,ds=\iint_D\Delta u\,dA=0
+\]
+bulunur. Demek ki $\oint_Cf\,ds\ne0$ ise çözüm yoktur.
+
+\adim{Teklik neden yok} $u$ bir çözüm, $c$ herhangi bir sabit olsun.
+Sabitin türevleri sıfır olduğundan
+\[
+  \Delta(u+c)=\Delta u=0,\qquad
+  \frac{\partial(u+c)}{\partial n}=\frac{\partial u}{\partial n}=f
+\]
+olur. Yani $u+c$ de çözümdür; bu yüzden çözüm tek değildir. İki çözümün
+farkının yalnızca bir sabit olabileceği aşağıdaki notta gösteriliyor.
+
+\begin{notkutusu}[Fiziksel yorum ve ek bilgi]
+$f$, sınırdan içeri giren ısı akısıyla orantılıdır. Kararlı durumda levhada ısı birikemez;
+giren toplam ısı çıkana eşit olmalıdır. Ayrıca sabit eklemek, akıları
+değiştirmeden bütün sıcaklıkları aynı miktarda kaydırmak demektir.
+Sabit farkı dışında başka bir belirsizlik olmadığı da gösterilebilir:
+iki çözümün farkı $w$ için diverjans teoremi $\mathbf F=w\nabla w$ alanına
+uygulanır. $\nabla\cdot(w\nabla w)=|\nabla w|^2+w\,\Delta w=|\nabla w|^2$ ve
+sınırda $w\,\partial w/\partial n=0$ olduğundan $\iint_D|\nabla w|^2\,dA=0$
+çıkar. Böylece $\nabla w=0$ olur ve $D$ bağlantılı olduğundan $w$ sabittir.
+\end{notkutusu}
+
+\begin{sonuc}
+$\oint_C\dfrac{\partial u}{\partial n}\,ds=\iint_D\Delta u\,dA=0$ olduğundan
+$\oint_Cf\,ds=0$ gerekir. $u$ çözümse her $c$ sabiti için $u+c$ de
+çözümdür; bu yüzden çözüm tek değildir.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Dikdörtgen}
+
+\begin{soru}{1}
+$0<x<\pi$, $0<y<1$ dikdörtgeninde $\Delta u=0$ denklemini, üst kenarda
+$u(x,1)=\sin2x$ ve diğer üç kenarda $u=0$ koşuluyla çözünüz.
+\end{soru}
+
+\cozum
+\adim{Veriler} $a=\pi$, $b=1$ ve $f(x)=\sin2x$. $f$ düzgündür ve
+$f(0)=f(\pi)=0$ olduğundan Teorem~\dn{teo:dikdortgen} uygulanır.
+Özfonksiyonlar $\sin nx$, $y$ çarpanları $\sinh ny/\sinh n$'dir.
+
+\adim{Katsayılar} $f$ tek bir sinüs terimidir: $b_2=1$, diğerleri sıfırdır.
+
+\adim{Çözüm} \dneq{eq:dikdortgencozum} formülünde yalnız $n=2$ terimi kalır:
+\[
+  u(x,y)=\frac{\sinh2y}{\sinh2}\,\sin2x .
+\]
+
+\saglama $u_{xx}=-4u$ ve $u_{yy}=4u$ olduğundan $\Delta u=0$'dır.
+$u(0,y)=u(\pi,y)=0$ ve $u(x,0)=0$ sağlanır, çünkü $\sinh0=0$'dır. Son olarak
+$u(x,1)=\sin2x$ olur.
+
+\begin{sonuc}
+$u(x,y)=\dfrac{\sinh2y}{\sinh2}\,\sin2x$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+Kenar uzunluğu $\pi$ olan karede $\Delta u=0$ denklemini, üst kenarda
+$u(x,\pi)=x(\pi-x)$ ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\end{soru}
+
+\cozum
+\adim{Veriler} $a=b=\pi$ ve $f(x)=x(\pi-x)$. $f(0)=f(\pi)=0$ olduğundan
+Teorem~\dn{teo:dikdortgen} uygulanır.
+
+\adim{Katsayılar} $b_n=\frac2\pi\int_0^\pi x(\pi-x)\sin nx\,dx$ integralini iki
+kez kısmi integrasyonla hesaplayalım. Önce $p=x(\pi-x)$ alınır; sınır terimi
+uçlarda $p=0$ olduğundan kaybolur:
+\[
+  \int_0^\pi x(\pi-x)\sin nx\,dx=\frac1n\int_0^\pi(\pi-2x)\cos nx\,dx .
+\]
+İkinci kez kısmi integrasyon uygulanır. Bu kez sınır terimi $\sin nx$
+uçlarda sıfır olduğundan kaybolur:
+\[
+  \frac1n\int_0^\pi(\pi-2x)\cos nx\,dx=\frac2{n^2}\int_0^\pi\sin nx\,dx
+  =\frac{2\big(1-(-1)^n\big)}{n^3}.
+\]
+Böylece
+\[
+  b_n=\frac{4\big(1-(-1)^n\big)}{\pi n^3}
+\]
+bulunur. Çift $n$ için $b_n=0$, tek $n$ için $b_n=8/(\pi n^3)$ olur.
+
+\adim{Çözüm} $n=2m-1$ olmak üzere
+\[
+  u(x,y)=\frac8\pi\sum_{m=1}^{\infty}\frac{\sinh ny\,\sin nx}{n^3\sinh n\pi}.
+\]
+
+\adim{Yakınsama} Katsayılar $1/n^3$ gibi azalır; içeride ise
+$\sinh ny/\sinh n\pi$ oranı ayrıca $e^{-n(\pi-y)}$ hızıyla küçülür.
+Bu yüzden ilk terim bile iyi bir yaklaşım verir. Örneğin karenin merkezinde
+$u(\frac\pi2,\frac\pi2)\approx0.5066$ bulunur. İlk terim tek başına
+$\approx0.5074$ verir; tam değerden farkı binde $2$'den azdır. Çözüm Şekil~\ref{fig:c8-kare}'de görülüyor.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=8.5cm,height=6.8cm,view={130}{30},
+    xmin=0,xmax=3.1416,ymin=0,ymax=3.1416,zmin=0,zmax=2.6]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.85,
+     faceted color=ktdmavi!40,line width=0.2pt,mesh/rows=21,mesh/cols=21]
+     coordinates {(0.000,0.000,0.0000) (0.157,0.000,0.0000) (0.314,0.000,0.0000) (0.471,0.000,0.0000) (0.628,0.000,0.0000) (0.785,0.000,0.0000) (0.942,0.000,0.0000) (1.100,0.000,0.0000) (1.257,0.000,0.0000) (1.414,0.000,0.0000) (1.571,0.000,0.0000) (1.728,0.000,0.0000) (1.885,0.000,0.0000) (2.042,0.000,0.0000) (2.199,0.000,0.0000) (2.356,0.000,0.0000) (2.513,0.000,0.0000) (2.670,0.000,0.0000) (2.827,0.000,0.0000) (2.985,0.000,0.0000) (3.142,0.000,0.0000) (0.000,0.157,0.0000) (0.157,0.157,0.0054) (0.314,0.157,0.0108) (0.471,0.157,0.0158) (0.628,0.157,0.0204) (0.785,0.157,0.0246) (0.942,0.157,0.0281) (1.100,0.157,0.0310) (1.257,0.157,0.0331) (1.414,0.157,0.0343) (1.571,0.157,0.0348) (1.728,0.157,0.0343) (1.885,0.157,0.0331) (2.042,0.157,0.0310) (2.199,0.157,0.0281) (2.356,0.157,0.0246) (2.513,0.157,0.0204) (2.670,0.157,0.0158) (2.827,0.157,0.0108) (2.985,0.157,0.0054) (3.142,0.157,0.0000) (0.000,0.314,0.0000) (0.157,0.314,0.0110) (0.314,0.314,0.0218) (0.471,0.314,0.0320) (0.628,0.314,0.0414) (0.785,0.314,0.0498) (0.942,0.314,0.0570) (1.100,0.314,0.0627) (1.257,0.314,0.0670) (1.414,0.314,0.0695) (1.571,0.314,0.0704) (1.728,0.314,0.0695) (1.885,0.314,0.0670) (2.042,0.314,0.0627) (2.199,0.314,0.0570) (2.356,0.314,0.0498) (2.513,0.314,0.0414) (2.670,0.314,0.0320) (2.827,0.314,0.0218) (2.985,0.314,0.0110) (3.142,0.314,0.0000) (0.000,0.471,0.0000) (0.157,0.471,0.0169) (0.314,0.471,0.0333) (0.471,0.471,0.0490) (0.628,0.471,0.0634) (0.785,0.471,0.0762) (0.942,0.471,0.0872) (1.100,0.471,0.0960) (1.257,0.471,0.1025) (1.414,0.471,0.1064) (1.571,0.471,0.1078) (1.728,0.471,0.1064) (1.885,0.471,0.1025) (2.042,0.471,0.0960) (2.199,0.471,0.0872) (2.356,0.471,0.0762) (2.513,0.471,0.0634) (2.670,0.471,0.0490) (2.827,0.471,0.0333) (2.985,0.471,0.0169) (3.142,0.471,0.0000) (0.000,0.628,0.0000) (0.157,0.628,0.0231) (0.314,0.628,0.0457) (0.471,0.628,0.0672) (0.628,0.628,0.0869) (0.785,0.628,0.1046) (0.942,0.628,0.1196) (1.100,0.628,0.1317) (1.257,0.628,0.1406) (1.414,0.628,0.1460) (1.571,0.628,0.1478) (1.728,0.628,0.1460) (1.885,0.628,0.1406) (2.042,0.628,0.1317) (2.199,0.628,0.1196) (2.356,0.628,0.1046) (2.513,0.628,0.0869) (2.670,0.628,0.0672) (2.827,0.628,0.0457) (2.985,0.628,0.0231) (3.142,0.628,0.0000) (0.000,0.785,0.0000) (0.157,0.785,0.0300) (0.314,0.785,0.0593) (0.471,0.785,0.0870) (0.628,0.785,0.1127) (0.785,0.785,0.1355) (0.942,0.785,0.1550) (1.100,0.785,0.1707) (1.257,0.785,0.1821) (1.414,0.785,0.1891) (1.571,0.785,0.1915) (1.728,0.785,0.1891) (1.885,0.785,0.1821) (2.042,0.785,0.1707) (2.199,0.785,0.1550) (2.356,0.785,0.1355) (2.513,0.785,0.1127) (2.670,0.785,0.0870) (2.827,0.785,0.0593) (2.985,0.785,0.0300) (3.142,0.785,0.0000) (0.000,0.942,0.0000) (0.157,0.942,0.0376) (0.314,0.942,0.0743) (0.471,0.942,0.1091) (0.628,0.942,0.1412) (0.785,0.942,0.1698) (0.942,0.942,0.1942) (1.100,0.942,0.2138) (1.257,0.942,0.2282) (1.414,0.942,0.2369) (1.571,0.942,0.2398) (1.728,0.942,0.2369) (1.885,0.942,0.2282) (2.042,0.942,0.2138) (2.199,0.942,0.1942) (2.356,0.942,0.1698) (2.513,0.942,0.1412) (2.670,0.942,0.1091) (2.827,0.942,0.0743) (2.985,0.942,0.0376) (3.142,0.942,0.0000) (0.000,1.100,0.0000) (0.157,1.100,0.0461) (0.314,1.100,0.0911) (0.471,1.100,0.1338) (0.628,1.100,0.1732) (0.785,1.100,0.2083) (0.942,1.100,0.2382) (1.100,1.100,0.2622) (1.257,1.100,0.2798) (1.414,1.100,0.2905) (1.571,1.100,0.2941) (1.728,1.100,0.2905) (1.885,1.100,0.2798) (2.042,1.100,0.2622) (2.199,1.100,0.2382) (2.356,1.100,0.2083) (2.513,1.100,0.1732) (2.670,1.100,0.1338) (2.827,1.100,0.0911) (2.985,1.100,0.0461) (3.142,1.100,0.0000) (0.000,1.257,0.0000) (0.157,1.257,0.0558) (0.314,1.257,0.1103) (0.471,1.257,0.1619) (0.628,1.257,0.2096) (0.785,1.257,0.2520) (0.942,1.257,0.2881) (1.100,1.257,0.3171) (1.257,1.257,0.3384) (1.414,1.257,0.3513) (1.571,1.257,0.3557) (1.728,1.257,0.3513) (1.885,1.257,0.3384) (2.042,1.257,0.3171) (2.199,1.257,0.2881) (2.356,1.257,0.2520) (2.513,1.257,0.2096) (2.670,1.257,0.1619) (2.827,1.257,0.1103) (2.985,1.257,0.0558) (3.142,1.257,0.0000) (0.000,1.414,0.0000) (0.157,1.414,0.0670) (0.314,1.414,0.1322) (0.471,1.414,0.1941) (0.628,1.414,0.2512) (0.785,1.414,0.3019) (0.942,1.414,0.3452) (1.100,1.414,0.3799) (1.257,1.414,0.4053) (1.414,1.414,0.4207) (1.571,1.414,0.4259) (1.728,1.414,0.4207) (1.885,1.414,0.4053) (2.042,1.414,0.3799) (2.199,1.414,0.3452) (2.356,1.414,0.3019) (2.513,1.414,0.2512) (2.670,1.414,0.1941) (2.827,1.414,0.1322) (2.985,1.414,0.0670) (3.142,1.414,0.0000) (0.000,1.571,0.0000) (0.157,1.571,0.0798) (0.314,1.571,0.1575) (0.471,1.571,0.2312) (0.628,1.571,0.2991) (0.785,1.571,0.3594) (0.942,1.571,0.4108) (1.100,1.571,0.4520) (1.257,1.571,0.4821) (1.414,1.571,0.5004) (1.571,1.571,0.5066) (1.728,1.571,0.5004) (1.885,1.571,0.4821) (2.042,1.571,0.4520) (2.199,1.571,0.4108) (2.356,1.571,0.3594) (2.513,1.571,0.2991) (2.670,1.571,0.2312) (2.827,1.571,0.1575) (2.985,1.571,0.0798) (3.142,1.571,0.0000) (0.000,1.728,0.0000) (0.157,1.728,0.0946) (0.314,1.728,0.1868) (0.471,1.728,0.2742) (0.628,1.728,0.3545) (0.785,1.728,0.4259) (0.942,1.728,0.4866) (1.100,1.728,0.5352) (1.257,1.728,0.5708) (1.414,1.728,0.5924) (1.571,1.728,0.5996) (1.728,1.728,0.5924) (1.885,1.728,0.5708) (2.042,1.728,0.5352) (2.199,1.728,0.4866) (2.356,1.728,0.4259) (2.513,1.728,0.3545) (2.670,1.728,0.2742) (2.827,1.728,0.1868) (2.985,1.728,0.0946) (3.142,1.728,0.0000) (0.000,1.885,0.0000) (0.157,1.885,0.1120) (0.314,1.885,0.2210) (0.471,1.885,0.3242) (0.628,1.885,0.4190) (0.785,1.885,0.5031) (0.942,1.885,0.5745) (1.100,1.885,0.6317) (1.257,1.885,0.6734) (1.414,1.885,0.6987) (1.571,1.885,0.7072) (1.728,1.885,0.6987) (1.885,1.885,0.6734) (2.042,1.885,0.6317) (2.199,1.885,0.5745) (2.356,1.885,0.5031) (2.513,1.885,0.4190) (2.670,1.885,0.3242) (2.827,1.885,0.2210) (2.985,1.885,0.1120) (3.142,1.885,0.0000) (0.000,2.042,0.0000) (0.157,2.042,0.1323) (0.314,2.042,0.2610) (0.471,2.042,0.3827) (0.628,2.042,0.4943) (0.785,2.042,0.5931) (0.942,2.042,0.6768) (1.100,2.042,0.7437) (1.257,2.042,0.7924) (1.414,2.042,0.8220) (1.571,2.042,0.8319) (1.728,2.042,0.8220) (1.885,2.042,0.7924) (2.042,2.042,0.7437) (2.199,2.042,0.6768) (2.356,2.042,0.5931) (2.513,2.042,0.4943) (2.670,2.042,0.3827) (2.827,2.042,0.2610) (2.985,2.042,0.1323) (3.142,2.042,0.0000) (0.000,2.199,0.0000) (0.157,2.199,0.1563) (0.314,2.199,0.3081) (0.471,2.199,0.4514) (0.628,2.199,0.5824) (0.785,2.199,0.6981) (0.942,2.199,0.7959) (1.100,2.199,0.8739) (1.257,2.199,0.9306) (1.414,2.199,0.9650) (1.571,2.199,0.9765) (1.728,2.199,0.9650) (1.885,2.199,0.9306) (2.042,2.199,0.8739) (2.199,2.199,0.7959) (2.356,2.199,0.6981) (2.513,2.199,0.5824) (2.670,2.199,0.4514) (2.827,2.199,0.3081) (2.985,2.199,0.1563) (3.142,2.199,0.0000) (0.000,2.356,0.0000) (0.157,2.356,0.1847) (0.314,2.356,0.3639) (0.471,2.356,0.5324) (0.628,2.356,0.6860) (0.785,2.356,0.8211) (0.942,2.356,0.9350) (1.100,2.356,1.0255) (1.257,2.356,1.0911) (1.414,2.356,1.1309) (1.571,2.356,1.1442) (1.728,2.356,1.1309) (1.885,2.356,1.0911) (2.042,2.356,1.0255) (2.199,2.356,0.9350) (2.356,2.356,0.8211) (2.513,2.356,0.6860) (2.670,2.356,0.5324) (2.827,2.356,0.3639) (2.985,2.356,0.1847) (3.142,2.356,0.0000) (0.000,2.513,0.0000) (0.157,2.513,0.2187) (0.314,2.513,0.4304) (0.471,2.513,0.6286) (0.628,2.513,0.8083) (0.785,2.513,0.9655) (0.942,2.513,1.0975) (1.100,2.513,1.2020) (1.257,2.513,1.2776) (1.414,2.513,1.3233) (1.571,2.513,1.3386) (1.728,2.513,1.3233) (1.885,2.513,1.2776) (2.042,2.513,1.2020) (2.199,2.513,1.0975) (2.356,2.513,0.9655) (2.513,2.513,0.8083) (2.670,2.513,0.6286) (2.827,2.513,0.4304) (2.985,2.513,0.2187) (3.142,2.513,0.0000) (0.000,2.670,0.0000) (0.157,2.670,0.2600) (0.314,2.670,0.5105) (0.471,2.670,0.7435) (0.628,2.670,0.9531) (0.785,2.670,1.1354) (0.942,2.670,1.2875) (1.100,2.670,1.4075) (1.257,2.670,1.4940) (1.414,2.670,1.5462) (1.571,2.670,1.5637) (1.728,2.670,1.5462) (1.885,2.670,1.4940) (2.042,2.670,1.4075) (2.199,2.670,1.2875) (2.356,2.670,1.1354) (2.513,2.670,0.9531) (2.670,2.670,0.7435) (2.827,2.670,0.5105) (2.985,2.670,0.2600) (3.142,2.670,0.0000) (0.000,2.827,0.0000) (0.157,2.827,0.3112) (0.314,2.827,0.6085) (0.471,2.827,0.8820) (0.628,2.827,1.1256) (0.785,2.827,1.3356) (0.942,2.827,1.5098) (1.100,2.827,1.6465) (1.257,2.827,1.7448) (1.414,2.827,1.8040) (1.571,2.827,1.8237) (1.728,2.827,1.8040) (1.885,2.827,1.7448) (2.042,2.827,1.6465) (2.199,2.827,1.5098) (2.356,2.827,1.3356) (2.513,2.827,1.1256) (2.670,2.827,0.8820) (2.827,2.827,0.6085) (2.985,2.827,0.3112) (3.142,2.827,0.0000) (0.000,2.985,0.0000) (0.157,2.985,0.3771) (0.314,2.985,0.7309) (0.471,2.985,1.0507) (0.628,2.985,1.3318) (0.785,2.985,1.5719) (0.942,2.985,1.7695) (1.100,2.985,1.9240) (1.257,2.985,2.0347) (1.414,2.985,2.1012) (1.571,2.985,2.1234) (1.728,2.985,2.1012) (1.885,2.985,2.0347) (2.042,2.985,1.9240) (2.199,2.985,1.7695) (2.356,2.985,1.5719) (2.513,2.985,1.3318) (2.670,2.985,1.0507) (2.827,2.985,0.7309) (2.985,2.985,0.3771) (3.142,2.985,0.0000) (0.000,3.142,0.0000) (0.157,3.142,0.4688) (0.314,3.142,0.8883) (0.471,3.142,1.2584) (0.628,3.142,1.5791) (0.785,3.142,1.8505) (0.942,3.142,2.0726) (1.100,3.142,2.2453) (1.257,3.142,2.3687) (1.414,3.142,2.4427) (1.571,3.142,2.4674) (1.728,3.142,2.4427) (1.885,3.142,2.3687) (2.042,3.142,2.2453) (2.199,3.142,2.0726) (2.356,3.142,1.8505) (2.513,3.142,1.5791) (2.670,3.142,1.2584) (2.827,3.142,0.8883) (2.985,3.142,0.4688) (3.142,3.142,0.0000)};
+  \addplot3[ktdkirmizi,line width=1.4pt,domain=0:3.1416,samples=40,samples y=0]
+     ({x},{3.1416},{x*(3.1416-x)});
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 8.6: karede harmonik fonksiyon]{Alıştırma~8.6: karede harmonik fonksiyon. Kırmızı eğri üst
+kenardaki $x(\pi-x)$ verisidir; diğer kenarlarda $u=0$.}
+\label{fig:c8-kare}
+\end{figure}
+
+\saglama Her terim harmoniktir ve üç kenarda sıfırdır. Üst kenarda,
+yani $y=\pi$'de, seri $x(\pi-x)$ fonksiyonunun sinüs serisine dönüşür.
+Örneğin $x=\frac\pi2$'de
+\[
+  \frac8\pi\Big(1-\frac1{27}+\frac1{125}-\cdots\Big)=\frac8\pi\cdot\frac{\pi^3}{32}=\frac{\pi^2}4
+\]
+bulunur; bu da $f(\frac\pi2)$ değeridir.
+
+\begin{sonuc}
+$n=2m-1$ olmak üzere
+$u(x,y)=\dfrac8\pi\displaystyle\sum_{m=1}^{\infty}\frac{\sinh ny\,\sin nx}{n^3\sinh n\pi}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$0<x<a$, $0<y<b$ dikdörtgeninde $\Delta u=0$ denklemini, sağ kenarda
+$u(a,y)=\sin(\pi y/b)$ ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\end{soru}
+
+\cozum
+\adim{Rollerin değişmesi} Bu kez veri dikey kenardadır. Ayırmada $y$
+yönünde sinüs, $x$ yönünde hiperbolik sinüs seçilir:
+$u=X(x)Y(y)$ için $Y''+\lambda Y=0$, $Y(0)=Y(b)=0$ ve $X''-\lambda X=0$,
+$X(0)=0$ olur.
+
+\adim{Özfonksiyonlar} $\lambda_n=(n\pi/b)^2$ ve $Y_n=\sin(n\pi y/b)$ bulunur.
+$X(0)=0$ koşulunu sağlayan çözüm $X_n=\sinh(n\pi x/b)$'dir.
+
+\adim{Katsayılar} Sağ kenardaki veri tek bir modtur: $n=1$, katsayı $1$.
+$x=a$'da $\sinh(\pi a/b)$ çarpanı ortaya çıkacağından bu çarpana bölünür:
+\[
+  u(x,y)=\frac{\sinh(\pi x/b)}{\sinh(\pi a/b)}\,\sin\frac{\pi y}{b}.
+\]
+
+\saglama $u_{xx}=(\pi/b)^2u$ ve $u_{yy}=-(\pi/b)^2u$ olduğundan $\Delta u=0$'dır.
+$x=0$'da $\sinh0=0$, $y=0$ ve $y=b$'de $\sin0=\sin\pi=0$ olur. $x=a$'da kesir
+$1$'e eşit olduğundan $u(a,y)=\sin(\pi y/b)$ elde edilir.
+
+\begin{sonuc}
+$u(x,y)=\sin\dfrac{\pi y}{b}\,\dfrac{\sinh(\pi x/b)}{\sinh(\pi a/b)}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$0<x<\pi$, $0<y<\pi$ karesinde $\Delta u=0$ denklemini, $u(x,0)=\sin x$
+ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\end{soru}
+
+\cozum
+\adim{Alt kenar} Veri alt kenarda olduğundan $y$ çarpanı $y=\pi$'de sıfır,
+$y=0$'da $1$ olmalıdır. Örnek~\dn{orn:ikikenar}'teki gibi $y$ yerine $\pi-y$
+yazılır: $Y=\sinh(\pi-y)$ ifadesi $Y''-Y=0$ denklemini ve $Y(\pi)=0$
+koşulunu sağlar.
+
+\adim{Çözüm} Veri tek moddur ($n=1$):
+\[
+  u(x,y)=\frac{\sinh(\pi-y)}{\sinh\pi}\,\sin x .
+\]
+
+\saglama $u_{xx}=-u$ ve $u_{yy}=u$ olduğundan $\Delta u=0$'dır. $x=0$ ve
+$x=\pi$'de $\sin x=0$, $y=\pi$'de $\sinh0=0$ olur. $y=0$'da
+$u=\sin x$ elde edilir.
+
+\begin{notkutusu}
+Bu çözüm, Örnek~\dn{orn:sin3}'teki gibi üst kenar için bulunacak
+$\sin x\,\sinh y/\sinh\pi$ çözümünün $y=\pi/2$ doğrusuna göre aynadaki
+görüntüsüdür. İkisinin toplamı Örnek~\dn{orn:ikikenar}'in çözümünü verir.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,y)=\sin x\,\dfrac{\sinh(\pi-y)}{\sinh\pi}$.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Daire ve Poisson formülü}
+
+\begin{soru}{1}
+Birim dairede $u(1,\theta)=\cos\theta$ sınır koşuluyla Dirichlet problemini
+çözüp sonucu $x$, $y$ cinsinden yazınız.
+\end{soru}
+
+\cozum
+\adim{Katsayılar} $a=1$ için \dneq{eq:daireseri} serisi
+$u=\frac{a_0}2+\sum r^n(a_n\cos n\theta+b_n\sin n\theta)$ biçimindedir.
+Sınır verisi tek bir Fourier terimidir: $a_1=1$, diğerleri sıfırdır.
+
+\adim{Çözüm} $u(r,\theta)=r\cos\theta$ olur.
+
+\adim{Kartezyen biçim} $x=r\cos\theta$ olduğundan $u=x$ bulunur.
+
+\saglama $u=x$ doğrusal olduğundan harmoniktir. Birim çember üzerinde
+$x=\cos\theta$'dır.
+
+\begin{sonuc}
+$u=r\cos\theta=x$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+Birim dairede $u(1,\theta)=3+\sin2\theta$ için çözümü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Katsayılar} $\frac{a_0}2=3$ ve $b_2=1$, diğerleri sıfırdır.
+
+\adim{Çözüm} $\sin2\theta$ terimine $r^2$ çarpanı eklenir:
+$u(r,\theta)=3+r^2\sin2\theta$.
+
+\adim{Kartezyen biçim} $r^2\sin2\theta=2(r\cos\theta)(r\sin\theta)=2xy$
+olduğundan $u=3+2xy$ bulunur.
+
+\saglama $2xy$ teriminin $x$'e ve $y$'ye göre ikinci türevleri sıfırdır,
+dolayısıyla $u$ harmoniktir. Sınırda $u=3+2\cos\theta\sin\theta$ olur ve
+bu da $3+\sin2\theta$'ya eşittir.
+
+\begin{sonuc}
+$u=3+r^2\sin2\theta=3+2xy$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$r<2$ dairesinde $u(2,\theta)=\sin^3\theta$ sınır koşuluyla Dirichlet
+problemini çözünüz. (İpucu: $\sin3\theta=3\sin\theta-4\sin^3\theta$
+özdeşliğinden $\sin^3\theta$'yı $\sin\theta$ ve $\sin3\theta$ cinsinden
+yazınız.)
+\end{soru}
+
+\cozum
+\adim{Fourier serisi} İpucundaki özdeşlik
+$4\sin^3\theta=3\sin\theta-\sin3\theta$ biçiminde yazılabilir. Buradan
+\[
+  \sin^3\theta=\frac34\sin\theta-\frac14\sin3\theta
+\]
+bulunur. Böylece $b_1=\frac34$, $b_3=-\frac14$ olur, diğer katsayılar
+sıfırdır.
+
+\adim{Çözüm} $a=2$ olduğundan her $n$. terime $(r/2)^n$ çarpanı gelir:
+\[
+  u(r,\theta)=\frac34\cdot\frac r2\sin\theta-\frac14\Big(\frac r2\Big)^3\sin3\theta
+  =\frac38\,r\sin\theta-\frac1{32}\,r^3\sin3\theta .
+\]
+
+\saglama $r=2$'de $\frac38\cdot2=\frac34$ ve $\frac1{32}\cdot8=\frac14$ olur,
+yani sınır verisi elde edilir. Her terim Alıştırma~8.3'e göre harmoniktir.
+
+\begin{notkutusu}
+İstenirse Kartezyen biçim de yazılabilir: $r\sin\theta=y$ ve
+$r^3\sin3\theta=3x^2y-y^3$ olduğundan $u=\frac38y-\frac1{32}(3x^2y-y^3)$
+bulunur.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(r,\theta)=\dfrac38\,r\sin\theta-\dfrac1{32}\,r^3\sin3\theta$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+Birim dairede sınırda $u=x^2$ olan harmonik fonksiyonu bulunuz.
+(İpucu: Sınırda $x^2=\cos^2\theta=\tfrac12+\tfrac12\cos2\theta$ olur.
+Sonucu Kartezyen koordinatlara çevirirken $r^2\cos2\theta=x^2-y^2$
+eşitliğini kullanınız.)
+\end{soru}
+
+\cozum
+\adim{Sınır verisi} Birim çemberde $x=\cos\theta$'dır, dolayısıyla
+\[
+  f(\theta)=\cos^2\theta=\frac12+\frac12\cos2\theta
+\]
+olur. Buradan $\frac{a_0}2=\frac12$ ve $a_2=\frac12$ bulunur.
+
+\adim{Kutupsal çözüm}
+\[
+  u(r,\theta)=\frac12+\frac12\,r^2\cos2\theta .
+\]
+
+\adim{Kartezyen biçim} $r^2\cos2\theta=x^2-y^2$ olduğundan
+\[
+  u(x,y)=\frac12\big(1+x^2-y^2\big).
+\]
+
+\saglama $u_{xx}=1$ ve $u_{yy}=-1$ olduğundan $\Delta u=0$'dır. Çember
+üzerinde $y^2=1-x^2$ yazılırsa $u=\frac12(1+x^2-1+x^2)=x^2$ bulunur.
+
+\begin{notkutusu}
+Örnek~\dn{orn:daire2}'deki gibi sınır verisi $x^2$ kendisi harmonik
+değildir; çözüm, sınırda $x^2$ ile çakışan başka bir fonksiyondur.
+Şekil~\ref{fig:c8-esdeger}'de çözümün eş değer eğrileri görülüyor:
+$u=c$ eğrileri $x^2-y^2=2c-1$ hiperbolleridir. Merkezdeki değer
+$u(0,0)=\frac12$, sınırdaki $x^2$ değerlerinin ortalamasıdır.
+\end{notkutusu}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.9,font=\footnotesize]
+  \fill[ktdmavi!8] (0,0) circle (1);
+  \begin{scope}
+    \clip (0,0) circle (1);
+    \draw[ktdmavi,thick,domain=-1:1,samples=40] plot ({\x},{sqrt(\x*\x+0.8)}) plot ({\x},{-sqrt(\x*\x+0.8)});
+    \draw[ktdmavi!60,thick,domain=-1:1,samples=40] plot ({\x},{sqrt(\x*\x+0.4)}) plot ({\x},{-sqrt(\x*\x+0.4)});
+    \draw[ktdgri,thick] (-1,-1) -- (1,1) (-1,1) -- (1,-1);
+    \draw[ktdturuncu!70,thick,domain=-1:1,samples=40] plot ({sqrt(\x*\x+0.4)},{\x}) plot ({-sqrt(\x*\x+0.4)},{\x});
+    \draw[ktdturuncu,thick,domain=-1:1,samples=40] plot ({sqrt(\x*\x+0.8)},{\x}) plot ({-sqrt(\x*\x+0.8)},{\x});
+  \end{scope}
+  \draw[thick] (0,0) circle (1);
+  \draw[->,ktdgri] (-1.25,0) -- (1.3,0) node[right] {$x$};
+  \draw[->,ktdgri] (0,-1.25) -- (0,1.3) node[above] {$y$};
+  \fill (0,0) circle (0.8pt);
+  \node[ktdmavi,anchor=west] at (0.2,1.12) {$u=0.1$};
+  \node[ktdturuncu,anchor=west] at (1.12,0.25) {$u=0.9$};
+  \node[ktdgri,anchor=west] at (0.75,-0.95) {$u=\frac12$};
+\end{tikzpicture}
+\caption[Alıştırma 8.12: çözümün eş değer eğrileri]{Alıştırma~8.12:
+$u=\frac12(1+x^2-y^2)$ çözümünün eş değer eğrileri. Maviler $u=0.1$ ve
+$0.3$, turuncular $u=0.7$ ve $0.9$, köşegenler $u=\frac12$ düzeyidir.}
+\label{fig:c8-esdeger}
+\end{figure}
+
+\begin{sonuc}
+$u=\frac12+\frac12r^2\cos2\theta=\frac12\big(1+x^2-y^2\big)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+Birim dairede harmonik olan ve sınırda $1+\cos\theta+\sin^2\theta$
+değerini alan fonksiyonun merkezdeki değerini, çözümü bulmadan
+hesaplayınız.
+\end{soru}
+
+\cozum
+\adim{Ortalama değer özelliği} Teorem~\dn{teo:ortalama}'dan, $a=1$ için
+\[
+  u(0,0)=\frac1{2\pi}\int_{-\pi}^{\pi}\big(1+\cos\phi+\sin^2\phi\big)\,d\phi .
+\]
+
+\adim{Terim terim ortalama} Sabit $1$'in ortalaması $1$'dir.
+$\cos\phi$ tam bir periyotta $0$ ortalamalıdır. $\sin^2\phi=\frac12-\frac12\cos2\phi$
+olduğundan ortalaması $\frac12$'dir. Toplam:
+\[
+  u(0,0)=1+0+\frac12=\frac32 .
+\]
+
+\saglama Çözümü bulalım. $\sin^2\theta=\frac12-\frac12\cos2\theta$
+olduğundan sınır verisi
+\[
+  f(\theta)=\frac32+\cos\theta-\frac12\cos2\theta
+\]
+olur. Buradan $u=\frac32+r\cos\theta-\frac12r^2\cos2\theta$ bulunur ve
+$r=0$'da $\frac32$ elde edilir. Sonuç maksimum ilkesiyle de uyumludur: sınır değerleri $0$ ile
+$2.25$ arasındadır.
+
+\begin{sonuc}
+Ortalama değer özelliğinden $u(0,0)=1+0+\frac12=\frac32$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+Poisson çekirdeği $r<a$ için pozitiftir ve integrali $1$'dir. Bu iki
+özellikten yararlanarak daire için Dirichlet probleminin çözümünün her
+noktada $\min f\le u(r,\theta)\le\max f$ eşitsizliğini sağladığını
+gösteriniz.
+\end{soru}
+
+\cozum
+$m=\min f$ ve $M=\max f$ diyelim. $f$ sürekli ve $2\pi$ periyotlu olduğundan bu
+değerler vardır. $K(r,\theta-\phi)$, Teorem~\dn{teo:poisson}'un hemen
+ardından tanımlanan Poisson çekirdeği olsun.
+
+\adim{Poisson formülü} $r<a$ için
+\[
+  u(r,\theta)=\int_{-\pi}^{\pi}K(r,\theta-\phi)\,f(\phi)\,d\phi .
+\]
+
+\adim{Alt sınır} Çekirdeğin integrali $1$ olduğundan
+$m=\int_{-\pi}^{\pi}K\,m\,d\phi$ yazılabilir. Farkı alalım:
+\[
+  u(r,\theta)-m=\int_{-\pi}^{\pi}K(r,\theta-\phi)\,\big(f(\phi)-m\big)\,d\phi .
+\]
+İntegralin içinde $K>0$ ve $f-m\ge0$ olduğundan integrand negatif değildir.
+Böylece $u-m\ge0$ bulunur.
+
+\adim{Üst sınır} Aynı yolla
+\[
+  M-u(r,\theta)=\int_{-\pi}^{\pi}K(r,\theta-\phi)\,\big(M-f(\phi)\big)\,d\phi\ge0 .
+\]
+
+\adim{Sınırda} $r=a$'da $u=f$ olduğundan eşitsizlik orada da doğrudur.
+
+\begin{notkutusu}[Daha güçlü sonuç]
+$f$ sabit değilse $f-m$ sürekli, negatif olmayan ve bir aralıkta pozitif bir
+fonksiyondur. $K>0$ olduğundan integral kesin olarak pozitiftir; yani
+dairenin içinde $m<u<M$ olur. Bu, Kısım~\dn{sec:poisson}'te anlatılan
+maksimum ilkesinin daire için doğrudan kanıtıdır. Örneğin
+Alıştırma~8.13'te $\frac32$ değeri $0$ ile $2.25$ arasındadır.
+\end{notkutusu}
+
+\begin{sonuc}
+$u-\min f=\int K\,(f-\min f)\,d\phi\ge0$ ve benzer şekilde
+$\max f-u=\int K\,(\max f-f)\,d\phi\ge0$; çünkü $K>0$ ve $\int K\,d\phi=1$.
+\end{sonuc}

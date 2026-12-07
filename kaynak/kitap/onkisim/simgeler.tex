@@ -1,0 +1,82 @@
+\chapter{Simgeler ve Kısaltmalar}
+% Her yeni bölümde kullanılan yeni simgeler buraya, ilgili gruba eklenir.
+
+\section*{Kısaltmalar}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}
+  \toprule
+  KTD & Kısmi türevli denklem \\
+  ADD & Adi diferansiyel denklem \\
+  bkz. & Bakınız \\
+  \bottomrule
+\end{tabularx}
+
+\section*{Değişkenler ve türevler}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+  \toprule
+  Simge & Anlamı & İlk geçtiği yer \\
+  \midrule
+  $x,\,y,\,t$ & Bağımsız değişkenler ($t$ genellikle zaman) & Bölüm~1 \\
+  $u,\ z$ & Bağımlı değişken (aranan fonksiyon); iki değişkenli durumda $z=z(x,y)$ & Bölüm~1 \\
+  $u_x,\ \pd{u}{x}$ & $u$'nun $x$'e göre kısmi türevi & Bölüm~1 \\
+  $u_{xy},\ \pdk{u}{x}{y}$ & Önce $x$'e, sonra $y$'ye göre ikinci kısmi türev & Bölüm~1 \\
+  $p,\ q$ & $p=z_x,\ q=z_y$ (Monge gösterimi) & Bölüm~1 \\
+  $r,\ s,\ t$ & $r=z_{xx},\ s=z_{xy},\ t=z_{yy}$ (Monge gösterimi) & Bölüm~1 \\
+  $\jak{u,v}{x,y}$ & $u,v$ fonksiyonlarının $x,y$'ye göre Jacobi determinantı & Bölüm~1 \\
+  $\nabla u$ & Gradyan: $(u_x,u_y)$ ya da $(u_x,u_y,u_z)$ & Bölüm~1 \\
+  $\Delta u$ & Laplace operatörü: $u_{xx}+u_{yy}\,(+u_{zz})$ & Bölüm~1 \\
+  $L[u]$ & Lineer diferansiyel operatörün $u$'ya uygulanışı & Bölüm~1 \\
+  $P,\,Q,\,R$ & Lagrange denkleminin katsayıları: $Pp+Qq=R$ & Bölüm~2 \\
+  $\xi,\ \eta$ & Karakteristik (yeni) değişkenler & Bölüm~2 \\
+  $\mu$ & İntegrasyon çarpanı ya da Lagrange çarpanları & Bölüm~2 \\
+  $u_1,\ u_2$ & Karakteristik sistemin bağımsız ilk integralleri & Bölüm~2 \\
+  $\Gamma$ & Cauchy probleminde başlangıç eğrisi & Bölüm~2 \\
+  $J$ & Cauchy probleminde enine kesme determinantı: $J=x'Q-y'P$ & Bölüm~2 \\
+  \bottomrule
+\end{tabularx}
+
+\section*{Denklemler, operatörler ve dönüşümler}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+  \toprule
+  Simge & Anlamı & İlk geçtiği yer \\
+  \midrule
+  $F(x,y,z,p,q)$ & Birinci basamaktan genel (lineer olmayan) denklem & Bölüm~3 \\
+  $[F,G]$ & $F$ ile $G$'nin kroşesi (Jacobi parantezi; bağdaşabilirlik koşulunda) & Bölüm~3 \\
+  $p_1,\ q_1$ & Dönüşümden sonra yeni değişkenlere göre kısmi türevler & Bölüm~3 \\
+  $D_x,\ D_y$ & Kısmi türev operatörleri: $D_x=\partial/\partial x$, $D_y=\partial/\partial y$ & Bölüm~4 \\
+  $F(D_x,D_y)$ & Sabit katsayılı lineer diferansiyel operatör (operatör polinomu) & Bölüm~4 \\
+  $A,\ B,\ C$ & İkinci basamaktan denklemde $u_{xx},\,u_{xy},\,u_{yy}$ katsayıları & Bölüm~5 \\
+  $\Delta$ & Diskriminant: $\Delta=B^2-4AC$ (tip belirleme; $\Delta u$ ile karıştırılmamalı) & Bölüm~5 \\
+  $A^*,\ B^*,\ C^*$ & Değişken değiştirmeden sonraki yeni katsayılar & Bölüm~5 \\
+  $c$ & Dalga hızı: $c=\sqrt{T/\rho}$ ($T$ gerilme, $\rho$ birim uzunluğun kütlesi) & Bölüm~6 \\
+  $f,\ g$ & Başlangıç verileri: $u(x,0)=f(x)$, $u_t(x,0)=g(x)$ & Bölüm~6 \\
+  $\Delta$ & Bölüm~6'da: bir noktanın karakteristik üçgeni & Bölüm~6 \\
+  $\lambda_n,\ X_n$ & Özdeğerler ve özfonksiyonlar & Bölüm~6 \\
+  $A_n,\ B_n$ & Fourier serisi katsayıları & Bölüm~6 \\
+  $k$ & Difüzyon (ısı yayılma) sabiti: $k=\kappa/(\sigma\rho)$ & Bölüm~7 \\
+  $q,\ \kappa$ & Isı akısı ve ısı iletkenlik katsayısı: $q=-\kappa u_x$ & Bölüm~7 \\
+  $v(x)$ & Kararlı durum çözümü & Bölüm~7 \\
+  $\partial u/\partial n$ & Dış normal doğrultusundaki türev & Bölüm~8 \\
+  $r,\ \theta$ & Kutupsal koordinatlar: $x=r\cos\theta$, $y=r\sin\theta$ & Bölüm~8 \\
+  $K$ & Poisson çekirdeği & Bölüm~8 \\
+  \bottomrule
+\end{tabularx}
+
+\section*{Kümeler ve fonksiyon sınıfları}
+\begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+  \toprule
+  $\R,\ \R^n$ & Reel sayılar, $n$ boyutlu reel uzay & Bölüm~1 \\
+  $\Omega$ & $\R^n$'de açık bölge (denklemin tanımlı olduğu küme) & Bölüm~1 \\
+  $C^k(\Omega)$ & $\Omega$'da $k$. basamağa kadar sürekli kısmi türevleri olan fonksiyonlar & Bölüm~1 \\
+  $f,\,g,\,h,\,\phi$ & Keyfi (türevlenebilir) fonksiyonlar & Bölüm~1 \\
+  $a,\,b,\,c$ & Keyfi sabitler (parametreler) & Bölüm~1 \\
+  \bottomrule
+\end{tabularx}
+
+\section*{Zorluk düzeyleri}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \toprule
+  \zorluk{1} & Temel: tanımın veya yöntemin doğrudan uygulanması \\
+  \zorluk{2} & Orta: birkaç adımlı hesap ya da yöntem seçimi gerektirir \\
+  \zorluk{3} & İleri: genelleme, kanıt ya da birden çok fikrin birleşimi \\
+  \bottomrule
+\end{tabularx}

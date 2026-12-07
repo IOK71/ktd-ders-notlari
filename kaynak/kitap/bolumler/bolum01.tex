@@ -1,0 +1,1208 @@
+% =====================================================================
+%  BÖLÜM 1 — Temel Kavramlar ve KTD'lerin Oluşumu
+%  Kaynak: 1_KTD_Giriş.pdf (el yazısı notlar, 11 s.)
+% =====================================================================
+\chapter{Temel Kavramlar ve KTD'lerin Oluşumu}
+\label{bol:temel}
+
+Bir adi diferansiyel denklemde (ADD) aranan fonksiyon tek bir değişkene
+bağlıdır; örneğin bir cismin konumu ya da bir devredeki akım yalnızca zamanın
+fonksiyonudur. Oysa doğadaki niceliklerin çoğu \emph{hem yere hem zamana} bağlıdır:
+bir metal çubuktaki sıcaklık $u(x,t)$, gerilmiş bir teldeki yer değiştirme
+$u(x,t)$, bir levha üzerindeki elektrik potansiyeli $u(x,y)$ gibi. Bu
+niceliklerin değişimini anlatan denklemler, birden fazla değişkene göre kısmi
+türevler içerir. Bu bölümde kısmi türevli denklemlerin dilini kuruyor,
+onları sınıflandırmayı öğreniyor ve bir KTD'nin \emph{nereden geldiğini},
+yani yüzey ailelerinden nasıl elde edildiğini görüyoruz.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Bir KTD'nin basamağını belirlemek ve onu \emph{lineer}, \emph{yarı lineer}
+        ya da \emph{lineer olmayan} olarak sınıflandırmak,
+  \item Verilen bir fonksiyonun bir KTD'nin çözümü olup olmadığını denetlemek,
+  \item ADD'lerdeki keyfi sabitlerin KTD'lerde neden keyfi \emph{fonksiyonlara}
+        dönüştüğünü açıklamak,
+  \item Bir yüzey ailesinden keyfi sabitleri ya da keyfi fonksiyonları yok ederek
+        o aileyi çözüm kabul eden KTD'yi bulmak.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Zincir kuralı.} $f=f(u)$ ve $u=u(x,y)$ ise
+        \[f_x=f'(u)\,u_x,\qquad f_y=f'(u)\,u_y.\]
+        Daha genel olarak $F=F(u,v)$, $u=u(x,y)$, $v=v(x,y)$ ise
+        \[F_x = F_u u_x + F_v v_x.\]
+  \item \textbf{Kapalı fonksiyonun türevi.} $z=z(x,y)$, $f(x,y,z)=0$ bağıntısıyla
+        tanımlıysa, $x$'e göre türev alırken $z$'nin de $x$'e bağlı olduğu
+        unutulmamalıdır:
+        \[f_x+f_z\,z_x=0.\]
+  \item \textbf{Jacobi determinantı.}
+        $u=u(x,y)$, $v=v(x,y)$ için
+        \[\jak{u,v}{x,y}=\begin{vmatrix} u_x & u_y\\ v_x & v_y\end{vmatrix}
+        =u_xv_y-u_yv_x.\]
+  \item \textbf{Homojen lineer sistem.} $n$ bilinmeyenli $n$ denklemli homojen
+        bir lineer sistemin sıfırdan farklı bir çözümü olması için katsayılar
+        determinantının sıfır olması gerekir ve yeterlidir.
+  \item \textbf{Homojen fonksiyonlar (Euler teoremi).} Her $\lambda>0$ için
+        \[z(\lambda x,\lambda y)=\lambda^{k}z(x,y)\]
+        oluyorsa $z$ fonksiyonuna $k$.\ dereceden homojen denir. Türevlenebilir
+        her homojen fonksiyon
+        \[xz_x+yz_y=kz\]
+        eşitliğini sağlar.
+  \item \textbf{ADD'lerde genel çözüm.} $n$. basamaktan bir ADD'nin genel çözümü
+        $n$ tane keyfi sabit içerir. Örneğin
+        \[y''+y=0 \quad\Longrightarrow\quad y=c_1\cos x+c_2\sin x.\]
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{ADD'den KTD'ye: Keyfi Sabitten Keyfi Fonksiyona}
+\label{sec:add-ktd}
+
+$y'(x)=0$ denklemini ele alalım. Bu denklem bizden $x$'e göre türevi sıfır
+olan, yani $x$ değiştikçe hiç değişmeyen bir $y$ fonksiyonu bulmamızı ister.
+$y=1$, $y=3$, $y=1000$ fonksiyonlarının her biri bu koşulu sağlar. Kısacası her
+sabit fonksiyon bir çözümdür ve (bir aralık üzerinde, Ortalama Değer Teoremi
+gereği) başka çözüm yoktur. O hâlde genel çözüm
+\[
+  y(x)=c, \qquad c\in\R
+\]
+olur. Grafikleri $x$ eksenine paralel yatay doğrulardır
+(Şekil~\ref{fig:ux0}, solda).
+
+Şimdi aynı soruyu iki değişkenli bir $u(x,y)$ fonksiyonu için soralım:
+\begin{equation}\label{eq:ux0}
+  \pd{u}{x}=0, \qquad u=u(x,y).
+\end{equation}
+Yine $x$ değiştikçe değişmeyen bir fonksiyon arıyoruz. Ama bu kez fonksiyonun
+bir de $y$ değişkeni var ve denklem $y$ hakkında hiçbir şey söylemiyor.
+Dolayısıyla \emph{içinde $x$ bulunmayan her ifade} bir çözümdür:
+\[
+  u=5,\qquad u=y^2,\qquad u=\sin y,\qquad u=e^{-y^2},\ \dots
+\]
+Genel çözüm
+\[
+  u(x,y)=f(y), \qquad f \text{ keyfi bir fonksiyon}
+\]
+olur. ADD'deki keyfi sabit $c$'nin yerini, KTD'de keyfi fonksiyon $f(y)$
+aldı. Bu çözümlerin grafikleri, $x$ eksenine paralel doğrulardan oluşan
+\emph{silindirik yüzeylerdir} (Şekil~\ref{fig:ux0}, sağda).
+Tablo~\ref{tab:addktd} iki durumu yan yana özetliyor.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[baseline=(cur.base)]
+\begin{axis}[ktd,width=5.4cm,height=5.0cm,xmin=-0.3,xmax=4,ymin=-0.5,ymax=3.6,
+    xlabel=$x$,ylabel=$y$,xtick=\empty,ytick={1,2,3},samples=2,domain=0:3.8]
+  \addplot[ktdmavi] {1};
+  \addplot[ktdturuncu] {2};
+  \addplot[ktdkirmizi] {3};
+  \node[font=\footnotesize,anchor=south west] at (axis cs:2.6,3) {$y=3$};
+  \node[font=\footnotesize,anchor=south west] at (axis cs:2.6,2) {$y=2$};
+  \node[font=\footnotesize,anchor=south west] at (axis cs:2.6,1) {$y=1$};
+  \coordinate (cur) at (axis cs:0,-0.5);
+\end{axis}
+\end{tikzpicture}\hspace{0.4cm}%
+\begin{tikzpicture}[baseline=(cur.base)]
+\begin{axis}[ktd3d,width=6.8cm,height=5.6cm,view={130}{28},zlabel=$u$,
+    domain=0:4,y domain=-2.5:2.5,samples=12,samples y=30,zmin=-0.2,zmax=1.6]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.9,draw=black!30]
+    {exp(-y^2)+0.4*exp(-(y-1.5)^2*3)};
+  \addplot3[ktdkirmizi,very thick,samples=40,samples y=1,domain=-2.5:2.5]
+    (0,x,{exp(-x^2)+0.4*exp(-(x-1.5)^2*3)});
+  \coordinate (cur) at (axis cs:4,0,-0.2);
+\end{axis}
+\end{tikzpicture}
+\caption[$y'=0$ ve $u_x=0$ denklemlerinin çözümleri]{Solda: $y'=0$ denkleminin
+çözümleri olan yatay doğrular $y=c$. Sağda: $u_x=0$ denkleminin bir çözümü olan
+$u=f(y)$ yüzeyi. Kırmızı eğri $x=0$ düzlemindeki $f$ profilidir; yüzey bu
+profilin $x$ yönünde ötelenmesiyle oluşur.}
+\label{fig:ux0}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Aynı soru, iki farklı ortam: ADD ve KTD}
+\label{tab:addktd}
+\begin{tabular}{@{}l l l@{}}
+  \toprule
+   & ADD & KTD \\
+  \midrule
+  Denklem            & $y'(x)=0$                  & $u_x(x,y)=0$ \\
+  Aranan             & $x$ ile değişmeyen $y(x)$  & $x$ ile değişmeyen $u(x,y)$ \\
+  Çözüm örnekleri    & $1,\ 3,\ 1000$             & $5,\ y^2,\ \sin y,\ e^{-y^2}$ \\
+  Genel çözüm        & $y=c$ \ (keyfi sabit)      & $u=f(y)$ \ (keyfi fonksiyon) \\
+  Grafik             & yatay doğrular             & silindirik yüzeyler \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{notkutusu}[Temel fark]
+ADD'nin genel çözümünde \terim{keyfi sabit}ler, KTD'nin genel çözümünde ise
+\terim{keyfi fonksiyon}lar bulunur. Bu nedenle bir KTD'nin çözüm kümesi
+genellikle çok daha ``büyüktür'' ve tek bir çözümü seçmek için ek koşullar
+(başlangıç ve sınır koşulları) gerekir.
+\end{notkutusu}
+
+\begin{ornek}[$u_{xy}=0$][orn:uxy]
+$u=u(x,y)$ için $u_{xy}=0$ denkleminin genel çözümünü bulunuz.
+
+\cozum Denklemi $\pd{}{y}\big(u_x\big)=0$ biçiminde okuyalım: $u_x$ fonksiyonu
+$y$'ye bağlı değildir, yani $u_x=F(x)$. Bunu $x$'e göre integre edersek,
+integral ``sabiti'' $y$'ye bağlı olabilir:
+\[
+  u(x,y)=\int F(x)\,dx + g(y) = f(x)+g(y).
+\]
+Burada $f$ ve $g$ keyfi (türevlenebilir) fonksiyonlardır. İkinci basamaktan
+bir denklemin genel çözümünde \emph{iki} keyfi fonksiyon ortaya çıktı.
+\cozumbitti
+\end{ornek}
+
+\begin{ornek}[ADD gibi çözülebilen KTD][orn:uxx-u]
+$u_{xx}-u=0$ denkleminin genel çözümünü bulunuz.
+
+\cozum Denklemde yalnızca $x$'e göre türevler vardır; $y$ bir parametre gibi
+davranır. Her sabit $y$ için $u''-u=0$ ADD'sinin çözümü $c_1e^{x}+c_2e^{-x}$
+olduğundan, sabitlerin yerine $y$'nin keyfi fonksiyonlarını yazarız:
+\[
+  u(x,y)=f(y)\,e^{x}+g(y)\,e^{-x}. \formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Temel Tanımlar ve Gösterim}
+\label{sec:tanimlar}
+
+\begin{tanim}[Kısmi türevli denklem]
+Bir veya daha fazla bağımlı değişkenin iki veya daha fazla bağımsız değişkene
+göre kısmi türevlerini içeren denkleme \terim{kısmi türevli denklem} (KTD)
+denir. $x,y$ bağımsız, $u$ bağımlı değişken olmak üzere genel biçimi
+\begin{equation}\label{eq:genel2}
+  F\big(x,y,u,u_x,u_y,u_{xx},u_{xy},u_{yy},\dots\big)=0
+\end{equation}
+şeklindedir. $n$ bağımsız değişken $x_1,\dots,x_n$ için
+\begin{equation}\label{eq:geneln}
+  F\big(x_1,\dots,x_n,u,u_{x_1},\dots,u_{x_n},u_{x_1x_1},u_{x_1x_2},\dots\big)=0
+\end{equation}
+yazılır.
+\end{tanim}
+
+Aşağıdaki denklemler bu bölüm boyunca örnek olarak kullanılacaktır:
+\begin{align}
+  & x z_x - y z_y = \sin(xy), \label{eq:o1}\\
+  & u_{tt} = u_{xx}+u_{yy}, \label{eq:o2}\\
+  & u\,u_y\,u_{xxx} + u_{yy}^2 = \sin u, \label{eq:o3}\\
+  & (u_{xx})^2 + u_{yy} = u_z + z^3, \label{eq:o4}\\
+  & x\,u_{tt} + t\,u_{yy} + u^3 (u_x)^2 = t+1, \label{eq:o5}\\
+  & \begin{cases} w\,v_x + v\,w_y = x+y,\\ v\,v_x + w\,w_y = x-y. \end{cases} \label{eq:o6}
+\end{align}
+Sonuncusu, iki bilinmeyen fonksiyon $v(x,y)$, $w(x,y)$ için bir
+\terim{KTD sistemi}dir.
+
+\begin{tanim}[Basamak]
+Bir KTD'de görülen en yüksek basamaktan kısmi türevin basamağına
+denklemin \terim[basamak]{basamağı} (mertebesi) denir.
+\end{tanim}
+
+Buna göre \eqref{eq:o1}--\eqref{eq:o5} denklemleri sırasıyla $1,2,3,2,2$.\
+basamaktandır; \eqref{eq:o6} ise birinci basamaktan bir sistemdir.
+\eqref{eq:o3}'da $u_{yy}^2$ terimi bulunmasına karşın denklem \emph{üçüncü}
+basamaktandır: basamağı türevin basamağı belirler, kuvvet değil.
+
+\begin{tanim}[Çözüm]
+$\Omega\subset\R^2$ açık bir bölge olsun. Denklemde geçen bütün kısmi
+türevleri $\Omega$'da var ve sürekli olan ve bu türevler yerine
+yazıldığında \eqref{eq:genel2}'yi $\Omega$'nın her noktasında özdeş olarak
+sağlayan $u(x,y)$ fonksiyonuna KTD'nin $\Omega$'daki bir \terim{çözüm}ü denir.
+$k$. basamaktan bir denklem için çözümün $C^k(\Omega)$ sınıfında olması
+istenir. Çözümün grafiği $z=u(x,y)$ bir yüzeydir; bu yüzeye
+\terim{çözüm yüzeyi} (integral yüzeyi) denir.
+\end{tanim}
+
+\begin{ornek}[Çözüm denetimi][orn:denetim]
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em]
+  \item Aşağıdaki fonksiyonun \emph{ısı denklemini} sağladığını gösteriniz:
+        \[u(x,t)=e^{-t}\sin x, \qquad u_t=u_{xx}.\]
+  \item $c$ sabit ve $f$ türevlenebilir herhangi bir fonksiyon olsun. Aşağıdaki
+        fonksiyonun \emph{taşınım denklemini} sağladığını gösteriniz:
+        \[u(x,t)=f(x-ct), \qquad u_t+cu_x=0.\]
+\end{enumerate}
+
+\cozum (a) Türevleri tek tek hesaplayalım:
+\[
+  u_t=-e^{-t}\sin x,\qquad u_x=e^{-t}\cos x,\qquad u_{xx}=-e^{-t}\sin x.
+\]
+Birinci ve üçüncü ifade aynı olduğundan $u_t=u_{xx}$ eşitliği her $(x,t)$ için sağlanır.
+
+(b) $\xi=x-ct$ diyelim. Zincir kuralıyla
+\[
+  u_t=f'(\xi)\cdot(-c),\qquad u_x=f'(\xi)\cdot 1
+\]
+olur. Bunları denklemde yerine yazarsak
+\[
+  u_t+cu_x=-cf'(\xi)+cf'(\xi)=0
+\]
+bulunur.
+
+(b)'deki çözümün anlamı önemlidir: $t=0$ anındaki $f(x)$ profili, şeklini
+bozmadan $c$ hızıyla sağa doğru \emph{taşınır} (Şekil~\ref{fig:tasinim}).
+Bu fikre Bölüm~2'de karakteristik eğrilerle, Bölüm~6'da dalga denklemiyle
+yeniden döneceğiz. \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=11cm,height=4.6cm,xmin=-2.5,xmax=7.5,ymin=0,ymax=1.35,
+    xlabel=$x$,ylabel=$u$,ytick=\empty,xtick={0,2,4},
+    xticklabels={$0$,$2c$,$4c$},samples=120,domain=-2.5:7.5,
+    legend style={draw=none,font=\footnotesize,at={(0.99,0.98)},anchor=north east},
+    legend cell align=left]
+  \addplot[ktdmavi] {exp(-3*x^2)};
+  \addplot[ktdturuncu,dashed] {exp(-3*(x-2)^2)};
+  \addplot[ktdkirmizi,dotted,line width=1.4pt] {exp(-3*(x-4)^2)};
+  \legend{$t=0$,$t=2$,$t=4$}
+  \draw[-{Stealth},thick,ktdgri] (axis cs:0.4,1.15) -- (axis cs:3.6,1.15)
+     node[midway,above,font=\footnotesize]{$c$ hızıyla öteleme};
+\end{axis}
+\end{tikzpicture}
+\caption[Taşınım denkleminin çözümü]{$u_t+cu_x=0$ denkleminin $u=f(x-ct)$
+çözümü: başlangıç profili şeklini koruyarak sağa kayar.}
+\label{fig:tasinim}
+\end{figure}
+
+\subsection*{Monge gösterimi}
+İki bağımsız değişkenli ($x,y$) ve bağımlı değişkeni $z$ olan denklemlerle
+çok sık çalışacağımız için, türevler için klasik kısa gösterim kullanılır
+(Tablo~\ref{tab:monge}).\index{Monge gösterimi}
+
+\begin{table}[tbp]
+\centering
+\caption{Monge gösterimi: $z=z(x,y)$ için türevlerin kısa adları}
+\label{tab:monge}
+\begin{tabular}{ccccc}
+  \toprule
+  $p$ & $q$ & $r$ & $s$ & $t$ \\
+  \midrule
+  $\pd{z}{x}$ & $\pd{z}{y}$ & $\pdd{z}{x}$ & $\pdk{z}{x}{y}$ & $\pdd{z}{y}$ \\[6pt]
+  \bottomrule
+\end{tabular}
+\end{table}
+
+Bu gösterimle örneğin ikinci basamaktan genel bir denklem
+\[F(x,y,z,p,q,r,s,t)=0\]
+biçiminde yazılır. (Bağlamdan anlaşılacağı üzere,
+$t$ harfi Monge gösteriminde $z_{yy}$'yi, fizik denklemlerinde ise zamanı
+gösterir; ikisi aynı denklemde birlikte kullanılmayacaktır.)
+
+\subsection*{Matematiksel fiziğin temel denklemleri}
+Kitap boyunca karşılaşacağımız önemli denklemlerin bir kısmı
+Tablo~\ref{tab:onemli}'te toplanmıştır. Sınıflandırma sütunundaki terimleri
+bir sonraki kısımda tanımlıyoruz.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Önemli KTD'ler, basamakları ve türleri}
+\label{tab:onemli}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l l c l c@{}}
+  \toprule
+  Adı & Denklem & Basamak & Türü & Bölüm \\
+  \midrule
+  Taşınım (adveksiyon)  & $u_t+cu_x=0$             & 1 & lineer            & 2 \\
+  Viskozitesiz Burgers  & $u_t+uu_x=0$             & 1 & yarı lineer       & 2 \\
+  Eikonal               & $u_x^2+u_y^2=1$          & 1 & lineer olmayan    & 3 \\
+  Dalga                 & $u_{tt}=c^2u_{xx}$       & 2 & lineer            & 6 \\
+  Isı (difüzyon)        & $u_t=k\,u_{xx}$          & 2 & lineer            & 7 \\
+  Laplace               & $u_{xx}+u_{yy}=0$        & 2 & lineer            & 8 \\
+  Poisson               & $u_{xx}+u_{yy}=f(x,y)$   & 2 & lineer            & 8 \\
+  Viskoz Burgers        & $u_t+uu_x=\nu u_{xx}$    & 2 & yarı lineer       & -- \\
+  Korteweg--de Vries    & $u_t+6uu_x+u_{xxx}=0$    & 3 & yarı lineer       & -- \\
+  Monge--Ampère         & $u_{xx}u_{yy}-u_{xy}^2=f$& 2 & lineer olmayan    & -- \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{KTD'lerin Sınıflandırılması}
+\label{sec:siniflandirma}
+
+Basamak, bir denklemin ilk ve en kaba özelliğidir. İkinci önemli özellik,
+denklemin bilinmeyen fonksiyona ve türevlerine \emph{nasıl} bağlı olduğudur.
+Çözüm yöntemlerinin hemen hepsi bu ayrıma göre değiştiği için
+sınıflandırma, ``bu denklemi nasıl çözerim?'' sorusunun ilk adımıdır.
+
+\begin{tanim}[Lineer KTD]
+Bir KTD, bağımlı değişkene ve onun bütün kısmi türevlerine göre birinci
+dereceden ise ve katsayıları yalnızca bağımsız değişkenlerin fonksiyonları
+ise \terim{lineer} KTD adını alır.
+\end{tanim}
+
+İki bağımsız değişkenli birinci ve ikinci basamaktan lineer denklemlerin
+genel biçimleri sırasıyla
+\begin{gather}
+  P(x,y)\,z_x + Q(x,y)\,z_y + R(x,y)\,z = S(x,y), \label{eq:lin1}\\[3pt]
+  A\,z_{xx}+B\,z_{xy}+C\,z_{yy}+D\,z_x+E\,z_y+F\,z=G \label{eq:lin2}
+\end{gather}
+şeklindedir; burada $A,B,\dots,G$ yalnızca $x$ ve $y$'nin fonksiyonlarıdır.
+Sağ taraf $S\equiv 0$ (ya da $G\equiv 0$) ise denkleme \terim{homojen},
+aksi hâlde \terim{homojen olmayan} lineer denklem denir.
+
+\begin{tanim}[Yarı lineer KTD]
+Bir KTD, denklemde görülen \emph{en yüksek basamaktan} türevlere göre lineer
+ise, \terim{yarı lineer} KTD adını alır. Böyle bir denklemde en yüksek
+basamaktan türevlerin katsayıları bağımsız değişkenlerin yanında bağımlı
+değişkeni ve onun daha düşük basamaktan türevlerini de içerebilir.
+\end{tanim}
+
+İki bağımsız değişkenli birinci basamaktan yarı lineer denklemin genel biçimi
+\begin{equation}\label{eq:yl1}
+  P(x,y,z)\,p + Q(x,y,z)\,q = R(x,y,z),
+\end{equation}
+ikinci basamaktan yarı lineer denklemin genel biçimi ise
+\begin{equation}\label{eq:yl2}
+  A(x,y,z,p,q)\,r + B(x,y,z,p,q)\,s + C(x,y,z,p,q)\,t + D(x,y,z,p,q) = 0
+\end{equation}
+şeklindedir. \eqref{eq:yl1} denklemine \terim{Lagrange denklemi} de denir;
+Bölüm~2'nin ana konusudur.
+
+\begin{tanim}[Lineer olmayan KTD]
+Yarı lineer olmayan, yani en yüksek basamaktan türevlerine göre bile lineer
+olmayan KTD'ye \terim{lineer olmayan} (İng.\ \emph{nonlinear}) KTD denir.
+\end{tanim}
+
+\begin{uyari}
+Her lineer denklem yarı lineerdir; ancak tersi doğru değildir.
+Bir denklemin yarı lineer olup olmadığına karar verirken yalnızca
+\emph{en yüksek basamaktan} türevlere bakılır; düşük basamaktan terimler
+istenildiği kadar lineer olmayabilir. Örneğin $u_{xx}+u_{yy}=u^3+(u_x)^2$
+yarı lineerdir.
+\end{uyari}
+
+\begin{notkutusu}[Terminoloji notu]
+Bu kitaptaki ``yarı lineer'' terimi, İngilizce literatürdeki
+\emph{quasilinear} karşılığıdır. Bazı Türkçe kaynaklarda bunun için
+\emph{kuasi-lineer} ya da \emph{hemen hemen lineer} terimleri de kullanılır.
+İngilizce kaynaklarda ayrıca daha dar bir \emph{semilinear} sınıfı tanımlanır:
+en yüksek basamaktan türevlerin katsayıları \emph{yalnızca} bağımsız
+değişkenlere bağlıysa (ör.\ $u_{xx}+u_{yy}=\sin u$). Böylece
+\[
+  \text{lineer}\ \subset\ \text{semilinear}\ \subset\ \text{yarı lineer (quasilinear)}\ \subset\ \text{tüm KTD'ler}
+\]
+zinciri elde edilir.
+
+Teknik olarak yarı lineer denklemler de lineer değildir. Bu kitapta sınıflandırma
+yaparken \emph{lineer olmayan} ifadesini yalnızca yarı lineer bile olmayan
+denklemler için kullanıyoruz. Bazı kaynaklar bu sınıfa \emph{tam lineer olmayan}
+(İng.\ \emph{fully nonlinear}) der. Başka kaynaklarla çalışırken bu farka
+dikkat ediniz.
+\end{notkutusu}
+
+Sınıflandırmayı Şekil~\ref{fig:siniflar}'teki küme şeması ve
+Şekil~\ref{fig:akis}'teki karar şeması ile özetleyebiliriz.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[thick,ktdgri,fill=ktdacikgri,rounded corners=14pt] (-5.6,-2.4) rectangle (5.6,2.6);
+  \node[anchor=north west,ktdgri,font=\sffamily\bfseries\small] at (-5.5,2.55) {Tüm KTD'ler};
+  \draw[thick,ktdturuncu,fill=ktdacikturuncu] (0.4,-0.05) ellipse (4.6 and 1.95);
+  \node[ktdturuncu,font=\sffamily\bfseries\small] at (2.9,1.25) {Yarı lineer};
+  \draw[thick,ktdmavi,fill=ktdacikmavi] (-1.3,-0.2) ellipse (2.3 and 1.3);
+  \node[ktdmavi,font=\sffamily\bfseries\small] at (-1.3,0.75) {Lineer};
+  \node at (-1.3,0.05) {$u_t=u_{xx}$};
+  \node at (-1.3,-0.65) {$xz_x-yz_y=\sin xy$};
+  \node at (2.8,0.35) {$u_t+uu_x=0$};
+  \node at (2.8,-0.45) {$u_{xx}+u_{yy}=\sin u$};
+  \node at (2.6,-1.2) {\eqref{eq:o3}, \eqref{eq:o5}};
+  \node[anchor=south west] at (-5.5,-2.3) {$u_x^2+u_y^2=1$,\quad \eqref{eq:o4}};
+  \node[anchor=south east,ktdgri,font=\sffamily\footnotesize] at (5.5,-2.3) {Lineer olmayan};
+\end{tikzpicture}
+\caption[KTD sınıflarının küme şeması]{KTD sınıfları arasındaki kapsama
+ilişkisi. Lineer denklemler yarı lineer denklemlerin özel bir hâlidir. Yarı
+lineer olmayan denklemler bu kitapta ``lineer olmayan'' diye adlandırılır.}
+\label{fig:siniflar}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[font=\small,
+    soru/.style={draw=ktdmavi,thick,fill=ktdacikmavi,rounded corners,
+                 text width=5.2cm,align=center,inner sep=5pt},
+    sonuc/.style={draw=#1,thick,fill=white,rounded corners=8pt,
+                 text width=2.6cm,align=center,inner sep=5pt,font=\sffamily\bfseries\small},
+    ok/.style={-{Stealth},thick},
+    node distance=0.9cm and 1.2cm]
+  \node[soru] (s1) {$u$ ve tüm türevleri birinci dereceden mi geçiyor\\ ve katsayılar yalnız bağımsız değişkenlere mi bağlı?};
+  \node[sonuc=ktdmavi,right=of s1] (r1) {\color{ktdmavi}Lineer};
+  \node[soru,below=of s1] (s2) {En yüksek basamaktan türevler\\ birinci dereceden mi geçiyor\\ (birbirleriyle çarpılmadan)?};
+  \node[sonuc=ktdturuncu,right=of s2] (r2) {\color{ktdturuncu}Yarı lineer\\(lineer değil)};
+  \node[sonuc=ktdkirmizi,below=of s2] (r3) {\color{ktdkirmizi}Lineer olmayan};
+  \draw[ok] (s1) -- node[above]{Evet} (r1);
+  \draw[ok] (s1) -- node[right]{Hayır} (s2);
+  \draw[ok] (s2) -- node[above]{Evet} (r2);
+  \draw[ok] (s2) -- node[right]{Hayır} (r3);
+\end{tikzpicture}
+\caption{Bir KTD'yi sınıflandırmak için karar şeması}
+\label{fig:akis}
+\end{figure}
+
+\begin{ornek}[Örnek denklemlerin sınıflandırılması][orn:sinif]
+\eqref{eq:o1}--\eqref{eq:o6} denklemlerinin basamaklarını ve türlerini belirleyiniz.
+
+\cozum Karar şemasını her denkleme uygulayarak Tablo~\ref{tab:sinif}'ü elde
+ederiz.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering\small
+\captionof{table}{\eqref{eq:o1}--\eqref{eq:o6} denklemlerinin sınıflandırılması}\label{tab:sinif}
+\begin{tabular}{@{}c c l p{5.2cm}@{}}
+  \toprule
+  Denk. & Bas. & Türü & Gerekçe \\
+  \midrule
+  \eqref{eq:o1} & 1 & lineer           & Katsayılar $x$, $-y$ yalnız bağımsız değişkenlere bağlı. \\
+  \eqref{eq:o2} & 2 & lineer, homojen  & Sabit katsayılı; sağ taraf sıfır. \\
+  \eqref{eq:o3} & 3 & yarı lineer      & En yüksek türev $u_{xxx}$ birinci dereceden; katsayısı $uu_y$. \\
+  \eqref{eq:o4} & 2 & lineer olmayan & $u_{xx}$ ikinci dereceden (karesi) geçiyor. \\
+  \eqref{eq:o5} & 2 & yarı lineer      & $u_{tt},u_{yy}$ lineer; $u^3u_x^2$ terimi düşük basamaktan. \\
+  \eqref{eq:o6} & 1 & yarı lineer sistem & Türevlerin katsayıları $v,w$'ye bağlı. \\
+  \bottomrule
+\end{tabular}
+\end{minipage}
+\end{center}
+\eqref{eq:o1} ve \eqref{eq:o2} lineer olduğu için aynı zamanda yarı lineerdir.
+\cozumbitti
+\end{ornek}
+
+\begin{ornek}[Dikkat gerektiren durumlar]
+Aşağıdaki denklemleri sınıflandırınız.
+\[
+  \begin{array}{ll}
+  \text{(a) } u_x+u\,u_y=0, \qquad & \text{(b) } u_x^2+u_y=0,\\[3pt]
+  \text{(c) } xu_x+yu_y=u, \qquad & \text{(d) } u_{t}=u_{xx}+e^{x}.
+  \end{array}
+\]
+
+\cozum
+(a) Birinci basamaktan; $u_y$'nin katsayısı $u$ olduğundan lineer değil,
+fakat türevler birinci dereceden geçtiği için \emph{yarı lineer}.
+(b) Birinci basamaktan; en yüksek basamaktan türevlerden biri ($u_x$) karesiyle
+geçtiğinden \emph{lineer olmayan}.
+(c) Birinci basamaktan, \emph{lineer} ve \emph{homojen} ($u$ terimi denklemin
+lineerliğini bozmaz; homojenlik sağ tarafta $u$'dan bağımsız terim olmamasıdır).
+(d) İkinci basamaktan, \emph{lineer}, $e^{x}$ terimi nedeniyle
+\emph{homojen olmayan}. \cozumbitti
+\end{ornek}
+
+\subsection*{Lineer operatörler ve süperpozisyon}
+Lineer bir denklemi kısaca $L[u]=G$ biçiminde yazabiliriz; örneğin
+\eqref{eq:lin2} için
+\[L=A\pdd{}{x}+B\pdk{}{x}{y}+C\pdd{}{y}+D\pd{}{x}+E\pd{}{y}+F\]
+bir \terim{lineer diferansiyel operatör}dür.
+Türev almanın lineerliği nedeniyle her $c_1,c_2$ sabiti için
+\[
+  L[c_1u_1+c_2u_2]=c_1L[u_1]+c_2L[u_2]
+\]
+olur. Bunun hemen bir sonucu, kitap boyunca en çok kullanacağımız ilkedir:
+
+\begin{teorem}[Süperpozisyon ilkesi]\index{süperpozisyon ilkesi}%
+$u_1,\dots,u_n$ lineer homojen $L[u]=0$ denkleminin çözümleri ise, her
+$c_1,\dots,c_n$ sabiti için $c_1u_1+\dots+c_nu_n$ de bir çözümdür.
+\end{teorem}
+
+Örneğin $e^{-t}\sin x$ ve $e^{-4t}\sin 2x$ fonksiyonlarının her ikisi de
+$u_t=u_{xx}$ denkleminin çözümüdür (Örnek~\ref{orn:denetim}(a)'daki gibi
+denetlenebilir). Dolayısıyla bunların herhangi bir lineer bileşimi, örneğin
+\[
+  u(x,t)=3e^{-t}\sin x-5e^{-4t}\sin 2x,
+\]
+de bir çözümdür. Lineer olmayan
+denklemlerde bu ilke geçerli \emph{değildir}; bu ayrımın önemini Bölüm~4'te
+ve II.~Dönem'de Fourier serileriyle çalışırken göreceğiz.
+
+% ---------------------------------------------------------------------
+\section{KTD'lerin Oluşumu: Yüzey Ailelerinden Denkleme}
+\label{sec:olusum}
+
+KTD'ler fizik, mühendislik ve geometri problemlerinde kendiliğinden ortaya
+çıkar. Bu kısımda tersten düşüneceğiz: \emph{çözümlerini} bildiğimiz bir
+yüzey ailesi verildiğinde, bu ailenin her üyesini çözüm kabul eden KTD'yi
+bulacağız. Bu işlem, hem KTD'lerin genel çözümünün yapısını anlamamıza
+yardım eder hem de Bölüm~2 ve 3'teki çözüm yöntemlerinin ``ters işlemi''
+olduğu için onları kavramayı kolaylaştırır.
+
+\subsection*{Geometrik yorum}
+Çözüm $z=z(x,y)$ bir yüzeydir. Bu yüzeyi
+\[
+  G(x,y,z)=z(x,y)-z=0
+\]
+biçiminde yazarsak, yüzeyin her noktasındaki normal vektörü
+\[
+  \mathbf N=\nabla G=(p,q,-1)
+\]
+olur. Dolayısıyla birinci basamaktan bir $F(x,y,z,p,q)=0$ denklemi, yüzeyin her
+noktasındaki \emph{normal doğrultusuna} (ya da teğet düzlemine) bir koşul koyar
+(Şekil~\ref{fig:normal}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=9.6cm,height=7.4cm,view={125}{25},
+    domain=-1.6:1.6,y domain=-1.6:1.6,samples=22,zmin=0,zmax=3.2]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.85,draw=black!25]
+    {0.5*x^2+0.3*y^2+0.6};
+  % teğet düzlem (0.8,0.6) noktasında: z0=0.5*0.64+0.3*0.36+0.6=1.028, p=0.8, q=0.36
+  \addplot3[surf,ktdmavi,opacity=0.35,draw=none,shader=flat,domain=0.2:1.4,y domain=0:1.2,samples=2]
+    {1.028+0.8*(x-0.8)+0.36*(y-0.6)};
+  \addplot3[only marks,mark=*,mark size=1.8pt,ktdkirmizi] coordinates {(0.8,0.6,1.028)};
+  \draw[-{Stealth},very thick,ktdkirmizi] (axis cs:0.8,0.6,1.028) -- (axis cs:0.8-0.8,0.6-0.36,1.028+1.0)
+    coordinate (nuc);
+  \node[anchor=south,font=\small,fill=white,fill opacity=0.85,text opacity=1,inner sep=2pt]
+    at (nuc) {$-\mathbf N=(-p,-q,1)$};
+\end{axis}
+\end{tikzpicture}
+\caption[Çözüm yüzeyi, teğet düzlem ve normal]{Bir çözüm yüzeyi, bir noktadaki
+teğet düzlemi ve normal doğrultusu ($\mathbf N=(p,q,-1)$ aşağı, $-\mathbf N$ yukarı bakar). Birinci basamaktan bir KTD, $(p,q)$
+üzerinden bu doğrultuya bir koşul koyar.}
+\label{fig:normal}
+\end{figure}
+
+Bir yüzey ailesinden KTD elde etmenin iki temel yolu vardır: ailedeki
+\emph{keyfi sabitleri} ya da \emph{keyfi fonksiyonları} yok etmek.
+
+\subsection{Keyfi sabitlerin yok edilmesi}
+\label{ssec:sabit}
+\index{keyfi sabitlerin yok edilmesi}
+
+$a$ ve $b$ keyfi sabitler olmak üzere iki parametreli
+\begin{equation}\label{eq:aile2}
+  f(x,y,z,a,b)=0
+\end{equation}
+yüzey ailesini ele alalım ve $z$'yi $x,y$'nin bir fonksiyonu sayalım.
+\eqref{eq:aile2}'ün $x$'e ve $y$'ye göre türevleri
+\begin{equation}\label{eq:aile2turev}
+  \pd{f}{x}+\pd{f}{z}\,p=0, \qquad \pd{f}{y}+\pd{f}{z}\,q=0
+\end{equation}
+olur. \eqref{eq:aile2} ve \eqref{eq:aile2turev}'teki \emph{üç} denklemden
+\emph{iki} sabit $a,b$ yok edilirse geriye
+\[
+  F(x,y,z,p,q)=0
+\]
+biçiminde birinci basamaktan bir KTD kalır.
+
+\begin{yontem}[keyfi sabitleri yok etme]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+  \item Aile denklemini $x$'e ve $y$'ye göre türetin ($z=z(x,y)$ olduğunu unutmadan).
+  \item Elde edilen denklemleri ve aile denklemini bir arada düşünün.
+  \item Sabitleri tek tek çekip yerine yazarak \emph{ya da} sabitlere göre
+        lineer bir sistem oluşuyorsa determinantı sıfıra eşitleyerek yok edin.
+  \item Sabit sayısı denklem sayısından fazla kalırsa ikinci basamaktan
+        türevleri de alın.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Merkezleri $xy$-düzleminde olan küreler][orn:kure]
+Yarıçapı $R$ (sabit, verilmiş) ve merkezleri $xy$-düzleminde olan bütün
+kürelerin oluşturduğu
+\[
+  (x-a)^2+(y-b)^2+z^2=R^2
+\]
+ailesinin KTD'sini bulunuz.
+
+\cozum Keyfi sabitler $a$ ve $b$'dir. $x$'e ve $y$'ye göre türev alalım:
+\[
+  2(x-a)+2zp=0 \ \Rightarrow\ x-a=-zp, \qquad
+  2(y-b)+2zq=0 \ \Rightarrow\ y-b=-zq .
+\]
+Bunları aile denkleminde yerine yazarsak
+\[
+  z^2p^2+z^2q^2+z^2=R^2,
+\]
+yani
+\[
+  z^2\big(p^2+q^2+1\big)=R^2
+\]
+birinci basamaktan, lineer olmayan KTD'si elde edilir. Bu denklem şunu
+söyler: yüzeyin her noktasındaki normal, $z$ eksenine göre öyle eğiktir ki
+normal doğrultusundaki doğru $xy$-düzlemini, yüzeydeki noktadan tam $R$
+uzaklıkta (kürenin merkezinde) keser
+(Şekil~\ref{fig:kureler}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=12cm,height=8cm,view={120}{22},
+    zmin=0,zmax=1.3,xmin=-2,xmax=3.6,ymin=-1.8,ymax=3.5,axis equal image]
+  \foreach \a/\b in {0/0, 1.9/0.6, 0.6/2.1}{
+    \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.85,
+      domain=0:90,y domain=0:360,samples=12,samples y=26,z buffer=sort]
+      ({\a+cos(y)*cos(x)},{\b+sin(y)*cos(x)},{sin(x)});
+  }
+\end{axis}
+\end{tikzpicture}
+\caption[Merkezleri $xy$-düzleminde olan yarıküreler]{$(x-a)^2+(y-b)^2+z^2=1$
+ailesinin üç üyesi ($z\ge 0$ yarıküreler). Hepsi aynı
+$z^2(p^2+q^2+1)=1$ denklemini sağlar.}
+\label{fig:kureler}
+\end{figure}
+
+\begin{ornek}[Determinant yöntemi][orn:det]
+$a,b$ keyfi sabitler olmak üzere
+\[
+  axz+byz+abxy=0
+\]
+yüzey ailesinin KTD'sini bulunuz.
+
+\cozum $x$'e ve $y$'ye göre türev alalım:
+\begin{align*}
+  axz+byz+abxy&=0,\\
+  a(xp+z)+byp+aby&=0,\\
+  axq+b(yq+z)+abx&=0.
+\end{align*}
+Bu üç denklemi $a$, $b$ ve $ab$ ``bilinmeyenlerine'' göre homojen lineer bir
+sistem olarak görebiliriz. $a$ ile $b$ ikisi birden sıfır olmadığından
+(aksi hâlde aile $0=0$ olur) $(a,b,ab)\neq(0,0,0)$'dır; dolayısıyla katsayılar
+determinantı sıfır olmalıdır:
+\[
+  \begin{vmatrix}
+    xz     & yz     & xy\\
+    xp+z   & yp     & y \\
+    xq     & yq+z   & x
+  \end{vmatrix}=0 .
+\]
+Determinant açılıp sadeleştirildiğinde
+\[
+  xyz\,(xp+yq-z)=0
+\]
+bulunur. Buna göre $xyz\neq 0$ olan bölgede
+\[
+  xp+yq=z
+\]
+birinci basamaktan lineer KTD'si elde edilir. Aileyi
+\[
+  z=-\frac{abxy}{ax+by}
+\]
+biçiminde yazınca $z$'nin birinci dereceden homojen bir fonksiyon olduğu
+görülür. Bu durumda bulduğumuz sonuç, Euler teoreminin ta kendisidir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Tek parametreli aile][orn:tekparam]
+$a\neq 0$ keyfi bir sabit olmak üzere
+\[
+  z=ax+\frac{y}{a}
+\]
+düzlem ailesinin KTD'sini bulunuz.
+
+\cozum Yok edilecek tek bir sabit olduğundan tek bir türev yeterlidir; ama
+hangi türevi seçtiğimize göre \emph{farklı} denklemler elde ederiz.
+
+\emph{$x$'e göre türev alırsak} $p=a$ olur. Bunu ailede yerine yazarsak
+\[
+  z=px+\frac{y}{p}\quad\Longrightarrow\quad xp^2-zp+y=0 .
+\]
+
+\emph{$y$'ye göre türev alırsak} $q=1/a$ olur. Bunu ailede yerine yazarsak
+\[
+  z=\frac{x}{q}+yq\quad\Longrightarrow\quad yq^2-zq+x=0 .
+\]
+
+Her iki denklem de verilen düzlem ailesini çözüm kabul eder. Bu, tek
+parametreli bir ailenin genellikle tek bir KTD'yi belirlemediğini gösterir.
+(Ayrıca $pq=1$ denklemi de bu aileyi çözüm kabul eder.) \cozumbitti
+\end{ornek}
+
+Sabit sayısı bağımsız değişken sayısından fazlaysa, birinci basamaktan
+türevler sabitleri yok etmeye yetmez ve daha yüksek basamaktan türevlere
+başvururuz.
+
+\begin{ornek}[Beş parametreli aile][orn:bes]
+Beş keyfi sabit içeren
+\[
+  z=a_1x^2+a_2xy+a_3y^2+a_4x+a_5y
+\]
+ailesinin KTD'sini bulunuz.
+
+\cozum İki birinci ve üç ikinci basamaktan türev, toplam beş yeni denklem verir:
+\begin{gather*}
+  p=2a_1x+a_2y+a_4,\qquad q=a_2x+2a_3y+a_5,\\
+  r=2a_1,\qquad s=a_2,\qquad t=2a_3.
+\end{gather*}
+Bu denklemlerden sabitleri çekersek
+\[
+  a_1=\frac r2,\quad a_2=s,\quad a_3=\frac t2,\quad a_4=p-xr-ys,\quad a_5=q-xs-yt
+\]
+bulunur. Bunlar aile denkleminde yerine yazılıp düzenlenirse
+\[
+  x^2r+2xys+y^2t-2xp-2yq+2z=0
+\]
+ikinci basamaktan lineer KTD'si elde edilir. \cozumbitti
+\end{ornek}
+
+\begin{uyari}
+Yukarıdaki örneklerde bulunan denklemler, verilen aileyi çözüm kabul eden
+\emph{en düşük basamaktan} denklemlerdir. Aynı aileyi çözüm kabul eden daha
+yüksek basamaktan pek çok başka denklem yazılabilir (örneğin
+Örnek~\ref{orn:bes}'daki aile $z_{xxx}=0$'ı da sağlar). Genel kural olarak,
+iki bağımsız değişken için iki keyfi sabit genellikle birinci basamaktan,
+ikiden fazla keyfi sabit ise daha yüksek basamaktan denkleme götürür.
+\end{uyari}
+
+\subsection{Keyfi fonksiyonların yok edilmesi}
+\label{ssec:fonksiyon}
+\index{keyfi fonksiyonların yok edilmesi}
+
+Şimdi de ailenin keyfi bir \emph{fonksiyon} yardımıyla tanımlandığını
+varsayalım. $u=u(x,y,z)$ ve $v=v(x,y,z)$ verilmiş iki türevlenebilir fonksiyon
+olsun. $\phi$ ise $\phi_u$ ve $\phi_v$ türevleri aynı anda sıfır olmayan keyfi
+bir fonksiyon olsun.
+\begin{equation}\label{eq:phi}
+  \phi(u,v)=0
+\end{equation}
+bağıntısının tanımladığı bütün yüzeylerin sağladığı KTD'yi arıyoruz.
+$z$'nin $x,y$'ye bağlı olduğunu göz önünde tutarak \eqref{eq:phi}'nın $x$'e
+ve $y$'ye göre türevlerini alalım:
+\begin{equation}\label{eq:phiturev}
+\begin{aligned}
+  \phi_u\,(u_x+p\,u_z)+\phi_v\,(v_x+p\,v_z)&=0,\\
+  \phi_u\,(u_y+q\,u_z)+\phi_v\,(v_y+q\,v_z)&=0.
+\end{aligned}
+\end{equation}
+Bu, $\phi_u,\phi_v$'ye göre homojen lineer bir sistemdir ve
+$(\phi_u,\phi_v)\neq(0,0)$ olduğundan
+\[
+  \begin{vmatrix}
+    u_x+p\,u_z & v_x+p\,v_z\\
+    u_y+q\,u_z & v_y+q\,v_z
+  \end{vmatrix}=0
+\]
+olmalıdır. Determinant açılıp düzenlenince $\phi$'den bağımsız şu sonuç çıkar:
+
+\begin{teorem}[Keyfi fonksiyonun yok edilmesi][teo:lagrange]
+$u(x,y,z)$ ve $v(x,y,z)$ sürekli türevlenebilir, $\phi$ ise $\phi_u$ ve
+$\phi_v$ türevleri aynı anda sıfır olmayan türevlenebilir bir fonksiyon olsun.
+$\phi(u,v)=0$ ile tanımlanan yüzeylerin hepsi
+\begin{equation}\label{eq:lagrangejak}
+  \jak{u,v}{y,z}\,p+\jak{u,v}{z,x}\,q=\jak{u,v}{x,y}
+\end{equation}
+birinci basamaktan yarı lineer KTD'sini sağlar. Kısaca
+\[P=\jak{u,v}{y,z},\qquad Q=\jak{u,v}{z,x},\qquad R=\jak{u,v}{x,y}\]
+ile $Pp+Qq=R$ yazılır.
+\end{teorem}
+
+Teoremin önemli bir yanı şudur: $\phi$ fonksiyonu ne olursa olsun, elde edilen
+denklem \emph{aynıdır}. $P$, $Q$ ve $R$ yalnızca seçtiğimiz $u$ ve $v$
+fonksiyonlarına bağlıdır; $\phi$ yok edilirken geride iz bırakmaz. Ayrıca $p$ ve
+$q$ denklemde birinci dereceden geçer, katsayılar ise $z$'yi içerebilir. Bu
+nedenle sonuç her zaman \emph{yarı lineer} bir denklemdir.
+
+\begin{notkutusu}[İleriye bakış]
+\eqref{eq:lagrangejak}, \eqref{eq:yl1}'deki Lagrange denkleminin ta kendisidir.
+Bölüm~2'de bu sürecin \emph{tersini} yapacağız: $Pp+Qq=R$ verildiğinde uygun
+$u$ ve $v$'yi bulup genel çözümü $\phi(u,v)=0$ biçiminde yazacağız.
+\end{notkutusu}
+
+\begin{ornek}[Konik yüzeyler][orn:konik]
+$f$ keyfi bir fonksiyon olmak üzere
+\[
+  z=x\,f\!\left(\frac yx\right)
+\]
+ailesinin KTD'sini bulunuz.
+
+\cozum $\xi=y/x$ dersek $z=xf(\xi)$ olur. Zincir kuralıyla
+\begin{align*}
+  p&=f(\xi)+xf'(\xi)\,\xi_x=f(\xi)-\frac yx f'(\xi),\\
+  q&=xf'(\xi)\,\xi_y=xf'(\xi)\cdot\frac1x=f'(\xi).
+\end{align*}
+Bu iki eşitlik ve $z=xf$ arasında $f$ ile $f'$ yok edilmelidir. Aile
+denkleminden $f=z/x$, ikinci eşitlikten $f'=q$ gelir. Bunları $p$'nin
+ifadesinde yerine yazarsak
+\[
+  p=\frac zx-\frac yx q \quad\Longrightarrow\quad xp+yq=z
+\]
+bulunur. Bu, Örnek~\ref{orn:det}'te bulduğumuz denklemle aynıdır. Gerçekten de
+o örnekteki aile
+\[
+  z=-\frac{abxy}{ax+by}=x\left(\frac{-ab\,(y/x)}{a+b\,(y/x)}\right)
+\]
+biçiminde yazılabildiği için buradaki ailenin bir \emph{alt ailesidir}.
+Geometrik olarak $z=xf(y/x)$ yüzeyleri, tepesi orijinde olan
+\terim{koni}lerdir: yüzey üzerindeki her nokta orijinle birleştirildiğinde
+oluşan doğru tümüyle yüzeyde kalır (Şekil~\ref{fig:koni}).
+
+\emph{Somut bir kontrol.} $f(s)=\sqrt{1+s^2}$ seçersek aile üyesi
+\[
+  z=x\sqrt{1+\frac{y^2}{x^2}}=\sqrt{x^2+y^2}\qquad (x>0)
+\]
+olur; bu, bildiğimiz dairesel konidir. Türevler $p=x/z$ ve $q=y/z$ olduğundan
+\[
+  xp+yq=\frac{x^2+y^2}{z}=\frac{z^2}{z}=z
+\]
+bulunur ve denklem gerçekten sağlanır. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Teorem~\ref*{teo:lagrange}'nin doğrudan uygulanması][orn:jak]
+$\phi$ keyfi bir fonksiyon olmak üzere
+\[
+  \phi\!\left(\frac{z}{x^3},\frac yx\right)=0
+\]
+ailesinin KTD'sini bulunuz.
+
+\cozum $u=z/x^3$ ve $v=y/x$ diyelim. Kısmi türevler şunlardır:
+\[
+  u_x=-\frac{3z}{x^4},\ u_y=0,\ u_z=\frac1{x^3};\qquad
+  v_x=-\frac{y}{x^2},\ v_y=\frac1x,\ v_z=0 .
+\]
+Teoremdeki determinantlarda değişken çiftleri $(y,z)$, $(z,x)$, $(x,y)$
+sırasıyla, yani $x\to y\to z\to x$ döngüsüne uygun olarak alınır. Bu sırayı
+akılda tutmak işaret hatalarını önler. Jacobi determinantları:
+\begin{align*}
+  P&=\jak{u,v}{y,z}=u_yv_z-u_zv_y=-\frac1{x^4},\\
+  Q&=\jak{u,v}{z,x}=u_zv_x-u_xv_z=-\frac{y}{x^5},\\
+  R&=\jak{u,v}{x,y}=u_xv_y-u_yv_x=-\frac{3z}{x^5}.
+\end{align*}
+$Pp+Qq=R$ denklemini $-x^5$ ile çarparsak
+\[
+  xp+yq=3z
+\]
+bulunur. Aynı sonuca, aileyi $z=x^3f(y/x)$ biçiminde yazıp
+Örnek~\ref{orn:konik}'deki yolu izleyerek de ulaşılabilir ($z$, $3$.\
+dereceden homojendir). \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Dönel yüzeyler][orn:donel]
+$z$ ekseni etrafında dönen bütün yüzeylerin KTD'sini bulunuz.
+
+\cozum Bir dönel yüzeyde $z$ yüksekliği, noktanın $z$ eksenine olan
+uzaklığından başka hiçbir şeye bağlı değildir (Şekil~\ref{fig:donel}). Bu
+uzaklık $\rho=\sqrt{x^2+y^2}$ olduğundan yüzeyin denklemi, $h$ keyfi olmak üzere
+\[
+  z=h(x^2+y^2)
+\]
+biçimindedir. $w=x^2+y^2$ dersek
+\[
+  p=h'(w)\,w_x=2x\,h'(w),\qquad q=h'(w)\,w_y=2y\,h'(w).
+\]
+İki eşitlik arasında $h'(w)$ yok edilirse
+\[
+  yp-xq=0
+\]
+bulunur. Geometrik anlamı: $(p,q)=\nabla z$ gradyanı her noktada $(x,y)$
+konum vektörüne paraleldir, yani yüzey en dik biçimde radyal doğrultuda
+yükselir.
+
+\emph{Somut bir kontrol.} $h(w)=w$ seçilirse $z=x^2+y^2$ dönel paraboloidi
+elde edilir. $p=2x$, $q=2y$ olduğundan $yp-xq=2xy-2xy=0$ bulunur. \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\begin{minipage}[b]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=6.6cm,height=5.8cm,view={120}{20},zmin=0,zmax=2.1]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.85,draw=black!25,
+     domain=0:1.6,y domain=0:360,samples=10,samples y=36]
+     ({x*cos(y)},{x*sin(y)},{x*(1+0.25*sin(3*y))});
+  \foreach \ang in {0,60,...,300}{
+    \addplot3[ktdkirmizi,thick,samples=2,domain=0:1.6]
+      ({x*cos(\ang)},{x*sin(\ang)},{x*(1+0.25*sin(3*\ang))});
+  }
+\end{axis}
+\end{tikzpicture}
+\caption[Tepesi orijinde bir koni]{$xp+yq=z$ denkleminin bir çözümü:
+tepesi orijinde bir koni. Kırmızı ana doğrular orijinden geçer.}
+\label{fig:koni}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=6.6cm,height=5.8cm,view={120}{30},zmin=0,zmax=2.3]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.8,draw=black!25,
+     domain=0:2,y domain=0:360,samples=14,samples y=40,z buffer=sort]
+     ({x*cos(y)},{x*sin(y)},{2*exp(-x^2)});
+  \addplot3[ktdkirmizi,very thick,samples=40,domain=0:2,samples y=1]
+     ({x},{0},{2*exp(-x^2)});
+\end{axis}
+\end{tikzpicture}
+\caption[$z$ ekseni etrafındaki bir dönel yüzey]{$yp-xq=0$ denkleminin bir
+çözümü: $z$ ekseni etrafında dönel yüzey. Kırmızı profil döndürülerek elde
+edilir.}
+\label{fig:donel}
+\end{minipage}
+\end{figure}
+\begin{ornek}[İki keyfi fonksiyon: dalga denklemi][orn:dalga]
+$a\neq 0$ sabit, $f$ ve $g$ keyfi fonksiyonlar olmak üzere
+\[
+  z=f(x+ay)+g(x-ay)
+\]
+ailesinin KTD'sini bulunuz.
+
+\cozum $\xi=x+ay$ ve $\eta=x-ay$ dersek $z=f(\xi)+g(\eta)$ olur. Buradan
+\[
+  p=f'(\xi)+g'(\eta),\qquad q=af'(\xi)-ag'(\eta).
+\]
+Bu iki denklem ve aile denklemi arasında dört nicelik ($f,g,f',g'$) yok
+edilemez. İkinci basamaktan türevlere geçelim:
+\[
+  r=f''(\xi)+g''(\eta),\qquad s=af''(\xi)-ag''(\eta),\qquad t=a^2f''(\xi)+a^2g''(\eta).
+\]
+Birinci ve üçüncü denklemi karşılaştırınca $f'',g''$ kendiliğinden yok olur:
+\[
+  t=a^2r, \qquad\text{yani}\qquad z_{yy}=a^2z_{xx}.
+\]
+Bu, Bölüm~6'nın konusu olan \terim{dalga denklemi}dir ($y$ zaman rolünde).
+Çözüm, biri sola biri sağa ilerleyen iki dalganın toplamıdır
+(Şekil~\ref{fig:dalga}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=9cm,height=6.4cm,view={25}{40},
+    domain=-4:4,y domain=0:2.5,samples=60,samples y=26,zmin=0,zmax=1.6,
+    ylabel={$y$},
+    every axis y label/.style={at={(axis cs:0,2.9,0)},anchor=south west}]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,draw=black!20,opacity=0.95]
+    {exp(-2*(x+y)^2)+0.7*exp(-2*(x-y)^2)};
+\end{axis}
+\end{tikzpicture}
+\caption[Dalga denkleminin bir çözümü]{$z=f(x+y)+g(x-y)$ çözümü ($a=1$):
+$y$ zaman rolündedir. $y=0$'da üst üste binen iki tümsek, zaman ilerledikçe zıt yönlere doğru
+ilerler.}
+\label{fig:dalga}
+\end{figure}
+
+\paragraph{Keyfi fonksiyon sayısı ve basamak.} Bir aile birden çok keyfi
+fonksiyon içeriyorsa, elde edilen KTD'nin basamağı \emph{çoğu zaman} keyfi
+fonksiyonların sayısına eşittir: bir keyfi fonksiyon birinci, iki keyfi
+fonksiyon ikinci basamaktan bir denkleme götürür. Bu kesin bir kural değil,
+iyi bir başlangıç tahminidir.
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Bir KTD'nin \textbf{basamağı}, içindeki en yüksek basamaktan türevin basamağıdır.
+  \item \textbf{Lineer} $\subset$ \textbf{yarı lineer} $\subset$ tüm KTD'ler.
+        Yarı lineerlik yalnızca en yüksek basamaktan türevlere bakılarak belirlenir.
+  \item Lineer homojen denklemlerde \textbf{süperpozisyon ilkesi} geçerlidir.
+  \item ADD'lerdeki keyfi sabitlerin yerini KTD'lerde \textbf{keyfi fonksiyonlar} alır.
+  \item Bir yüzey ailesindeki keyfi sabitler veya fonksiyonlar türev alıp yok
+        edilerek aileyi çözüm kabul eden KTD bulunur (Tablo~\ref{tab:olusum}).
+\end{itemize}
+\end{ozet}
+
+\begin{table}[tbp]
+\centering\small
+\caption{Bu bölümde yüzey ailelerinden elde edilen KTD'ler}
+\label{tab:olusum}
+\begin{tabular}{@{}l l l@{}}
+  \toprule
+  Yüzey ailesi & Elde edilen KTD & Örnek \\
+  \midrule
+  $(x-a)^2+(y-b)^2+z^2=R^2$ & $z^2(p^2+q^2+1)=R^2$ & \ref{orn:kure} \\
+  $axz+byz+abxy=0$          & $xp+yq=z$             & \ref{orn:det} \\
+  $z=ax+y/a$                & $xp^2-zp+y=0$ \ veya\ $yq^2-zq+x=0$ & \ref{orn:tekparam} \\
+  $z=a_1x^2+\dots+a_5y$     & $x^2r+2xys+y^2t-2xp-2yq+2z=0$ & \ref{orn:bes} \\
+  $z=x\,f(y/x)$             & $xp+yq=z$             & \ref{orn:konik} \\
+  $\phi(z/x^3,\,y/x)=0$     & $xp+yq=3z$            & \ref{orn:jak} \\
+  $z=h(x^2+y^2)$            & $yp-xq=0$             & \ref{orn:donel} \\
+  $z=f(x+ay)+g(x-ay)$       & $t=a^2r$              & \ref{orn:dalga} \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma1}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Temel kavramlar ve sınıflandırma}
+
+\begin{alistirma}{1}
+Aşağıdaki denklemlerin basamağını belirleyiniz. Her birini lineer (homojen ya da
+homojen olmayan), yarı lineer veya lineer olmayan olarak sınıflandırınız.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+  \item $u_x+y\,u_y=x^2$
+  \item $u_t+u\,u_x=0$
+  \item $u_{xx}+u_{yy}=u^3$
+  \item $u_x\,u_y=1$
+  \item $u_t=u_{xxxx}+\sin x$
+  \item $(u_{xx})^2+u_{yy}=0$
+\end{enumerate}
+\cevap{(a) 1. basamak; lineer, homojen olmayan. (b) 1. basamak; yarı lineer.
+(c) 2. basamak; yarı lineer (en yüksek basamaktan türevlerin katsayıları sabit
+olduğundan semilinear). (d) 1. basamak; lineer olmayan. (e) 4. basamak; lineer,
+homojen olmayan. (f) 2. basamak; lineer olmayan.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$f$ türevlenebilir bir fonksiyon ve $c$ bir sabit olsun.
+\[
+  u(x,t)=f(x+ct)
+\]
+fonksiyonu hangi birinci basamaktan lineer KTD'yi sağlar? Profil hangi yöne
+hareket eder?
+\cevap{Zincir kuralıyla $u_t=cf'$ ve $u_x=f'$ bulunur. Buradan
+\[u_t-cu_x=0.\]
+$c>0$ ise profil sola, yani negatif $x$ yönüne doğru $c$ hızıyla kayar.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Aşağıdaki fonksiyonun orijin dışında Laplace denklemini sağladığını gösteriniz:
+\[
+  u(x,y)=\ln(x^2+y^2), \qquad u_{xx}+u_{yy}=0.
+\]
+\cevap{İkinci türevler
+\[u_{xx}=\frac{2(y^2-x^2)}{(x^2+y^2)^2},\qquad
+  u_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}\]
+olup toplamları sıfırdır.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$u=u(x,y)$ olmak üzere aşağıdaki denklemlerin genel çözümünü bulunuz.
+\[
+  \text{(a) } u_x=2xy \qquad \text{(b) } u_{yy}=0 \qquad \text{(c) } u_{xy}=1
+\]
+\cevap{(a) $u=x^2y+f(y)$. \quad (b) $u=y\,f(x)+g(x)$. \quad (c) $u=xy+f(x)+g(y)$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$a$ ve $b$ keyfi sabitler olmak üzere $z=ax+by$ düzlem ailesinin KTD'sini bulunuz.
+\cevap{$p=a$ ve $q=b$ olur. Bunlar yerine yazılırsa $z=xp+yq$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$a$ ve $b$ keyfi sabitler olmak üzere $z=(x+a)(y+b)$ ailesinin KTD'sini bulunuz.
+\cevap{$p=y+b$ ve $q=x+a$ olduğundan $z=pq$.}
+\end{alistirma}
+
+\subsection*{Keyfi sabit ve keyfi fonksiyonların yok edilmesi}
+
+\begin{alistirma}{2}
+Aşağıdaki ailenin KTD'sini bulunuz ($a$, $b$ keyfi sabitler):
+\[
+  z=ax+by+a^2+b^2 .
+\]
+Bu denklem tipine Bölüm~3'te \emph{Clairaut denklemi} adıyla döneceğiz.
+\cevap{$p=a$ ve $q=b$ olduğundan
+\[z=px+qy+p^2+q^2.\]}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Merkezi $z$ ekseni üzerinde olan bütün kürelerin oluşturduğu
+\[
+  x^2+y^2+(z-c)^2=R^2 \qquad (c \text{ ve } R \text{ keyfi})
+\]
+ailesinin KTD'sini bulunuz. Sonucu Örnek~\ref{orn:donel} ile karşılaştırınız.
+\cevap{Türevler $x+(z-c)p=0$ ve $y+(z-c)q=0$ verir. $(z-c)$ yok edilirse
+\[yp-xq=0.\]
+Bu küreler $z$ ekseni etrafında dönel yüzeyler olduğu için aynı denklem çıkar.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f$ keyfi bir fonksiyon olmak üzere $z=f(x^2-y^2)$ ailesinin KTD'sini bulunuz.
+\cevap{$p=2xf'$ ve $q=-2yf'$ olur. $f'$ yok edilirse $yp+xq=0$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Aşağıdaki ailenin KTD'sini Teorem~\ref{teo:lagrange} yardımıyla bulunuz:
+\[
+  \phi\big(x+y+z,\ x^2+y^2+z^2\big)=0 .
+\]
+\cevap{Jacobi determinantları $P=2(z-y)$, $Q=2(x-z)$, $R=2(y-x)$ olur. Buradan
+\[(y-z)p+(z-x)q=x-y.\]}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f$ keyfi bir fonksiyon olmak üzere $z=e^{y}f(x-y)$ ailesinin KTD'sini bulunuz.
+\cevap{$p=e^yf'$ ve $q=e^yf-e^yf'$ olur. Taraf tarafa toplanırsa $p+q=z$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$f$ ve $g$ keyfi fonksiyonlar olmak üzere $z=f(x)\,g(y)$ ailesinin ikinci
+basamaktan KTD'sini bulunuz.
+\cevap{$p=f'g$, $q=fg'$ ve $s=f'g'$ olur. Dolayısıyla $pq=ff'gg'=zs$, yani
+\[zs=pq.\]}
+\end{alistirma}
+
+\subsection*{İleri düzey}
+
+\begin{alistirma}{3}
+$a$ ve $b$ keyfi sabitler olmak üzere
+\[
+  z=a\,e^{bx}\sin(by)
+\]
+ailesini çözüm kabul eden ve $a,b$ içermeyen ikinci basamaktan bir KTD bulunuz.
+\cevap{$r=b^2z$ ve $t=-b^2z$ olduğundan $r+t=0$. Yani aile Laplace denklemini sağlar.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$f$ ve $g$ keyfi olmak üzere $z=f(y+2x)+g(y-3x)$ ailesinin KTD'sini bulunuz.
+Daha genel olarak
+\[
+  z=f(y+m_1x)+g(y+m_2x)
+\]
+ailesinin $r-(m_1+m_2)s+m_1m_2t=0$ denklemini sağladığını gösteriniz.
+\cevap{$z=f(y+mx)$ için $r=m^2f''$, $s=mf''$ ve $t=f''$ olur. Bu yüzden
+$r-(m_1+m_2)s+m_1m_2t=0$ eşitliği her iki terim için de sağlanır. $m_1=2$,
+$m_2=-3$ alınırsa
+\[r+s-6t=0.\]}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$f$ ve $g$ keyfi olmak üzere $z=f(x+y)+x\,g(x+y)$ ailesinin KTD'sini bulunuz.
+(İpucu: Bir önceki alıştırmada $m_1=m_2$ durumunu düşününüz.)
+\cevap{Cevap $r-2s+t=0$. Doğrulama: $x\,g(x+y)$ terimi için
+$r=2g'+xg''$, $s=g'+xg''$, $t=xg''$ olur ve yine $r-2s+t=0$ bulunur.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$a,b,c$ verilmiş sabitler, $\phi$ keyfi bir fonksiyon olmak üzere
+\[
+  \phi\big(x^2+y^2+z^2,\ ax+by+cz\big)=0
+\]
+ailesinin KTD'sini bulunuz. Bu yüzeylerin geometrik anlamı nedir?
+\cevap{
+\[(bz-cy)p+(cx-az)q=ay-bx.\]
+Bunlar, orijinden geçen ve $(a,b,c)$ doğrultusundaki eksen etrafında dönel
+yüzeylerdir. Her yüzey, bu eksene dik düzlemlerle merkezi orijinde olan kürelerin
+kesişim çemberlerinden oluşur. $(a,b,c)=(0,0,1)$ için $yp-xq=0$ bulunur.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{3Blue1Brown --- ``But what is a partial differential equation?'' (DE2)}
+  {https://www.youtube.com/watch?v=ly4S0oi3Yz8}
+  {KTD kavramını ısı denklemi üzerinden görsel olarak anlatan, sezgi
+   kazandırıcı kısa video (İngilizce, Türkçe altyazı seçeneği bulunur).
+   Yazılı sürümü: \url{https://3blue1brown.com/lessons/pdes}}
+\videokaynak{NPTEL --- Partial Differential Equations (Ders 1.1 ve 2.1)}
+  {https://archive.nptel.ac.in/courses/111101153}
+  {``Basic concepts and nomenclature'' ve ``First order PDEs --- how they
+   arise?'' dersleri; temel tanımlar ve birinci basamaktan denklemlerin
+   ortaya çıkışı (İngilizce).}
+\videokaynak{Steve Brunton --- ``Partial Differential Equations Overview''}
+  {https://classcentral.com/classroom/youtube-partial-differential-equations-overview-177920}
+  {Fizikteki temel KTD'lere ve sınıflandırmaya genel bakış (İngilizce).}
+\webkaynak{P.~Dawkins, Paul's Online Notes --- ``Differential Equations: Terminology''}
+  {https://tutorial.math.lamar.edu/Classes/DE/PDETerminology.aspx}
+  {Lineer operatör, homojen denklem ve süperpozisyon ilkesinin sade bir anlatımı.}
+\webkaynak{K.~R.~Hiremath (IIT Jodhpur) --- ``Formation of first order PDE''}
+  {https://home.iitj.ac.in/~k.r.hiremath/teaching/Lecture-notes-PDEs/node4.html}
+  {Keyfi fonksiyonun yok edilmesini $F(\psi_1,\psi_2)=0$ biçimindeki
+   ailelerle anlatır. Teorem~\ref{teo:lagrange}'nin farklı bir sunumunu ve
+   çözümlü örnekleri içerir.}
+\webkaynak{S.~Swamy --- ``Formation of Partial Differential Equations (Part-1)''}
+  {https://sijuswamy.github.io/MAT201-PDE_CA-course_assests/posts/Lesson2/index.html}
+  {Keyfi sabit ve fonksiyonların yok edilmesi üzerine çok sayıda çözümlü örnek.}
+\webkaynak{V.~Ivrii --- \emph{Partial Differential Equations} (Toronto Üniv.\ açık ders kitabı), §1.1}
+  {https://www.math.toronto.edu/ivrii/PDE-textbook/Chapter1/S1.1.html}
+  {KTD'lerin nereden geldiği, örnekler ve ADD ile karşılaştırma.}
+\end{kaynaklar}

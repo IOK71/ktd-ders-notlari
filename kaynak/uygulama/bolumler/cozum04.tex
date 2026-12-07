@@ -1,0 +1,703 @@
+\chapter{Yüksek Basamaktan Lineer Denklemler}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Lineer operatör tanımı (Tanım~\dn{tan:lineeroperator}) ve süperpozisyon
+        ilkesi (Teorem~\dn{teo:superpozisyon}); sonsuz süperpozisyon için
+        düzgün yakınsaklık (Örnek~\dn{orn:sonsuzsuper}).
+  \item İndirgenebilir operatörler (Tanım~\dn{tan:indirgenebilir}); çarpanların
+        değişmeliliği (Teorem~\dn{teo:sira}).
+  \item Bir çarpanın ve katlı çarpanın genel çözüme katkısı
+        (Teorem~\dn{teo:tekcarpan}, Teorem~\dn{teo:katlicarpan},
+        Tablo~\dn{tab:carpankatki}).
+  \item Özel çözüm: belirsiz katsayılar (Örnek~\dn{orn:belirsiz}), çarpanları
+        sırayla çözme (Örnek~\dn{orn:katli} ve ardındaki Dikkat kutusu),
+        üstel sağ taraf için $F(D_x,D_y)e^{hx+ky}=F(h,k)e^{hx+ky}$
+        (Kısım~\dn{sec:ustel}).
+\end{itemize}
+\end{kullanilan}
+
+\noindent Bu bölümde $D_x=\partial/\partial x$ ve $D_y=\partial/\partial y$
+gösterimini kullanıyoruz. Teorem~\dn{teo:tekcarpan}'a göre
+$\alpha D_x+\beta D_y+\gamma$ ($\alpha\neq0$) çarpanının katkısı
+\[
+  e^{-\gamma x/\alpha}\,f(\beta x-\alpha y)
+\]
+olur. Keyfi fonksiyonun argümanının işareti önemsizdir: $f(-s)$ de keyfi bir
+fonksiyon olduğundan, örneğin $f(-x-y)$ yerine $f(x+y)$ yazabiliriz.
+
+% =====================================================================
+\kisim{Lineer operatörler ve süperpozisyon}
+
+\begin{soru}{1}
+Aşağıdaki operatörlerden hangileri lineerdir?
+\[
+  \text{(a)}\ Lu=u_x+u\,u_y,\qquad \text{(b)}\ Lu=u_{xx}+x\,u_y,\qquad
+  \text{(c)}\ Lu=u_x+1 .
+\]
+\end{soru}
+
+\cozum Tanım~\dn{tan:lineeroperator}'e göre her $c_1,c_2$ sabiti ve her
+$u_1,u_2$ fonksiyonu için
+\[
+  L(c_1u_1+c_2u_2)=c_1Lu_1+c_2Lu_2
+\]
+olmalıdır. Lineer olmadığını
+göstermek için bu eşitliği bozan \emph{tek bir} örnek yeterlidir.
+
+\adim{(a) $Lu=u_x+u\,u_y$} $u_1=u$, $c_1=2$, $c_2=0$ seçelim:
+\[
+  L(2u)=2u_x+(2u)(2u_y)=2u_x+4u\,u_y,\qquad 2Lu=2u_x+2u\,u_y .
+\]
+Fark $2u\,u_y$'dir ve örneğin $u=y$ için sıfır değildir. Operatör lineer
+\emph{değildir}; bozan terim $u\,u_y$ çarpımıdır.
+
+\adim{(b) $Lu=u_{xx}+x\,u_y$} Türevin lineerliğinden
+\[
+  L(c_1u_1+c_2u_2)=c_1u_{1,xx}+c_2u_{2,xx}+x\,(c_1u_{1,y}+c_2u_{2,y})
+  =c_1Lu_1+c_2Lu_2 .
+\]
+$x$ katsayısı yalnız bağımsız değişkene bağlı olduğundan sorun yaratmaz.
+Operatör \emph{lineerdir}.
+
+\adim{(c) $Lu=u_x+1$} Lineer bir operatör sıfır fonksiyonunu sıfıra götürür
+($c_1=c_2=0$ alınırsa $L(0)=0$ olmalıdır). Oysa
+\[
+  L(0)=0+1=1\neq0 .
+\]
+Ayrıca $L(2u)=2u_x+1$ iken $2Lu=2u_x+2$ olur. Operatör lineer \emph{değildir}.
+($Lu=0$ denklemi, yani $u_x=-1$, lineer ama homojen olmayan bir denklemdir;
+burada sorun denklemde değil, $+1$'in operatörün içine yazılmasındadır.)
+
+\begin{sonuc}
+Yalnız (b) lineerdir. (a)'da $u\,u_y$ çarpımı, (c)'de sabit terim
+lineerliği bozar.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u_1=x^2-y^2$ ve $u_2=xy$ fonksiyonlarının $u_{xx}+u_{yy}=0$ Laplace
+denklemini sağladığını gösteriniz. $3u_1-5u_2$ de bir çözüm müdür?
+\end{soru}
+
+\cozum
+\adim{$u_1=x^2-y^2$}
+\[
+  u_{1,xx}=2,\qquad u_{1,yy}=-2,\qquad u_{1,xx}+u_{1,yy}=0 .
+\]
+
+\adim{$u_2=xy$} $u_{2,x}=y$, $u_{2,y}=x$ olduğundan ikinci türevler
+$u_{2,xx}=u_{2,yy}=0$ ve toplamları sıfırdır.
+
+\adim{Lineer kombinasyon} Laplace operatörü $L=D_x^2+D_y^2$ lineerdir ve
+denklem homojendir. Teorem~\dn{teo:superpozisyon}(a)'ya göre
+\[
+  L(3u_1-5u_2)=3Lu_1-5Lu_2=0 .
+\]
+Doğrudan da görülür: $3u_1-5u_2=3x^2-3y^2-5xy$ için $u_{xx}=6$,
+$u_{yy}=-6$.
+
+\begin{notkutusu}
+$u_1$ ve $u_2$, $(x+iy)^2=x^2-y^2+2ixy$ karmaşık sayısının reel kısmı ve sanal
+kısmının yarısıdır. Bu rastlantı değildir; Alıştırma~4.16'da nedenini
+göreceğiz.
+\end{notkutusu}
+
+\begin{sonuc}
+$u_1$ ve $u_2$ Laplace denklemini sağlar. Denklem lineer ve homojen
+olduğundan $3u_1-5u_2$ de bir çözümdür.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_n=e^{-n^2t}\sin nx$ fonksiyonlarının $u_t=u_{xx}$ ısı denklemini
+sağladığını gösteriniz. $t\ge t_0>0$ için
+\[
+  u=\sum_{n=1}^{\infty}\frac{1}{n^2}\,e^{-n^2t}\sin nx
+\]
+serisinin de bir çözüm olduğunu M-testiyle açıklayınız.
+\end{soru}
+
+\cozum
+\adim{Tek terim}
+\[
+  u_{n,t}=-n^2e^{-n^2t}\sin nx,\qquad u_{n,x}=n\,e^{-n^2t}\cos nx,\qquad
+  u_{n,xx}=-n^2e^{-n^2t}\sin nx .
+\]
+Dolayısıyla $u_{n,t}=u_{n,xx}$ olur. Her $u_n$ bir çözümdür ve süperpozisyon
+ilkesine göre her \emph{sonlu} toplam da bir çözümdür.
+
+\adim{Sonsuz toplam için ne gerekir?} Örnek~\dn{orn:sonsuzsuper}'te gördüğümüz
+gibi, seri ve denklemde geçen türevler için terim terim türevle elde edilen
+seriler düzgün yakınsaksa türev ile toplam yer değiştirebilir. Bize gereken
+seriler şunlardır:
+\[
+  \sum\frac{e^{-n^2t}\sin nx}{n^2},\qquad
+  \sum\frac{e^{-n^2t}\cos nx}{n},\qquad
+  \sum\big(-e^{-n^2t}\sin nx\big).
+\]
+Burada ikincisi $u_x$, üçüncüsü hem $u_t$ hem de $u_{xx}$ için terim terim
+türev serisidir.
+
+\adim{Weierstrass M-testi} $t\geq t_0>0$ ve her $x$ için
+$|\sin nx|,|\cos nx|\leq1$ ve $e^{-n^2t}\leq e^{-n^2t_0}$ olduğundan
+\[
+  \Big|\frac{e^{-n^2t}\sin nx}{n^2}\Big|\leq\frac1{n^2},\qquad
+  \Big|\frac{e^{-n^2t}\cos nx}{n}\Big|\leq e^{-n^2t_0},\qquad
+  \big|e^{-n^2t}\sin nx\big|\leq e^{-n^2t_0}.
+\]
+$\sum1/n^2$ yakınsaktır. $n^2\geq n$ olduğundan $e^{-n^2t_0}\leq(e^{-t_0})^n$
+ve $0<e^{-t_0}<1$ olduğundan $\sum e^{-n^2t_0}$ de yakınsak bir geometrik
+seriyle sınırlıdır. M-testine göre üç seri de $t\geq t_0$ bölgesinde düzgün
+yakınsaktır.
+
+\adim{Sonuç} Terim terim türev alınabildiği için
+\[
+  u_t-u_{xx}=\sum_{n=1}^{\infty}\frac{1}{n^2}\big(u_{n,t}-u_{n,xx}\big)=0 .
+\]
+
+\adim{$t_0>0$ koşulu neden gerekli?} $t=0$'da $u_{xx}$ için terim terim türev
+serisi $-\sum\sin nx$ olur. Bu seri ($x=\pi/2$'de terimleri
+$-1,0,1,0,-1,\dots$ olur) yakınsak değildir; M-testi uygulanamaz.
+$e^{-n^2t}$ çarpanı, $t>0$ olur olmaz yüksek frekansları çok hızlı
+söndürür (Şekil~\ref{fig:c4-isi}). Ayrıntılı inceleme Bölüm~7'dedir.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=11cm,height=5.2cm,xmin=0,xmax=6.2832,ymin=-1.05,ymax=1.05,
+    xlabel=$x$,ylabel=$u$,xtick={0,1.5708,3.1416,4.7124,6.2832},
+    xticklabels={$0$,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},ytick={-1,1},
+    legend style={draw=none,font=\small,at={(0.5,1.03)},anchor=south},legend columns=4]
+  \addplot[ktdmavi,thick] coordinates {(0.000,0.0000) (0.070,0.2555) (0.140,0.4147) (0.209,0.5371) (0.279,0.6357) (0.349,0.7170) (0.419,0.7844) (0.489,0.8403) (0.559,0.8863) (0.628,0.9237) (0.698,0.9537) (0.768,0.9770) (0.838,0.9943) (0.908,1.0060) (0.977,1.0127) (1.047,1.0149) (1.117,1.0129) (1.187,1.0069) (1.257,0.9973) (1.326,0.9844) (1.396,0.9684) (1.466,0.9494) (1.536,0.9278) (1.606,0.9035) (1.676,0.8770) (1.745,0.8483) (1.815,0.8175) (1.885,0.7848) (1.955,0.7503) (2.025,0.7143) (2.094,0.6766) (2.164,0.6376) (2.234,0.5973) (2.304,0.5557) (2.374,0.5132) (2.443,0.4696) (2.513,0.4251) (2.583,0.3798) (2.653,0.3338) (2.723,0.2873) (2.793,0.2402) (2.862,0.1926) (2.932,0.1448) (3.002,0.0967) (3.072,0.0484) (3.142,0.0000) (3.211,-0.0484) (3.281,-0.0967) (3.351,-0.1448) (3.421,-0.1926) (3.491,-0.2402) (3.560,-0.2873) (3.630,-0.3338) (3.700,-0.3798) (3.770,-0.4251) (3.840,-0.4696) (3.910,-0.5132) (3.979,-0.5557) (4.049,-0.5973) (4.119,-0.6376) (4.189,-0.6766) (4.259,-0.7143) (4.328,-0.7503) (4.398,-0.7848) (4.468,-0.8175) (4.538,-0.8483) (4.608,-0.8770) (4.677,-0.9035) (4.747,-0.9278) (4.817,-0.9494) (4.887,-0.9684) (4.957,-0.9844) (5.027,-0.9973) (5.096,-1.0069) (5.166,-1.0129) (5.236,-1.0149) (5.306,-1.0127) (5.376,-1.0060) (5.445,-0.9943) (5.515,-0.9770) (5.585,-0.9537) (5.655,-0.9237) (5.725,-0.8863) (5.794,-0.8403) (5.864,-0.7844) (5.934,-0.7170) (6.004,-0.6357) (6.074,-0.5371) (6.144,-0.4147) (6.213,-0.2555) (6.283,-0.0000)};
+  \addplot[ktdturuncu,thick,dashed] coordinates {(0.000,0.0000) (0.070,0.1245) (0.140,0.2456) (0.209,0.3605) (0.279,0.4667) (0.349,0.5625) (0.419,0.6470) (0.489,0.7199) (0.559,0.7815) (0.628,0.8326) (0.698,0.8740) (0.768,0.9067) (0.838,0.9318) (0.908,0.9500) (0.977,0.9621) (1.047,0.9688) (1.117,0.9706) (1.187,0.9681) (1.257,0.9615) (1.326,0.9512) (1.396,0.9376) (1.466,0.9208) (1.536,0.9011) (1.606,0.8788) (1.676,0.8540) (1.745,0.8268) (1.815,0.7975) (1.885,0.7663) (1.955,0.7332) (2.025,0.6983) (2.094,0.6619) (2.164,0.6241) (2.234,0.5849) (2.304,0.5444) (2.374,0.5029) (2.443,0.4603) (2.513,0.4168) (2.583,0.3725) (2.653,0.3275) (2.723,0.2819) (2.793,0.2357) (2.862,0.1891) (2.932,0.1421) (3.002,0.0949) (3.072,0.0475) (3.142,0.0000) (3.211,-0.0475) (3.281,-0.0949) (3.351,-0.1421) (3.421,-0.1891) (3.491,-0.2357) (3.560,-0.2819) (3.630,-0.3275) (3.700,-0.3725) (3.770,-0.4168) (3.840,-0.4603) (3.910,-0.5029) (3.979,-0.5444) (4.049,-0.5849) (4.119,-0.6241) (4.189,-0.6619) (4.259,-0.6983) (4.328,-0.7332) (4.398,-0.7663) (4.468,-0.7975) (4.538,-0.8268) (4.608,-0.8540) (4.677,-0.8788) (4.747,-0.9011) (4.817,-0.9208) (4.887,-0.9376) (4.957,-0.9512) (5.027,-0.9615) (5.096,-0.9681) (5.166,-0.9706) (5.236,-0.9688) (5.306,-0.9621) (5.376,-0.9500) (5.445,-0.9318) (5.515,-0.9067) (5.585,-0.8740) (5.655,-0.8326) (5.725,-0.7815) (5.794,-0.7199) (5.864,-0.6470) (5.934,-0.5625) (6.004,-0.4667) (6.074,-0.3605) (6.144,-0.2456) (6.213,-0.1245) (6.283,-0.0000)};
+  \addplot[ktdyesil,thick,dotted] coordinates {(0.000,0.0000) (0.070,0.0639) (0.140,0.1272) (0.209,0.1894) (0.279,0.2501) (0.349,0.3088) (0.419,0.3649) (0.489,0.4181) (0.559,0.4681) (0.628,0.5145) (0.698,0.5570) (0.768,0.5954) (0.838,0.6297) (0.908,0.6596) (0.977,0.6852) (1.047,0.7063) (1.117,0.7231) (1.187,0.7356) (1.257,0.7439) (1.326,0.7482) (1.396,0.7485) (1.466,0.7451) (1.536,0.7381) (1.606,0.7278) (1.676,0.7142) (1.745,0.6977) (1.815,0.6783) (1.885,0.6564) (1.955,0.6320) (2.025,0.6054) (2.094,0.5768) (2.164,0.5462) (2.234,0.5140) (2.304,0.4801) (2.374,0.4449) (2.443,0.4083) (2.513,0.3706) (2.583,0.3319) (2.653,0.2923) (2.723,0.2520) (2.793,0.2110) (2.862,0.1694) (2.932,0.1274) (3.002,0.0851) (3.072,0.0426) (3.142,0.0000) (3.211,-0.0426) (3.281,-0.0851) (3.351,-0.1274) (3.421,-0.1694) (3.491,-0.2110) (3.560,-0.2520) (3.630,-0.2923) (3.700,-0.3319) (3.770,-0.3706) (3.840,-0.4083) (3.910,-0.4449) (3.979,-0.4801) (4.049,-0.5140) (4.119,-0.5462) (4.189,-0.5768) (4.259,-0.6054) (4.328,-0.6320) (4.398,-0.6564) (4.468,-0.6783) (4.538,-0.6977) (4.608,-0.7142) (4.677,-0.7278) (4.747,-0.7381) (4.817,-0.7451) (4.887,-0.7485) (4.957,-0.7482) (5.027,-0.7439) (5.096,-0.7356) (5.166,-0.7231) (5.236,-0.7063) (5.306,-0.6852) (5.376,-0.6596) (5.445,-0.6297) (5.515,-0.5954) (5.585,-0.5570) (5.655,-0.5145) (5.725,-0.4681) (5.794,-0.4181) (5.864,-0.3649) (5.934,-0.3088) (6.004,-0.2501) (6.074,-0.1894) (6.144,-0.1272) (6.213,-0.0639) (6.283,-0.0000)};
+  \addplot[ktdmor,thick,dashdotted] coordinates {(0.000,0.0000) (0.070,0.0263) (0.140,0.0525) (0.209,0.0784) (0.279,0.1038) (0.349,0.1288) (0.419,0.1530) (0.489,0.1765) (0.559,0.1991) (0.628,0.2206) (0.698,0.2410) (0.768,0.2601) (0.838,0.2779) (0.908,0.2943) (0.977,0.3092) (1.047,0.3226) (1.117,0.3343) (1.187,0.3443) (1.257,0.3526) (1.326,0.3591) (1.396,0.3638) (1.466,0.3668) (1.536,0.3680) (1.606,0.3673) (1.676,0.3649) (1.745,0.3607) (1.815,0.3548) (1.885,0.3472) (1.955,0.3379) (2.025,0.3270) (2.094,0.3146) (2.164,0.3007) (2.234,0.2855) (2.304,0.2688) (2.374,0.2510) (2.443,0.2320) (2.513,0.2119) (2.583,0.1908) (2.653,0.1689) (2.723,0.1462) (2.793,0.1229) (2.862,0.0990) (2.932,0.0746) (3.002,0.0499) (3.072,0.0250) (3.142,0.0000) (3.211,-0.0250) (3.281,-0.0499) (3.351,-0.0746) (3.421,-0.0990) (3.491,-0.1229) (3.560,-0.1462) (3.630,-0.1689) (3.700,-0.1908) (3.770,-0.2119) (3.840,-0.2320) (3.910,-0.2510) (3.979,-0.2688) (4.049,-0.2855) (4.119,-0.3007) (4.189,-0.3146) (4.259,-0.3270) (4.328,-0.3379) (4.398,-0.3472) (4.468,-0.3548) (4.538,-0.3607) (4.608,-0.3649) (4.677,-0.3673) (4.747,-0.3680) (4.817,-0.3668) (4.887,-0.3638) (4.957,-0.3591) (5.027,-0.3526) (5.096,-0.3443) (5.166,-0.3343) (5.236,-0.3226) (5.306,-0.3092) (5.376,-0.2943) (5.445,-0.2779) (5.515,-0.2601) (5.585,-0.2410) (5.655,-0.2206) (5.725,-0.1991) (5.794,-0.1765) (5.864,-0.1530) (5.934,-0.1288) (6.004,-0.1038) (6.074,-0.0784) (6.144,-0.0525) (6.213,-0.0263) (6.283,-0.0000)};
+  \legend{$t=0$,$t=0{,}05$,$t=0{,}3$,$t=1$}
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 4.3: serinin farklı zamanlardaki grafiği]{Alıştırma~4.3:
+$u(x,t)=\sum e^{-n^2t}\sin(nx)/n^2$ fonksiyonu (ilk 200 terim). $t=0$'da
+grafiğin $x=0$ ve $x=2\pi$'de eğimi sonsuza gider (dikey teğet); $t>0$ olunca
+bu tekillik hemen yumuşar ve profil $e^{-t}\sin x$ terimine doğru söner.}
+\label{fig:c4-isi}
+\end{figure}
+
+\begin{sonuc}
+$u_{n,t}=-n^2u_n=u_{n,xx}$. $t\geq t_0>0$ için seri, M-testiyle
+$\sum 1/n^2$ ile; $u_x$, $u_t$ ve $u_{xx}$ için türev serileri
+$\sum e^{-n^2t_0}$ ile sınırlanır. Hepsi düzgün yakınsak olduğundan terim
+terim türev alınabilir ve $u$ ısı denkleminin bir çözümüdür.
+\end{sonuc}
+
+% =====================================================================
+\kisim{İkinci basamaktan denklemler}
+
+\begin{soru}{1}
+$u_{xx}+3u_{xy}+2u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Operatör polinomu} $L=D_x^2+3D_xD_y+2D_y^2$. $P(x,y)=x^2+3xy+2y^2$
+polinomu $(x+y)(x+2y)$ olarak çarpanlarına ayrılır:
+\[
+  L=(D_x+D_y)(D_x+2D_y).
+\]
+
+\adim{Çarpanların katkısı} Teorem~\dn{teo:tekcarpan}(a) ile:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_x+D_y$ ($\alpha=\beta=1$, $\gamma=0$): $f(x-y)$,
+  \item $D_x+2D_y$ ($\alpha=1$, $\beta=2$, $\gamma=0$): $g(2x-y)$.
+\end{itemize}
+
+\adim{Genel çözüm} Çarpanlar farklı olduğundan
+\[
+  u(x,y)=f(x-y)+g(2x-y).
+\]
+
+\saglama $u=f(x-y)$ için $u_{xx}=f''$, $u_{xy}=-f''$, $u_{yy}=f''$ ve
+$1-3+2=0$. $u=g(2x-y)$ için $u_{xx}=4g''$, $u_{xy}=-2g''$, $u_{yy}=g''$ ve
+$4-6+2=0$.
+
+\begin{sonuc}
+$u(x,y)=f(x-y)+g(2x-y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u_{xx}-4u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Çarpanlara ayırma} $D_x^2-4D_y^2$ bir kare farkıdır:
+\[
+  L=(D_x-2D_y)(D_x+2D_y).
+\]
+
+\adim{Çarpanların katkısı}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_x-2D_y$ ($\alpha=1$, $\beta=-2$): $f(-2x-y)$, yani $f(2x+y)$,
+  \item $D_x+2D_y$ ($\alpha=1$, $\beta=2$): $g(2x-y)$.
+\end{itemize}
+
+\adim{Genel çözüm}
+\[
+  u(x,y)=f(2x+y)+g(2x-y).
+\]
+
+\saglama $u=f(2x+y)$ için $u_{xx}=4f''$, $u_{yy}=f''$ ve
+$u_{xx}-4u_{yy}=0$. $g$ terimi için de aynı hesap geçerlidir.
+
+\begin{notkutusu}
+Bu, $y$'yi zaman sayarsak $u_{yy}=\tfrac14u_{xx}$ dalga denklemidir ($c=\tfrac12$).
+$f(2x+y)=f\big(2(x+\tfrac y2)\big)$ ve $g(2x-y)=g\big(2(x-\tfrac y2)\big)$ terimleri
+sola ve sağa $\tfrac12$ hızıyla giden dalgalardır (Bölüm~6).
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,y)=f(2x+y)+g(2x-y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}-u_{xy}-2u_x+2u_y=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Gruplayarak çarpanlara ayırma}
+\[
+  L=D_x^2-D_xD_y-2D_x+2D_y=D_x(D_x-D_y)-2(D_x-D_y)=(D_x-2)(D_x-D_y).
+\]
+
+\adim{Çarpanların katkısı}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_x-D_y$ ($\alpha=1$, $\beta=-1$, $\gamma=0$): $f(-x-y)$, yani $f(x+y)$,
+  \item $D_x-2$ ($\alpha=1$, $\beta=0$, $\gamma=-2$): $e^{2x}g(0\cdot x-y)$,
+        yani $e^{2x}g(y)$.
+\end{itemize}
+
+\adim{Genel çözüm}
+\[
+  u(x,y)=f(x+y)+e^{2x}g(y).
+\]
+
+\saglama $u=e^{2x}g(y)$ için $u_{xx}=4e^{2x}g$, $u_{xy}=2e^{2x}g'$,
+$u_x=2e^{2x}g$, $u_y=e^{2x}g'$ olur. Buradan
+\[
+  u_{xx}-u_{xy}-2u_x+2u_y=e^{2x}\,(4g-2g'-4g+2g')=0 .
+\]
+$u=f(x+y)$ için $u_{xx}=u_{xy}=f''$ ve $u_x=u_y=f'$ olduğundan sol taraf yine
+sıfırdır.
+
+\begin{sonuc}
+$u(x,y)=f(x+y)+e^{2x}g(y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}+2u_{xy}+u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Çarpanlara ayırma} Tam kare:
+\[
+  L=D_x^2+2D_xD_y+D_y^2=(D_x+D_y)^2 .
+\]
+
+\adim{Katlı çarpan} Teorem~\dn{teo:katlicarpan}(a), $\alpha=\beta=1$,
+$\gamma=0$, $m=2$:
+\[
+  u(x,y)=f(x-y)+x\,g(x-y).
+\]
+Katlı çarpan, ADD'lerdeki çift köke benzer şekilde ikinci terime bir $x$
+çarpanı getirir.
+
+\saglama $u=x\,g(x-y)$ için
+\[
+  u_{xx}=2g'+xg'',\qquad u_{xy}=-g'-xg'',\qquad u_{yy}=xg''
+\]
+ve $u_{xx}+2u_{xy}+u_{yy}=2g'+xg''-2g'-2xg''+xg''=0$.
+
+\begin{uyari}
+$f(x-y)+g(x-y)$ \emph{genel çözüm değildir}: iki fonksiyonun toplamı tek bir
+keyfi fonksiyon $h(x-y)$'dir. İkinci basamaktan denklemin genel çözümü iki
+\emph{bağımsız} keyfi fonksiyon içermelidir; bunu $x$ çarpanı sağlar.
+\end{uyari}
+
+\begin{sonuc}
+$u(x,y)=f(x-y)+x\,g(x-y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}-u_{yy}=e^{x+2y}$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tamamlayıcı çözüm} $D_x^2-D_y^2=(D_x-D_y)(D_x+D_y)$:
+\[
+  u_c=f(x+y)+g(x-y).
+\]
+
+\adim{Özel çözüm} Sağ taraf $h=1$ ve $k=2$ olmak üzere $e^{hx+ky}$
+biçimindedir. $F(D_x,D_y)=D_x^2-D_y^2$ için
+\[
+  F(1,2)=1-4=-3\neq0
+\]
+olduğundan Kısım~\dn{sec:ustel}'deki kısa yol
+\[
+  u_p=\frac{e^{x+2y}}{F(1,2)}=-\frac13\,e^{x+2y}
+\]
+verir.
+
+\adim{Genel çözüm} Teorem~\dn{teo:superpozisyon}(c) ile
+\[
+  u(x,y)=f(x+y)+g(x-y)-\frac13\,e^{x+2y}.
+\]
+
+\saglama $u_p$ için $u_{xx}=-\tfrac13e^{x+2y}$, $u_{yy}=-\tfrac43e^{x+2y}$ ve
+$u_{xx}-u_{yy}=e^{x+2y}$.
+
+\begin{sonuc}
+$u(x,y)=f(x+y)+g(x-y)-\dfrac13\,e^{x+2y}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_{xx}-u_{yy}=\cos(x+2y)$ denkleminin bir özel çözümünü bulunuz.
+\end{soru}
+
+\cozum Operatörde yalnızca ikinci basamaktan terimler bulunuyor. Bu
+durumda Kısım~\dn{sec:ustel}'deki kural $\cos(hx+ky)$ için de çalışır:
+\[
+  D_x^2\cos(hx+ky)=-h^2\cos(hx+ky),\qquad D_y^2\cos(hx+ky)=-k^2\cos(hx+ky).
+\]
+
+\adim{Operatörün $\cos(x+2y)$ üzerindeki etkisi} $h=1$, $k=2$:
+\[
+  (D_x^2-D_y^2)\cos(x+2y)=(-1+4)\cos(x+2y)=3\cos(x+2y).
+\]
+
+\adim{Özel çözüm} Operatör $\cos(x+2y)$ fonksiyonunu $3$ ile çarptığı için
+$u_p=\tfrac13\cos(x+2y)$ seçeriz. Gerçekten
+\[
+  (D_x^2-D_y^2)\,u_p=\tfrac13\cdot3\cos(x+2y)=\cos(x+2y).
+\]
+
+\begin{uyari}
+Bu kısa yol, operatörde birinci basamaktan türevler varsa işlemez: örneğin
+$D_x\cos(x+2y)=-\sin(x+2y)$ olduğu için sinüs terimi ortaya çıkar. O zaman
+Örnek~\dn{orn:belirsiz}'teki gibi $A\cos+B\sin$ biçiminde aranır.
+\end{uyari}
+
+\saglama $u_p=\tfrac13\cos(x+2y)$ için $u_{xx}=-\tfrac13\cos(x+2y)$,
+$u_{yy}=-\tfrac43\cos(x+2y)$ ve fark $\cos(x+2y)$.
+
+\begin{sonuc}
+$u_p=\dfrac13\cos(x+2y)$. (Genel çözüm:
+$u=f(x+y)+g(x-y)+\frac13\cos(x+2y)$.)
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u_{xx}-u_{yy}=e^{x+y}$ denkleminde $F(1,1)=0$ olduğunu gözleyiniz.
+Çarpanları sırayla çözerek bir özel çözüm bulunuz.
+\end{soru}
+
+\cozum
+\adim{Rezonans} $F(D_x,D_y)=D_x^2-D_y^2$ için $F(1,1)=1-1=0$. Kısa yoldaki
+$e^{x+y}/F(1,1)$ ifadesi tanımsızdır. Bunun nedeni $e^{x+y}$'nin
+$(D_x-D_y)$ çarpanının çekirdeğinde olması, yani tamamlayıcı çözümün bir
+parçası olmasıdır: $e^{x+y}=f(x+y)$ biçimindedir.
+
+\adim{Sırayla çözme planı} $F=(D_x+D_y)(D_x-D_y)$ yazalım ve
+Örnek~\dn{orn:katli}'dan sonraki Dikkat kutusundaki yolu izleyelim:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+  \item $(D_x+D_y)\,v=e^{x+y}$ denkleminin bir özel çözümü $v$,
+  \item $(D_x-D_y)\,u=v$ denkleminin bir özel çözümü $u$.
+\end{enumerate}
+O zaman $Fu=(D_x+D_y)(D_x-D_y)u=(D_x+D_y)v=e^{x+y}$ olur.
+
+\adim{(i) $v$'nin bulunması} $D_x+D_y$ çarpanı için $(1,1)$ noktasında
+değer $1+1=2\neq0$; kısa yol geçerlidir:
+\[
+  v=\frac12\,e^{x+y}.
+\]
+
+\adim{(ii) $u$'nun bulunması} $(D_x-D_y)u=\tfrac12e^{x+y}$ denkleminde
+$1-1=0$ olduğundan kısa yol yine işlemez. Bölüm~2'deki karakteristik dönüşümü
+kullanalım: $u_x-u_y$ için karakteristikler $x+y=c$ doğrularıdır.
+$\xi=x$, $\eta=x+y$ alırsak $u_x=w_\xi+w_\eta$, $u_y=w_\eta$ ve
+$u_x-u_y=w_\xi$ olur. Denklem
+\[
+  w_\xi=\frac12\,e^{\eta}\quad\Longrightarrow\quad w=\frac12\,\xi\,e^{\eta}
+\]
+verir (özel çözüm istediğimiz için keyfi fonksiyonu sıfır aldık). Eski
+değişkenlerle
+\[
+  u_p=\frac12\,x\,e^{x+y}.
+\]
+
+\saglama $u_p=\tfrac12xe^{x+y}$ için
+\[
+  u_{xx}=\tfrac12(2+x)e^{x+y},\qquad u_{yy}=\tfrac12xe^{x+y},\qquad
+  u_{xx}-u_{yy}=e^{x+y}.
+\]
+
+\begin{notkutusu}[Özel çözüm tek değildir]
+$\xi=x$ yerine $\xi=y$ (ve yine $\eta=x+y$) ile çalışılsaydı $u_p=-\tfrac12\,y\,e^{x+y}$
+bulunurdu. Bu da bir özel çözümdür; iki sonucun farkı
+$\tfrac12(x+y)e^{x+y}$ olup $f(x+y)$ biçimindedir, yani tamamlayıcı çözümün
+içindedir. ADD'lerdeki rezonansta olduğu gibi, özel çözüm bir değişkenle
+çarpılmış üstel terim içerir.
+\end{notkutusu}
+
+\begin{sonuc}
+$F(1,1)=0$ (rezonans). Çarpanlar sırayla çözülerek
+$u_p=\dfrac12\,x\,e^{x+y}$ bulunur. Genel çözüm
+$u=f(x+y)+g(x-y)+\frac12\,x\,e^{x+y}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u_{xx}+u_{xy}-2u_{yy}=x+y$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tamamlayıcı çözüm} $P(x,y)=x^2+xy-2y^2=(x-y)(x+2y)$ olduğundan
+\[
+  L=(D_x-D_y)(D_x+2D_y),\qquad u_c=f(x+y)+g(2x-y).
+\]
+
+\adim{Özel çözümün biçimi} Operatör yalnız ikinci basamaktan türevler
+içerir; birinci dereceden bir polinom sağ taraf, üçüncü dereceden bir
+polinomdan gelir. Belirsiz katsayılarla
+\[
+  u_p=Ax^3+Bx^2y+Cxy^2+Ey^3
+\]
+arayalım.
+
+\adim{Türevler}
+\[
+  u_{xx}=6Ax+2By,\qquad u_{xy}=2Bx+2Cy,\qquad u_{yy}=2Cx+6Ey .
+\]
+
+\adim{Katsayıların eşitlenmesi}
+\[
+  u_{xx}+u_{xy}-2u_{yy}=(6A+2B-4C)\,x+(2B+2C-12E)\,y=x+y .
+\]
+İki denklem, dört bilinmeyen:
+\[
+  6A+2B-4C=1,\qquad 2B+2C-12E=1 .
+\]
+Çözüm tek değildir (aradaki fark tamamlayıcı çözüme gider). En basit seçim
+$A=C=E=0$, $B=\tfrac12$'dir; iki denklem de sağlanır.
+
+\adim{Genel çözüm}
+\[
+  u(x,y)=f(x+y)+g(2x-y)+\frac12\,x^2y .
+\]
+
+\saglama $u_p=\tfrac12x^2y$ için $u_{xx}=y$, $u_{xy}=x$, $u_{yy}=0$ ve
+$u_{xx}+u_{xy}-2u_{yy}=x+y$.
+
+\begin{sonuc}
+$u(x,y)=f(x+y)+g(2x-y)+\dfrac12\,x^2y$.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Yüksek basamaktan denklemler}
+
+\begin{soru}{1}
+$(D_x-D_y)^3u=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Tek çarpan $D_x-D_y$ ($\alpha=1$, $\beta=-1$, $\gamma=0$) ve katlılığı
+$m=3$. Teorem~\dn{teo:katlicarpan}(a) ya da Tablo~\dn{tab:carpankatki}:
+\[
+  u=\big[f_1+x\,f_2+x^2f_3\big](-x-y).
+\]
+Keyfi fonksiyonların argümanını $x+y$ olarak yazabiliriz.
+
+\saglama $(D_x-D_y)h(x+y)=h'-h'=0$ olduğunu kullanalım. $w=x^2h(x+y)$ için
+\[
+  (D_x-D_y)\,w=2x\,h(x+y),\qquad (D_x-D_y)^2w=2h(x+y),\qquad (D_x-D_y)^3w=0
+\]
+bulunur. Benzer biçimde $x\,h$ terimi iki,
+$h$ terimi bir uygulamada sıfırlanır.
+
+\begin{sonuc}
+$u(x,y)=f_1(x+y)+x\,f_2(x+y)+x^2f_3(x+y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$(D_x+2)(D_y-1)(D_x-D_y)\,u=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Operatör zaten üç farklı birinci basamaktan çarpana ayrılmıştır;
+denklem 3.~basamaktandır ve genel çözüm üç keyfi fonksiyon içermelidir.
+
+\adim{Çarpanların katkısı} Tablo~\dn{tab:carpankatki}:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_x+2$ ($\alpha=1$, $\beta=0$, $\gamma=2$): $e^{-2x}f_1(-y)$, yani $e^{-2x}f_1(y)$,
+  \item $D_y-1$ ($\alpha=0$, $\beta=1$, $\gamma=-1$): $e^{y}f_2(x)$,
+  \item $D_x-D_y$ ($\alpha=1$, $\beta=-1$, $\gamma=0$): $f_3(x+y)$.
+\end{itemize}
+
+\adim{Genel çözüm} Teorem~\dn{teo:sira} gereği çarpanların sırası önemli
+değildir; katkılar toplanır:
+\[
+  u=e^{-2x}f_1(y)+e^{y}f_2(x)+f_3(x+y).
+\]
+
+\saglama Örneğin $u=e^yf_2(x)$ için $(D_y-1)u=e^yf_2-e^yf_2=0$; diğer
+çarpanlar sıfır fonksiyonunu sıfıra götürür.
+
+\begin{sonuc}
+$u=e^{-2x}f_1(y)+e^{y}f_2(x)+f_3(x+y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$(D_x^2-D_y^2)^2u=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Çarpanlara ayırma}
+\[
+  (D_x^2-D_y^2)^2=\big[(D_x-D_y)(D_x+D_y)\big]^2=(D_x-D_y)^2(D_x+D_y)^2 .
+\]
+(İkinci eşitlikte Teorem~\dn{teo:sira} kullanıldı.) İki farklı çarpan var ve
+her biri iki katlı; toplam basamak 4.
+
+\adim{Katkılar} Teorem~\dn{teo:katlicarpan}(a):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $(D_x-D_y)^2$: $f_1(x+y)+x\,f_2(x+y)$,
+  \item $(D_x+D_y)^2$: $f_3(x-y)+x\,f_4(x-y)$.
+\end{itemize}
+
+\adim{Genel çözüm}
+\[
+  u=f_1(x+y)+x\,f_2(x+y)+f_3(x-y)+x\,f_4(x-y).
+\]
+
+\begin{notkutusu}
+$D_x^2-D_y^2$ dalga operatörüdür ($c=1$). Bu denklem, dalga operatörünün iki
+kez uygulanmasıdır. Elastik plaka denklemindeki $\Delta^2$ (biharmonik)
+operatörü de benzer biçimde iki kez uygulanmış bir operatördür.
+\end{notkutusu}
+
+\begin{sonuc}
+$u=f_1(x+y)+x\,f_2(x+y)+f_3(x-y)+x\,f_4(x-y)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$D_x^2-D_y$ operatörünün indirgenemez olduğunu gösteriniz.
+\end{soru}
+
+\cozum Tanım~\dn{tan:indirgenebilir}'ye göre, sabit katsayılı iki birinci
+basamaktan çarpana ayrılamadığını göstermeliyiz. Ayrılabildiğini varsayıp
+çelişki elde edeceğiz.
+
+\adim{Varsayım}
+\[
+  D_x^2-D_y=(a_1D_x+b_1D_y+c_1)(a_2D_x+b_2D_y+c_2)
+\]
+olsun. Sağ taraf açılırsa (Teorem~\dn{teo:sira}'in kanıtındaki açılım)
+katsayılar şunlardır:
+\[
+\begin{array}{lll}
+  D_x^2:\ a_1a_2=1, & D_xD_y:\ a_1b_2+a_2b_1=0, & D_y^2:\ b_1b_2=0,\\[3pt]
+  D_x:\ a_1c_2+a_2c_1=0, & D_y:\ b_1c_2+b_2c_1=-1, & \text{sabit}:\ c_1c_2=0 .
+\end{array}
+\]
+
+\adim{Çelişki} $b_1b_2=0$ olduğundan $b_1=0$ ya da $b_2=0$. Çarpanların
+sırası değiştirilebildiği için $b_1=0$ diyebiliriz. $a_1a_2=1$ olduğundan
+$a_1\neq0$; $D_xD_y$ katsayısından $a_1b_2=0$, yani $b_2=0$ bulunur. O zaman
+$D_y$'nin katsayısı
+\[
+  b_1c_2+b_2c_1=0\neq-1
+\]
+olur. Çelişki.
+
+\adim{Yorum} Çarpımda $D_y$ teriminin oluşabilmesi için çarpanlardan en az
+birinde $D_y$ bulunmalıdır. Ama o zaman ya $D_y^2$ ya da $D_xD_y$ terimi de
+oluşur ve bunlar $D_x^2-D_y$'de yoktur. Isı denkleminin genel çözümünü
+Bölüm~4'ün yöntemleriyle bulamamamızın nedeni budur.
+
+\begin{sonuc}
+Katsayı eşitlemesi $b_1=b_2=0$ verir; bu durumda $D_y$ terimi oluşamaz.
+Dolayısıyla $D_x^2-D_y$ indirgenemezdir.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$D_x^2+D_y^2$ operatörünün reel katsayılı birinci basamaktan çarpanlara
+ayrılmadığını, ancak karmaşık katsayılarla
+$(D_x+iD_y)(D_x-iD_y)$ biçiminde yazılabildiğini gösteriniz. Buna göre
+Laplace denkleminin çözümleri için biçimsel olarak ne söylenebilir?
+\end{soru}
+
+\cozum
+\adim{Reel çarpanlar yok}
+$D_x^2+D_y^2=(a_1D_x+b_1D_y+c_1)(a_2D_x+b_2D_y+c_2)$ olsaydı ikinci basamaktan
+terimlerin katsayılarından
+\[
+  a_1a_2=1,\qquad b_1b_2=1,\qquad a_1b_2+a_2b_1=0
+\]
+bulunurdu. İlk ikisinden $a_2=1/a_1$, $b_2=1/b_1$. Üçüncüde yerine yazıp
+$a_1b_1$ ile çarparsak
+\[
+  a_1^2+b_1^2=0
+\]
+elde ederiz. Reel sayılarda bu ancak $a_1=b_1=0$ ise olur; bu da $a_1a_2=1$
+ile çelişir. Reel çarpanlara ayrılamaz.
+
+\adim{Karmaşık çarpanlar} $i^2=-1$ olduğundan
+\[
+  (D_x+iD_y)(D_x-iD_y)=D_x^2-iD_xD_y+iD_yD_x-i^2D_y^2=D_x^2+D_y^2 .
+\]
+(Burada $D_xD_y=D_yD_x$ kullanıldı.)
+
+\adim{Biçimsel genel çözüm} Teorem~\dn{teo:tekcarpan}(a)'yı karmaşık
+$\beta$ ile biçimsel olarak uygularsak:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $D_x+iD_y$ ($\alpha=1$, $\beta=i$): $f(ix-y)=f\big(i(x+iy)\big)$, yani
+        $x+iy$'nin bir fonksiyonu;
+  \item $D_x-iD_y$ ($\alpha=1$, $\beta=-i$): $x-iy$'nin bir fonksiyonu.
+\end{itemize}
+Buna göre
+\[
+  u=f(x+iy)+g(x-iy).
+\]
+
+\adim{Somut çözümler} $f(s)=s^2$, $g=0$ alalım:
+\[
+  (x+iy)^2=(x^2-y^2)+i\,(2xy).
+\]
+Laplace operatörü reel katsayılı olduğundan reel ve sanal kısımlar ayrı ayrı
+çözümdür: $x^2-y^2$ ve $2xy$. Bunlar Alıştırma~4.2'deki $u_1$ ve $2u_2$
+fonksiyonlarıdır. Aynı biçimde $(x+iy)^3$'ten $x^3-3xy^2$ ve $3x^2y-y^3$,
+$e^{x+iy}$'den $e^x\cos y$ ve $e^x\sin y$ elde edilir.
+
+\saglama $u=f(x+iy)$ için zincir kuralıyla $u_{xx}=f''$ ve
+$u_{yy}=i^2f''=-f''$, yani $u_{xx}+u_{yy}=0$.
+
+\begin{notkutusu}[Neden ``biçimsel''?]
+$f(x+iy)$ ifadesinin anlamlı ve türevlenebilir olması için $f$'nin karmaşık
+değişkenli türevlenebilir, yani \emph{analitik} bir fonksiyon olması gerekir;
+keyfi reel fonksiyonlar için bu yazım anlamsızdır. Doğru ifade şudur:
+analitik fonksiyonların reel ve sanal kısımları harmonik fonksiyonlardır.
+Laplace denklemi \emph{eliptik} tiptedir ve reel karakteristikleri yoktur
+(Bölüm~5 ve Bölüm~8).
+\end{notkutusu}
+
+\begin{sonuc}
+Reel çarpanlara ayırma $a_1^2+b_1^2=0$ çelişkisine götürür. Karmaşık olarak
+$D_x^2+D_y^2=(D_x+iD_y)(D_x-iD_y)$ ve biçimsel olarak
+$u=f(x+iy)+g(x-iy)$. Örneğin $(x+iy)^2$'nin reel ve sanal kısımları
+$x^2-y^2$ ve $2xy$ birer çözümdür.
+\end{sonuc}

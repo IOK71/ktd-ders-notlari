@@ -1,0 +1,831 @@
+\chapter{Birinci Basamaktan Lineer Olmayan Denklemler}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Tam, genel ve singüler integral tanımları
+        (Tanım~\dn{tan:tamintegral}, \dn{tan:genelintegral}, \dn{tan:singuler});
+        singüler integral için $f=f_a=f_b=0$ ya da $F=F_p=F_q=0$
+        (denklem \dneq{eq:singulerzarf}, \dneq{eq:singulerF}).
+  \item Bağdaşabilirlik: $p=\varphi$, $q=\psi$ için
+        $\varphi_y+\psi\varphi_z=\psi_x+\varphi\psi_z$
+        \dneq{eq:integrallenebilme}; kroşe koşulu $[F,G]=0$
+        (Teorem~\dn{teo:bagdasabilir}).
+  \item Charpit yardımcı denklemleri \dneq{eq:charpit} ve Charpit yöntemi
+        (Kısım~\dn{sec:charpit}).
+  \item Özel tipler: $F(p,q)=0$, $F(z,p,q)=0$, $f(x,p)=g(y,q)$, Clairaut
+        (Kısım~\dn{sec:ozeltip}); dönüştürülebilen tipler
+        (Tablo~\dn{tab:donusumler}).
+  \item Lineer olmayan denklemde Cauchy problemi: çift katlı kök koşulu ve zarf
+        (Kısım~\dn{sec:cauchy3}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{Tam, genel ve singüler integraller}
+
+\begin{soru}{1}
+$z=ax+by+a^2+b^2$ ailesinin hangi denklemin tam integrali olduğunu bulunuz.
+Bu denklemin singüler integralini elde ediniz.
+\end{soru}
+
+\cozum
+\adim{Denklem} $p=a$, $q=b$ olduğundan sabitler yok edilirse
+(Alıştırma~1.7)
+\[
+  z=px+qy+p^2+q^2 .
+\]
+Bu bir Clairaut denklemidir ve $z=ax+by+a^2+b^2$ ailesi iki bağımsız sabit
+içerdiği için onun bir tam integralidir (Tanım~\dn{tan:tamintegral}).
+
+\adim{Singüler integral koşulları} $f(x,y,z,a,b)=ax+by+a^2+b^2-z$ alalım.
+\dneq{eq:singulerzarf} koşulları:
+\[
+  f_a=x+2a=0,\qquad f_b=y+2b=0
+  \quad\Longrightarrow\quad a=-\frac x2,\quad b=-\frac y2 .
+\]
+
+\adim{$a$ ve $b$'yi yok etme} Tam integralde yerine yazarsak
+\[
+  z=-\frac{x^2}{2}-\frac{y^2}{2}+\frac{x^2}{4}+\frac{y^2}{4}
+   =-\frac{x^2+y^2}{4}.
+\]
+
+\saglama $z=-(x^2+y^2)/4$ için $p=-x/2$ ve $q=-y/2$ olur. Buradan
+\[
+  px+qy+p^2+q^2=-\frac{x^2+y^2}{2}+\frac{x^2+y^2}{4}=-\frac{x^2+y^2}{4}=z .
+\]
+Aynı sonuca tam integrali kullanmadan, \dneq{eq:singulerF} ile de ulaşılır:
+$F_p=x+2p=0$ ve $F_q=y+2q=0$ aynı $p,q$ değerlerini verir.
+
+\begin{sonuc}
+Denklem: $z=px+qy+p^2+q^2$ (Clairaut). Singüler integral:
+$z=-\dfrac{x^2+y^2}{4}$ (aşağı doğru açılan dönel paraboloit).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$z=ax+by+ab$ ailesinin $z=px+qy+pq$ denkleminin tam integrali olduğunu
+gösteriniz ve singüler integralini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Tam integral olduğunu gösterme} $z=ax+by+ab$ için $p=a$, $q=b$ olur.
+Bunlar denklemin sağ tarafında yerine yazılırsa
+\[
+  px+qy+pq=ax+by+ab=z
+\]
+bulunur; yani ailedeki her düzlem denklemi sağlar. Aile iki bağımsız sabit
+içerdiğinden bir tam integraldir. (Denklem Clairaut tipindedir; $p\to a$,
+$q\to b$ kuralının doğrudan sonucu.)
+
+\adim{Singüler integral} $f=ax+by+ab-z$ için
+\[
+  f_a=x+b=0,\qquad f_b=y+a=0
+  \quad\Longrightarrow\quad a=-y,\quad b=-x .
+\]
+Tam integralde yerine yazarsak
+\[
+  z=(-y)x+(-x)y+(-y)(-x)=-xy .
+\]
+
+\saglama $z=-xy$ için $p=-y$, $q=-x$ ve
+\[
+  px+qy+pq=-xy-xy+xy=-xy=z .
+\]
+
+\begin{sonuc}
+$z=ax+by+ab$ bir tam integraldir. Singüler integral $z=-xy$ (eyer yüzeyi).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$p^2+q^2=1$ denkleminin \dneq{eq:eikonaltam} tam integralinden
+$b=\alpha$ seçerek bir genel integral bulunuz. Denklemin singüler integrali
+var mıdır?
+\end{soru}
+
+\cozum Tam integral $z=x\cos\alpha+y\sin\alpha+b$'dir. Genel integral için
+$b=\phi(\alpha)$ seçilir (Tanım~\dn{tan:genelintegral}); burada
+$\phi(\alpha)=\alpha$.
+
+\adim{Alt aile} $b=\alpha$ ile bir parametreli düzlem ailesi
+\[
+  z=x\cos\alpha+y\sin\alpha+\alpha .
+\]
+
+\adim{Zarf koşulu} $\alpha$'ya göre türev:
+\[
+  0=-x\sin\alpha+y\cos\alpha+1 .
+\]
+Genel integral, bu iki denklem arasından $\alpha$ yok edilerek bulunan
+yüzeydir.
+
+\adim{$\alpha$'yı yok etme} Kutupsal koordinatlar $x=\rho\cos\theta$,
+$y=\rho\sin\theta$ kullanılırsa zarf koşulu
+$\rho\sin(\theta-\alpha)=-1$, yani
+\[
+  \sin(\alpha-\theta)=\frac1\rho\qquad(\rho\geq1)
+\]
+olur. Birinci denklem $z=\rho\cos(\alpha-\theta)+\alpha$ biçimini alır.
+$\alpha-\theta=\arcsin(1/\rho)$ dalını seçersek
+$\rho\cos(\alpha-\theta)=\sqrt{\rho^2-1}$ olur ve yüzey
+\[
+  z=\theta+\arcsin\frac1\rho+\sqrt{\rho^2-1},\qquad \rho=\sqrt{x^2+y^2}\geq1
+\]
+biçiminde açıkça yazılabilir. ($\theta$ açısı $2\pi$ arttıkça $z$ de $2\pi$
+artar; yüzey bir sarmal merdiven gibi yükselir.)
+
+\adim{Geometrik anlam} Her $\alpha$ için iki denklem birer düzlemdir;
+kesişimleri bir doğrudur. Bu doğru
+\[
+  H(\alpha)=(\sin\alpha,\ -\cos\alpha,\ \alpha)
+\]
+noktasından geçer. Gerçekten, bu nokta iki denklemde yerine konunca
+\[
+  \sin\alpha\cos\alpha-\cos\alpha\sin\alpha+\alpha=\alpha,\qquad
+  -\sin^2\alpha-\cos^2\alpha+1=0
+\]
+bulunur. Doğrultusu iki düzlemin
+normallerinin vektörel çarpımıdır:
+\[
+  (\cos\alpha,\sin\alpha,-1)\times(-\sin\alpha,\cos\alpha,0)
+  =(\cos\alpha,\ \sin\alpha,\ 1)=H'(\alpha).
+\]
+Yani her doğru $H$ helisinin $H(\alpha)$ noktasındaki teğet doğrusudur.
+Genel integral, birim çember üzerinde dolanan bu helisin teğet doğrularının
+ördüğü yüzeydir (Şekil~\ref{fig:c3-helis}). Bu doğrular, denklemin
+karakteristik eğrileridir.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,axis lines=none,
+    x={(1.3cm,-0.5cm)},y={(1.1cm,0.55cm)},z={(0cm,0.42cm)}]
+  \addplot3[surf,shader=faceted interp,colormap name=ktd,opacity=0.85,
+     faceted color=ktdmavi!50,line width=0.2pt,
+     domain=0:6.0,y domain=0:2,samples=49,samples y=7,z buffer=sort]
+     ({sin(deg(x))+y*cos(deg(x))},{-cos(deg(x))+y*sin(deg(x))},{x+y});
+  \addplot3[ktdkirmizi,line width=1.6pt,domain=0:6.0,samples=90,samples y=0]
+     ({sin(deg(x))},{-cos(deg(x))},{x});
+  \draw[-{Stealth},ktdgri] (axis cs:0,0,-0.3) -- (axis cs:0,0,9) node[above]{$z$};
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 3.3: helisin teğet doğrularının ördüğü yüzey]{Alıştırma~3.3:
+$p^2+q^2=1$ denkleminin $b=\alpha$ seçimiyle bulunan genel integrali. Kırmızı
+eğri $H(\alpha)=(\sin\alpha,-\cos\alpha,\alpha)$ helisi; yüzey bu helisin
+teğet doğrularından oluşur (her doğrunun yalnız bir yanı çizilmiştir).}
+\label{fig:c3-helis}
+\end{figure}
+
+\adim{Singüler integral} $f=x\cos\alpha+y\sin\alpha+b-z$ için
+\[
+  f_b=1\neq0
+\]
+olduğundan \dneq{eq:singulerzarf} koşulları hiçbir noktada sağlanamaz. Aynı
+sonuç \dneq{eq:singulerF} ile de görülür: $F=p^2+q^2-1$ için $F_p=2p=0$,
+$F_q=2q=0$ olur ve $F=-1\neq0$ bulunur. Denklemin singüler integrali yoktur.
+
+\saglama Açık biçim $z=\theta+g(\rho)$ ve $g(\rho)=\arcsin(1/\rho)+\sqrt{\rho^2-1}$
+için
+\[
+  g'(\rho)=-\frac{1}{\rho\sqrt{\rho^2-1}}+\frac{\rho}{\sqrt{\rho^2-1}}
+  =\frac{\sqrt{\rho^2-1}}{\rho}
+\]
+olur. Kutupsal koordinatlarda $p^2+q^2=z_\rho^2+\rho^{-2}z_\theta^2$ olduğundan
+\[
+  p^2+q^2=\frac{\rho^2-1}{\rho^2}+\frac{1}{\rho^2}=1 .
+\]
+
+\begin{sonuc}
+Genel integral,
+\[
+  z=x\cos\alpha+y\sin\alpha+\alpha,\qquad 0=-x\sin\alpha+y\cos\alpha+1
+\]
+arasından $\alpha$ yok edilerek bulunan yüzeydir. Bu yüzey
+$H(\alpha)=(\sin\alpha,-\cos\alpha,\alpha)$ helisinin teğet doğrularından
+oluşur. Bir dalı açıkça
+\[
+  z=\theta+\arcsin\frac1\rho+\sqrt{\rho^2-1}
+\]
+biçimindedir. $f_b=1\neq0$ olduğundan singüler integral yoktur.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Bağdaşabilir sistemler}
+
+\begin{soru}{2}
+$xp-yq=x$ ve $x^2p+q=xz$ denklemlerinin bağdaşabilir olduğunu gösteriniz ve
+ortak çözümlerini bulunuz.
+\end{soru}
+
+\cozum
+\adim{$p$ ve $q$'yu çözme} Birinci denklemden $xp=x+yq$. İkinci denklemi $x$
+ile yazıp $x^2p=x(x+yq)$ koyarsak
+\[
+  x^2+xyq+q=xz\quad\Longrightarrow\quad q=\frac{x(z-x)}{1+xy}
+\]
+bulunur. Buradan
+\[
+  p=1+\frac{yq}{x}=1+\frac{y(z-x)}{1+xy}=\frac{1+yz}{1+xy}.
+\]
+Burada $x\neq0$ ve $1+xy\neq0$ olan bölgede çalışıyoruz. Bu iki koşul
+birlikte tam olarak
+\[
+  J=F_pG_q-G_pF_q=x(1+xy)\neq0
+\]
+koşuludur.
+
+\adim{Gerekli türevler} $\varphi=\dfrac{1+yz}{1+xy}$, $\psi=\dfrac{x(z-x)}{1+xy}$
+olsun.
+\[
+  \varphi_y=\frac{z(1+xy)-x(1+yz)}{(1+xy)^2}=\frac{z-x}{(1+xy)^2},\qquad
+  \varphi_z=\frac{y}{1+xy},
+\]
+\[
+  \psi_x=\frac{(z-2x)(1+xy)-xy(z-x)}{(1+xy)^2}=\frac{z-2x-x^2y}{(1+xy)^2},\qquad
+  \psi_z=\frac{x}{1+xy}.
+\]
+
+\adim{İntegrallenebilme koşulu \dneq{eq:integrallenebilme}}
+\[
+  \varphi_y+\psi\varphi_z=\frac{(z-x)+xy(z-x)}{(1+xy)^2}=\frac{z-x}{1+xy},
+\]
+\[
+  \psi_x+\varphi\psi_z=\frac{z-2x-x^2y+x(1+yz)}{(1+xy)^2}
+  =\frac{(z-x)(1+xy)}{(1+xy)^2}=\frac{z-x}{1+xy}.
+\]
+İki taraf eşittir; sistem bağdaşabilirdir.
+
+\adim{Ortak çözüm} Şimdi $dz=\varphi\,dx+\psi\,dy$ ifadesini
+integralleyeceğiz.
+\[
+  \varphi-1=\frac{y(z-x)}{1+xy}
+\]
+olduğu için $w=z-x$ yazmak doğaldır. $dz=dx+dw$ olur ve
+\[
+  dw=\frac{y\,w}{1+xy}\,dx+\frac{x\,w}{1+xy}\,dy=\frac{w\,d(xy)}{1+xy}
+  \quad\Longrightarrow\quad \frac{dw}{w}=\frac{d(1+xy)}{1+xy}.
+\]
+İntegrallersek $w=c\,(1+xy)$, yani
+\[
+  z=x+c\,(1+xy).
+\]
+
+\saglama $p=1+cy$, $q=cx$ olur. Buradan
+\[
+  xp-yq=x+cxy-cxy=x,\qquad x^2p+q=x^2+cx^2y+cx=x\,(x+cxy+c)=xz .
+\]
+
+\begin{sonuc}
+Sistem bağdaşabilirdir; ortak çözümler $z=x+c\,(1+xy)$, \;$c$ keyfi sabit.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$p=yz$ ve $q=xz$ denklemlerinin bağdaşabilir olduğunu gösteriniz ve ortak
+çözümlerini bulunuz.
+\end{soru}
+
+\cozum Denklemler zaten $p=\varphi$, $q=\psi$ biçimindedir:
+$\varphi=yz$, $\psi=xz$.
+
+\adim{Türevler}
+\[
+  \varphi_y=z,\quad \varphi_z=y,\qquad \psi_x=z,\quad \psi_z=x .
+\]
+
+\adim{Koşul \dneq{eq:integrallenebilme}}
+\[
+  \varphi_y+\psi\varphi_z=z+xz\cdot y=z+xyz,\qquad
+  \psi_x+\varphi\psi_z=z+yz\cdot x=z+xyz .
+\]
+Eşit olduklarından sistem bağdaşabilirdir.
+
+\adim{Ortak çözüm}
+\[
+  dz=yz\,dx+xz\,dy\quad\Longrightarrow\quad \frac{dz}{z}=y\,dx+x\,dy=d(xy)
+\]
+ve integralle $\ln|z|=xy+\text{sabit}$:
+\[
+  z=c\,e^{xy}.
+\]
+
+\saglama $p=cye^{xy}=yz$, $q=cxe^{xy}=xz$.
+
+\begin{sonuc}
+Sistem bağdaşabilirdir; ortak çözümler $z=c\,e^{xy}$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$F=p-\varphi(x,y,z)$ ve $G=q-\psi(x,y,z)$ için $[F,G]=0$ koşulunun
+\dneq{eq:integrallenebilme} integrallenebilme koşuluna dönüştüğünü
+gösteriniz.
+\end{soru}
+
+\cozum Teorem~\dn{teo:bagdasabilir}'daki kroşe tanımını kullanacağız:
+\[
+  [F,G]=\jak{F,G}{x,p}+p\,\jak{F,G}{z,p}+\jak{F,G}{y,q}+q\,\jak{F,G}{z,q}.
+\]
+
+\adim{Kısmi türevler}
+\[
+  F_x=-\varphi_x,\quad F_y=-\varphi_y,\quad F_z=-\varphi_z,\quad F_p=1,\quad F_q=0,
+\]
+\[
+  G_x=-\psi_x,\quad G_y=-\psi_y,\quad G_z=-\psi_z,\quad G_p=0,\quad G_q=1 .
+\]
+Ayrıca $J=F_pG_q-G_pF_q=1\neq0$ olduğundan teorem uygulanabilir.
+
+\adim{Jacobi determinantları}
+\[
+  \jak{F,G}{x,p}=F_xG_p-F_pG_x=0-(-\psi_x)=\psi_x,\qquad
+  \jak{F,G}{z,p}=F_zG_p-F_pG_z=\psi_z,
+\]
+\[
+  \jak{F,G}{y,q}=F_yG_q-F_qG_y=-\varphi_y,\qquad
+  \jak{F,G}{z,q}=F_zG_q-F_qG_z=-\varphi_z .
+\]
+
+\adim{Kroşe}
+\[
+  [F,G]=\psi_x+p\,\psi_z-\varphi_y-q\,\varphi_z .
+\]
+
+\adim{Ortak çözüm üzerinde} Ortak çözümde $p=\varphi$ ve $q=\psi$ olduğundan
+\[
+  [F,G]=\psi_x+\varphi\psi_z-\varphi_y-\psi\varphi_z=0
+  \quad\Longleftrightarrow\quad
+  \varphi_y+\psi\varphi_z=\psi_x+\varphi\psi_z,
+\]
+bu da tam olarak \dneq{eq:integrallenebilme} koşuludur.
+
+\begin{notkutusu}
+Bu alıştırma, Teorem~\dn{teo:bagdasabilir}'daki genel koşulun
+\dneq{eq:integrallenebilme} koşulunun $F$ ve $G$ cinsinden yazılmış hâli
+olduğunu en basit durumda gösterir. Genel durumda $p=\varphi$, $q=\psi$
+çözümleri ancak kapalı olarak bilinir; kroşe, $p$ ve $q$'yu açıkça çözmeden
+aynı denetimi yapmayı sağlar.
+\end{notkutusu}
+
+\begin{sonuc}
+$[F,G]=\psi_x+p\psi_z-\varphi_y-q\varphi_z$. $p=\varphi$, $q=\psi$ yazılınca
+$[F,G]=0$ koşulu $\varphi_y+\psi\varphi_z=\psi_x+\varphi\psi_z$ olur.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Charpit yöntemi}
+
+\begin{soru}{2}
+$px+qy=pq$ denkleminin bir tam integralini Charpit yöntemiyle bulunuz.
+\end{soru}
+
+\cozum
+\adim{$F$ ve türevleri} $F=px+qy-pq$ alalım:
+\[
+  F_x=p,\quad F_y=q,\quad F_z=0,\quad F_p=x-q,\quad F_q=y-p .
+\]
+
+\adim{Charpit denklemleri \dneq{eq:charpit}}
+\[
+  \frac{dx}{x-q}=\frac{dy}{y-p}=\frac{dz}{p(x-q)+q(y-p)}
+  =\frac{dp}{-p}=\frac{dq}{-q}.
+\]
+
+\adim{Basit bir ilk integral} Son iki oran
+\[
+  \frac{dp}{p}=\frac{dq}{q}\quad\Longrightarrow\quad p=a\,q
+\]
+verir ($a\neq0$ sabit).
+
+\adim{$p$ ve $q$'yu çözme} $p=aq$ denklemde yerine konursa
+\[
+  aqx+qy=aq^2\quad\Longrightarrow\quad q=\frac{ax+y}{a},\qquad p=ax+y
+\]
+($q\neq0$ için).
+
+\adim{$dz$'yi integralleme}
+\[
+  dz=(ax+y)\,dx+\frac{ax+y}{a}\,dy=\frac{ax+y}{a}\,(a\,dx+dy)
+  =\frac{1}{2a}\,d\big[(ax+y)^2\big].
+\]
+Buradan tam integral
+\[
+  z=\frac{(ax+y)^2}{2a}+b .
+\]
+
+\saglama $p=ax+y$, $q=(ax+y)/a$ olur. Buradan
+\[
+  px+qy=(ax+y)\Big(x+\frac ya\Big)=\frac{(ax+y)^2}{a}=pq .
+\]
+
+\begin{sonuc}
+$z=\dfrac{(ax+y)^2}{2a}+b$ \;($a\neq0$, $b$ keyfi sabitler).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$z^2=pqxy$ denkleminin bir tam integralini bulunuz.
+\end{soru}
+
+\cozum $x,y,z>0$ bölgesinde çalışalım. Önce Charpit yöntemini uygulayıp
+ardından daha kısa bir dönüşüm yolunu göstereceğiz.
+
+\adim{Charpit denklemleri} $F=xypq-z^2$ için
+\[
+  F_x=ypq,\quad F_y=xpq,\quad F_z=-2z,\quad F_p=xyq,\quad F_q=xyp
+\]
+ve
+\[
+  \frac{dx}{xyq}=\frac{dy}{xyp}=\frac{dz}{2xypq}
+  =\frac{dp}{p(2z-yq)}=\frac{dq}{q(2z-xp)}.
+\]
+
+\adim{Uygun çarpanlar} Orantı özelliğiyle birinci ve dördüncü oranın
+paylarını $p$ ve $x$ ile çarpıp toplayalım:
+\[
+  \frac{p\,dx+x\,dp}{p\cdot xyq+x\cdot p(2z-yq)}=\frac{d(xp)}{2xpz}.
+\]
+Aynı biçimde ikinci ve beşinci orandan
+\[
+  \frac{q\,dy+y\,dq}{q\cdot xyp+y\cdot q(2z-xp)}=\frac{d(yq)}{2yqz}.
+\]
+Bu iki oran eşit olduğundan $\dfrac{d(xp)}{xp}=\dfrac{d(yq)}{yq}$, yani
+$xp=k\,yq$ ($k>0$ sabit). Sonraki adımlarda karekökten kurtulmak için
+$k=a^2$ yazalım: $xp=a^2\,yq$.
+
+\adim{$p$ ve $q$} $xp\cdot yq=z^2$ denkleminde yerine konursa
+$a^2(yq)^2=z^2$, yani
+\[
+  yq=\frac za,\qquad xp=az .
+\]
+
+\adim{İntegralleme}
+\[
+  dz=p\,dx+q\,dy=az\,\frac{dx}{x}+\frac za\,\frac{dy}{y}
+  \quad\Longrightarrow\quad \frac{dz}{z}=a\,\frac{dx}{x}+\frac1a\,\frac{dy}{y}.
+\]
+İntegrallersek $\ln z=a\ln x+\frac1a\ln y+\ln b$, yani
+\[
+  z=b\,x^{a}y^{1/a}.
+\]
+
+\begin{notkutusu}[Daha kısa yol: dönüşüm]
+Denklem $\Big(\dfrac{xp}{z}\Big)\Big(\dfrac{yq}{z}\Big)=1$ biçiminde
+yazılabilir. Bu, Tablo~\dn{tab:donusumler}'deki III.~tipin $m=n=1$, $k=-1$
+hâlidir. $x_1=\ln x$, $y_1=\ln y$, $z_1=\ln z$ ile $p_1=xp/z$, $q_1=yq/z$ olur
+ve denklem $p_1q_1=1$ olur. $p_1=a$, $q_1=1/a$ ile
+$z_1=ax_1+y_1/a+\ln b$, yani yine $z=b\,x^ay^{1/a}$ bulunur.
+\end{notkutusu}
+
+\saglama $p=az/x$, $q=z/(ay)$ olduğundan $pqxy=z^2$.
+
+\begin{sonuc}
+$z=b\,x^{a}y^{1/a}$ \;($a\neq0$, $b>0$ sabitler; $x,y,z>0$). Denklemi
+$b<0$ da sağlar.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$(p^2+q^2)\,x=pz$ denkleminin \dneq{eq:cauchy3tam} tam integralini Charpit
+yöntemiyle elde ediniz.
+\end{soru}
+
+\cozum Hedefimiz $z^2=a^2x^2+(ay+b)^2$ tam integralidir.
+
+\adim{$F$ ve türevleri} $F=(p^2+q^2)x-pz$ için
+\[
+  F_x=p^2+q^2,\quad F_y=0,\quad F_z=-p,\quad F_p=2px-z,\quad F_q=2qx .
+\]
+
+\adim{Charpit denklemlerinin son iki oranı}
+\[
+  -(F_x+pF_z)=-(p^2+q^2-p^2)=-q^2,\qquad -(F_y+qF_z)=pq
+\]
+olduğundan
+\[
+  \frac{dp}{-q^2}=\frac{dq}{pq}.
+\]
+
+\adim{İlk integral} İçler dışlar çarpımı $pq\,dp=-q^2\,dq$ verir; $q\neq0$ ile
+bölersek $p\,dp+q\,dq=0$, yani
+\[
+  p^2+q^2=a^2 .
+\]
+
+\adim{$p$ ve $q$} Denklemde $p^2+q^2=a^2$ yazılırsa $a^2x=pz$, buradan
+\[
+  p=\frac{a^2x}{z},\qquad q=\sqrt{a^2-p^2}=\frac{a\sqrt{z^2-a^2x^2}}{z}.
+\]
+
+\adim{İntegralleme} $dz=p\,dx+q\,dy$ eşitliğini $z$ ile çarpalım:
+\[
+  z\,dz=a^2x\,dx+a\sqrt{z^2-a^2x^2}\;dy
+  \quad\Longrightarrow\quad
+  \frac{z\,dz-a^2x\,dx}{\sqrt{z^2-a^2x^2}}=a\,dy .
+\]
+Sol taraf $d\sqrt{z^2-a^2x^2}$ diferansiyelidir. İntegrallersek
+\[
+  \sqrt{z^2-a^2x^2}=ay+b\quad\Longrightarrow\quad z^2=a^2x^2+(ay+b)^2 .
+\]
+
+\saglama Kapalı türevle $zp=a^2x$ ve $zq=a(ay+b)$. Kareleri toplanırsa
+$z^2(p^2+q^2)=a^2\big[a^2x^2+(ay+b)^2\big]=a^2z^2$, yani $p^2+q^2=a^2$. O hâlde
+$(p^2+q^2)x=a^2x=pz$.
+
+\begin{sonuc}
+Charpit denklemlerinden $p^2+q^2=a^2$ ilk integrali bulunur ve tam integral
+$z^2=a^2x^2+(ay+b)^2$ olarak elde edilir.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Özel tipler}
+
+\begin{soru}{1}
+$pq=1$ denkleminin bir tam integralini bulunuz. Singüler integrali var mıdır?
+\end{soru}
+
+\cozum Denklem yalnızca $p$ ve $q$ içerir: $F(p,q)=0$ tipi
+(Kısım~\dn{sec:Fpq}).
+
+\adim{Tam integral} $p=a$ ($a\neq0$) alırsak $q=1/a$ olur ve
+\dneq{eq:Fpqcozum} formülüyle
+\[
+  z=ax+\frac{y}{a}+b .
+\]
+
+\adim{Singüler integral} $f=ax+y/a+b-z$ için $f_b=1\neq0$; zarf koşulları
+sağlanamaz. Doğrudan denklemden bakarsak $F=pq-1$ için $F_p=q=0$ ve
+$F_q=p=0$ olur, bu da $pq=1$ ile çelişir. Singüler integral yoktur.
+
+\saglama $p=a$, $q=1/a$ ve $pq=1$.
+
+\begin{sonuc}
+Tam integral: $z=ax+\dfrac ya+b$. Singüler integral yoktur.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$p+q=pq$ denkleminin bir tam integralini bulunuz.
+\end{soru}
+
+\cozum Yine $F(p,q)=0$ tipi.
+
+\adim{$q$'yu çözme} $p=a$ alırsak $a+q=aq$, yani $q(a-1)=a$:
+\[
+  q=\frac{a}{a-1}\qquad(a\neq1).
+\]
+($a=1$ olamaz: $1+q=q$ çelişkidir.)
+
+\adim{Tam integral}
+\[
+  z=ax+\frac{a}{a-1}\,y+b .
+\]
+
+\saglama $p+q=a+\dfrac a{a-1}=\dfrac{a^2}{a-1}$ ve $pq=\dfrac{a^2}{a-1}$.
+
+\begin{sonuc}
+$z=ax+\dfrac{a}{a-1}\,y+b$ \;($a\neq1$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$p^2+q^2=z$ denkleminin bir tam integralini bulunuz.
+\end{soru}
+
+\cozum Denklemde $x$ ve $y$ açıkça yoktur: $F(z,p,q)=0$ tipi
+(Kısım~\dn{sec:Fzpq}). Çözümün reel olması için $z\geq0$ olmalıdır.
+
+\adim{$p=aq$} Bu tipte Charpit denklemleri $p=aq$ verir. Yerine konursa
+\[
+  q^2(1+a^2)=z\quad\Longrightarrow\quad q=\sqrt{\frac{z}{1+a^2}},\qquad
+  p=a\sqrt{\frac{z}{1+a^2}} .
+\]
+
+\adim{Değişkenlere ayırma}
+\[
+  dz=q\,(a\,dx+dy)\quad\Longrightarrow\quad
+  \frac{dz}{\sqrt z}=\frac{a\,dx+dy}{\sqrt{1+a^2}} .
+\]
+İntegrallersek
+\[
+  2\sqrt z=\frac{ax+y+b}{\sqrt{1+a^2}}
+  \quad\Longrightarrow\quad 4(1+a^2)\,z=(ax+y+b)^2 .
+\]
+
+\saglama $z=\dfrac{(ax+y+b)^2}{4(1+a^2)}$ için
+$p=\dfrac{a(ax+y+b)}{2(1+a^2)}$ ve $q=\dfrac{ax+y+b}{2(1+a^2)}$ olur. Buradan
+\[
+  p^2+q^2=\frac{(1+a^2)(ax+y+b)^2}{4(1+a^2)^2}=z .
+\]
+
+\begin{notkutusu}
+Tam integral, eğimleri farklı parabolik silindirlerden oluşur. $f_b=0$
+koşulu $ax+y+b=0$ verir ve $f=0$ ile birlikte $z=0$ düzlemini bulur.
+$z=0$ da denklemi sağlar ($p=q=0$); yani bu denklemin singüler integrali
+$z=0$ düzlemidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$4(1+a^2)\,z=(ax+y+b)^2$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$p^2+q^2=x+y$ denkleminin bir tam integralini bulunuz.
+\end{soru}
+
+\cozum Denklemi $p^2-x=y-q^2$ biçiminde yazarsak sol taraf yalnız $x,p$'yi,
+sağ taraf yalnız $y,q$'yu içerir: değişkenlerine ayrılabilir tip
+(Kısım~\dn{sec:ayrilabilir}).
+
+\adim{Ortak sabite eşitleme}
+\[
+  p^2-x=a,\qquad y-q^2=a
+  \quad\Longrightarrow\quad p=\sqrt{x+a},\qquad q=\sqrt{y-a}.
+\]
+
+\adim{Tam integral} \dneq{eq:ayrilabilircozum} formülüyle
+\[
+  z=\int\sqrt{x+a}\,dx+\int\sqrt{y-a}\,dy+b
+   =\frac23\,(x+a)^{3/2}+\frac23\,(y-a)^{3/2}+b .
+\]
+Tanım bölgesi $x+a\geq0$, $y-a\geq0$'dır.
+
+\saglama $p=(x+a)^{1/2}$, $q=(y-a)^{1/2}$ ve $p^2+q^2=x+a+y-a=x+y$.
+
+\begin{sonuc}
+$z=\dfrac23\,(x+a)^{3/2}+\dfrac23\,(y-a)^{3/2}+b$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$z=px+qy+\sqrt{1+p^2+q^2}$ denkleminin tam ve singüler integrallerini
+bulunuz. Singüler integral hangi yüzeydir?
+\end{soru}
+
+\cozum Denklem $z=px+qy+f(p,q)$ biçiminde, yani Clairaut tipindedir
+(Kısım~\dn{sec:clairaut}).
+
+\adim{Tam integral} $p\to a$, $q\to b$:
+\[
+  z=ax+by+\sqrt{1+a^2+b^2}.
+\]
+
+\adim{Zarf koşulları} $S=\sqrt{1+a^2+b^2}$ yazalım.
+\[
+  f_a=x+\frac aS=0,\qquad f_b=y+\frac bS=0
+  \quad\Longrightarrow\quad a=-xS,\qquad b=-yS .
+\]
+
+\adim{$S$'yi bulma} $S^2=1+a^2+b^2=1+(x^2+y^2)S^2$ olduğundan
+\[
+  S^2\,(1-x^2-y^2)=1\quad\Longrightarrow\quad S=\frac{1}{\sqrt{1-x^2-y^2}}
+  \qquad(x^2+y^2<1).
+\]
+
+\adim{Singüler integral} Tam integralde yerine yazarsak
+\[
+  z=-xS\,x-yS\,y+S=S\,(1-x^2-y^2)=\sqrt{1-x^2-y^2}.
+\]
+Kare alınırsa $x^2+y^2+z^2=1$ ve $z>0$: birim kürenin \emph{üst yarısı}.
+
+\saglama $z=\sqrt{1-x^2-y^2}$ için $p=-x/z$, $q=-y/z$ olur. Buradan
+\[
+  1+p^2+q^2=\frac{z^2+x^2+y^2}{z^2}=\frac1{z^2},\qquad
+  px+qy+\sqrt{1+p^2+q^2}=\frac{-x^2-y^2+1}{z}=z .
+\]
+
+\begin{uyari}
+Alt yarı küre $z=-\sqrt{1-x^2-y^2}$ denklemi \emph{sağlamaz}. Denklemdeki
+karekök pozitif alındığından tam integraldeki her düzlemin $z$ eksenini kestiği
+yükseklik $S=\sqrt{1+a^2+b^2}>0$ olur. Teğet nokta $(-a,-b,1)/S$ olup üçüncü
+bileşeni $1/S>0$'dır; yani bu düzlemler birim küreye yalnız üst yarıda
+teğettir. (Geometrik olarak: $ax+by-z+S=0$ düzleminin orijine uzaklığı
+$S/\sqrt{a^2+b^2+1}=1$ olduğundan her düzlem birim küreye teğettir.)
+\end{uyari}
+
+\begin{sonuc}
+Tam integral: $z=ax+by+\sqrt{1+a^2+b^2}$. Singüler integral:
+$z=\sqrt{1-x^2-y^2}$, yani $x^2+y^2+z^2=1$ birim küresinin $z>0$ yarısı.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$x^2p^2+y^2q^2=z^2$ denklemini uygun bir dönüşümle çözünüz.
+\end{soru}
+
+\cozum $x,y,z>0$ bölgesinde çalışalım. Denklemi $z^2$'ye bölersek
+\[
+  \Big(\frac{xp}{z}\Big)^2+\Big(\frac{yq}{z}\Big)^2=1 .
+\]
+Bu, Tablo~\dn{tab:donusumler}'deki III.~tipin, yani $F(x^mz^kp,\ y^nz^kq)=0$
+tipinin $m=n=1$, $k=-1$ hâlidir.
+
+\adim{Dönüşüm} $x_1=\ln x$, $y_1=\ln y$, $z_1=\ln z$ alalım. Zincir kuralıyla
+\[
+  p_1=\pd{z_1}{x_1}=\frac{p/z}{1/x}=\frac{xp}{z},\qquad
+  q_1=\pd{z_1}{y_1}=\frac{yq}{z}.
+\]
+Denklem $p_1^2+q_1^2=1$ olur: eikonal denklemi.
+
+\adim{Dönüşmüş denklemin tam integrali} $F(p_1,q_1)=0$ tipinde $p_1=a$
+alırsak $q_1=\sqrt{1-a^2}$ ($|a|\leq1$) ve
+\[
+  z_1=a\,x_1+\sqrt{1-a^2}\;y_1+b .
+\]
+
+\adim{Eski değişkenler} $\ln z=a\ln x+\sqrt{1-a^2}\,\ln y+b$, yani $c=e^{b}$
+ile
+\[
+  z=c\,x^{a}\,y^{\sqrt{1-a^2}}.
+\]
+
+\saglama $p=az/x$, $q=\sqrt{1-a^2}\,z/y$ olur. Buradan
+\[
+  x^2p^2+y^2q^2=a^2z^2+(1-a^2)z^2=z^2 .
+\]
+
+\begin{notkutusu}
+\dneq{eq:eikonaltam} biçimini kullanırsak $a=\cos\alpha$,
+$\sqrt{1-a^2}=\sin\alpha$ ile tam integral
+$z=c\,x^{\cos\alpha}y^{\sin\alpha}$ olarak da yazılabilir.
+\end{notkutusu}
+
+\begin{sonuc}
+$z=c\,x^{a}\,y^{\sqrt{1-a^2}}$ \;($|a|\leq1$, $c>0$; $x,y,z>0$).
+\end{sonuc}
+
+% =====================================================================
+\kisim{Cauchy problemi}
+
+\begin{soru}{3}
+$z=px+qy+pq$ denkleminin $x=0$, $z=y^2$ eğrisinden geçen integral yüzeyini
+bulunuz.
+\end{soru}
+
+\cozum Kısım~\dn{sec:cauchy3}'deki yöntemi izleyeceğiz.
+
+\adim{Tam integral} Alıştırma~3.2'den
+\[
+  z=ax+by+ab .
+\]
+
+\adim{$\Gamma$'yı yerine yazma} $\Gamma$: $x=0$, $y=t$, $z=t^2$ için
+\[
+  t^2=bt+ab\quad\Longrightarrow\quad t^2-bt-ab=0 .
+\]
+
+\adim{Teğetlik: çift katlı kök} Bu ikinci dereceden denklemin çift katlı kökü
+olması için diskriminant sıfır olmalıdır:
+\[
+  b^2+4ab=0\quad\Longrightarrow\quad b\,(b+4a)=0 .
+\]
+İki dal çıktı: $b=0$ ve $b=-4a$.
+
+\adim{$b=0$ dalının elenmesi} Bu durumda alt aile $z=ax$ düzlemleridir. Çift
+katlı kök $t=0$'dır, yani \emph{her} $a$ için düzlem $\Gamma$'ya yalnızca
+orijinde değer. Ayrıca $z=ax$ ailesinin zarfı ($z=ax$ ve $0=x$) yalnızca
+$x=z=0$ doğrusudur; bir yüzey değildir ve $\Gamma$'yı içermez. Bu dal
+istenen çözümü vermez.
+
+\adim{$b=-4a$ dalı} Alt aile
+\[
+  z=ax-4ay-4a^2 .
+\]
+Zarf için $a$'ya göre türev:
+\[
+  0=x-4y-8a\quad\Longrightarrow\quad a=\frac{x-4y}{8}.
+\]
+Yerine yazarsak
+\[
+  z=a(x-4y)-4a^2=\frac{(x-4y)^2}{8}-\frac{(x-4y)^2}{16}=\frac{(x-4y)^2}{16}.
+\]
+
+\adim{Kontroller} $x=0$ için $z=16y^2/16=y^2$; yüzey $\Gamma$'yı içerir
+(Şekil~\ref{fig:c3-cauchy}). Ayrıca $p=(x-4y)/8$ ve $q=-(x-4y)/2$ olduğundan
+\[
+  px+qy+pq=(x-4y)\Big(\frac x8-\frac y2\Big)-\frac{(x-4y)^2}{16}
+  =\frac{(x-4y)^2}{8}-\frac{(x-4y)^2}{16}=z .
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=8cm,height=7cm,view={125}{28},
+    xmin=-2,xmax=2,ymin=-1.3,ymax=1.3,zmin=0,zmax=2.2]
+  \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.7,
+     domain=-2:2,y domain=-1.2:1.2,samples=25,samples y=25,
+     restrict z to domain=0:2.2] {(x-4*y)^2/16};
+  \addplot3[ktdkirmizi,line width=1.6pt,domain=-1.2:1.2,samples=40,samples y=0] ({0},{x},{x^2});
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 3.16: $\Gamma$'dan geçen integral yüzeyi]{Alıştırma~3.16:
+$z=(x-4y)^2/16$ parabolik silindiri ve $\Gamma$: $x=0$, $z=y^2$ eğrisi
+(kırmızı).}
+\label{fig:c3-cauchy}
+\end{figure}
+
+\begin{sonuc}
+$z=\dfrac{(x-4y)^2}{16}$, \;yani $16z=(x-4y)^2$.
+\end{sonuc}

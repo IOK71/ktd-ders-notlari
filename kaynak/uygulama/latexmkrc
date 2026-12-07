@@ -1,0 +1,4 @@
+$pdf_mode = 4;          # lualatex
+$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$makeindex = 'cp /dev/null %D';   # bu kitapta dizin yok
+@default_files = ('ktd-cozumler.tex');   # yalnız 'latexmk' yazılınca tüm kitap derlenir

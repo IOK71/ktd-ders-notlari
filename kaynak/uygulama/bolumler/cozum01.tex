@@ -1,0 +1,763 @@
+\chapter{Temel Kavramlar ve KTD'lerin Oluşumu}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Lineer, yarı lineer ve lineer olmayan KTD tanımları ve karar şeması
+        (Kısım~\dn{sec:siniflandirma}, Örnek~\dn{orn:sinif}).
+  \item Monge gösterimi: $p=z_x$, $q=z_y$, $r=z_{xx}$, $s=z_{xy}$, $t=z_{yy}$.
+  \item ADD gibi integral alarak çözme; integral sabiti yerine keyfi fonksiyon
+        (Örnek~\dn{orn:uxy}).
+  \item Keyfi sabitlerin ve keyfi fonksiyonların yok edilmesi
+        (Kısım~\dn{sec:olusum}); $\phi(u,v)=0$ ailesi için
+        $Pp+Qq=R$ denklemi (Teorem~\dn{teo:lagrange}, denklem~\dneq{eq:lagrangejak}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{Temel kavramlar ve sınıflandırma}
+
+\begin{soru}{1}
+Aşağıdaki denklemlerin basamağını belirleyiniz. Her birini lineer (homojen ya da
+homojen olmayan), yarı lineer veya lineer olmayan olarak sınıflandırınız.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+  \item $u_x+y\,u_y=x^2$
+  \item $u_t+u\,u_x=0$
+  \item $u_{xx}+u_{yy}=u^3$
+  \item $u_x\,u_y=1$
+  \item $u_t=u_{xxxx}+\sin x$
+  \item $(u_{xx})^2+u_{yy}=0$
+\end{enumerate}
+\end{soru}
+
+\cozum Her denklem için iki soru soracağız (Kısım~\dn{sec:siniflandirma}'teki
+karar şeması):
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+  \item \emph{Basamak:} denklemde görülen en yüksek türevin basamağı nedir?
+  \item \emph{Tür:} $u$ ve bütün türevleri birinci dereceden mi geçiyor ve
+        katsayılar yalnızca bağımsız değişkenlere mi bağlı (lineer)? Değilse,
+        hiç olmazsa en yüksek basamaktan türevlere göre lineer mi, yani bu
+        türevler birinci dereceden ve birbirleriyle çarpılmadan mı geçiyor
+        (yarı lineer)? O da değilse denklem lineer olmayandır.
+\end{enumerate}
+
+\adim{(a) $u_x+y\,u_y=x^2$} Yalnız birinci türevler var: \emph{1.~basamak}.
+$u_x$ ve $u_y$ birinci dereceden geçiyor; katsayıları $1$ ve $y$ yalnızca
+bağımsız değişkenlere bağlı. Denklem \emph{lineerdir}. Sağ taraftaki $x^2$,
+$u$'yu içermeyen bir terim olduğundan denklem \emph{homojen olmayan} lineer
+denklemdir.
+
+\adim{(b) $u_t+u\,u_x=0$} \emph{1.~basamak}. $u_x$'in katsayısı $u$'nun
+kendisidir, bu yüzden denklem lineer değildir. Ama türevler ($u_t$, $u_x$)
+birinci dereceden ve birbirleriyle çarpılmadan geçtiği için denklem
+\emph{yarı lineerdir}. (Bu, akışkanlar mekaniğindeki ünlü
+\emph{viskozitesiz Burgers denklemi}dir.)
+
+\adim{(c) $u_{xx}+u_{yy}=u^3$} En yüksek türevler $u_{xx}$ ve $u_{yy}$:
+\emph{2.~basamak}. $u^3$ terimi lineerliği bozar, yani denklem lineer
+değildir. Buna karşılık ikinci basamaktan türevler birinci dereceden ve sabit
+katsayılarla geçer; denklem \emph{yarı lineerdir}. Katsayılar yalnızca
+bağımsız değişkenlere (burada sabitlere) bağlı olduğundan İngilizce
+kaynaklarda bu türe \emph{semilinear} denir.
+
+\adim{(d) $u_x\,u_y=1$} \emph{1.~basamak}. En yüksek basamaktan iki türev
+birbiriyle çarpılmıştır; denklem bu türevlere göre lineer değildir. Dolayısıyla
+yarı lineer bile değildir: \emph{lineer olmayan}.
+
+\adim{(e) $u_t=u_{xxxx}+\sin x$} En yüksek türev $u_{xxxx}$: \emph{4.~basamak}.
+Bütün türevler birinci dereceden ve sabit katsayılı geçer; denklem
+\emph{lineerdir}. $\sin x$ terimi $u$'dan bağımsız olduğundan
+\emph{homojen olmayan} lineer denklemdir.
+
+\adim{(f) $(u_{xx})^2+u_{yy}=0$} \emph{2.~basamak}. En yüksek basamaktan
+türevlerden biri ($u_{xx}$) karesiyle geçer: \emph{lineer olmayan}.
+
+\begin{sonuc}
+\small
+\begin{tabular}{@{}l c l@{}}
+  Denklem & Basamak & Türü\\ \midrule
+  (a) $u_x+y\,u_y=x^2$ & 1 & lineer, homojen olmayan\\
+  (b) $u_t+u\,u_x=0$ & 1 & yarı lineer\\
+  (c) $u_{xx}+u_{yy}=u^3$ & 2 & yarı lineer (semilinear)\\
+  (d) $u_x\,u_y=1$ & 1 & lineer olmayan\\
+  (e) $u_t=u_{xxxx}+\sin x$ & 4 & lineer, homojen olmayan\\
+  (f) $(u_{xx})^2+u_{yy}=0$ & 2 & lineer olmayan
+\end{tabular}
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$f$ türevlenebilir bir fonksiyon ve $c$ bir sabit olsun.
+\[
+  u(x,t)=f(x+ct)
+\]
+fonksiyonu hangi birinci basamaktan lineer KTD'yi sağlar? Profil hangi yöne
+hareket eder?
+\end{soru}
+
+\cozum
+\adim{Türevleri zincir kuralıyla hesaplayalım} İç fonksiyon $w=x+ct$ olsun.
+$w_t=c$ ve $w_x=1$ olduğundan
+\[
+  u_t=f'(w)\,w_t=c\,f'(x+ct),\qquad u_x=f'(w)\,w_x=f'(x+ct).
+\]
+
+\adim{Keyfi fonksiyonu yok edelim} İkinci eşitlik $f'(x+ct)=u_x$ verir. Bunu
+birincide yerine yazarsak $u_t=c\,u_x$, yani
+\[
+  u_t-c\,u_x=0
+\]
+bulunur. Bu denklem birinci basamaktan, sabit katsayılı, lineer ve homojendir.
+Denklemde $f$ görünmez; dolayısıyla \emph{her} türevlenebilir $f$ için
+$f(x+ct)$ bu denklemin çözümüdür.
+
+\adim{Profilin hareketi} $t=0$ anındaki profil $u(x,0)=f(x)$'tir. $t$ anında
+$u(x,t)=f(x+ct)$ olduğundan, $t=0$'da $x_0$ noktasında görülen değer $t$ anında
+\[
+  x+ct=x_0 \quad\Longleftrightarrow\quad x=x_0-ct
+\]
+noktasında görülür. Yani profilin her noktası $t$ süresinde $ct$ kadar
+\emph{sola} kayar. $c>0$ ise profil biçimini bozmadan negatif $x$ yönünde $c$
+hızıyla ilerler (Şekil~\ref{fig:c1-otelenme}). $c<0$ ise aynı profil sağa
+doğru $|c|$ hızıyla ilerler.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=11cm,height=4.6cm,xmin=-5.5,xmax=4.5,ymin=0,ymax=1.35,
+    xlabel=$x$,ylabel=$u$,ytick=\empty,xtick={-4,-2,0,2},samples=120,domain=-5.5:4.5,
+    legend style={draw=none,font=\small,at={(0.99,0.97)},anchor=north east}]
+  \addplot[ktdmavi,thick] {exp(-(x-2)^2)};
+  \addplot[ktdturuncu,thick,dashed] {exp(-(x)^2)};
+  \addplot[ktdyesil,thick,dotted] {exp(-(x+2)^2)};
+  \legend{$t=0$,$t=1$,$t=2$}
+  \draw[-{Stealth},thick,ktdgri] (axis cs:1.7,1.12) -- node[above,font=\small]{hız $c$} (axis cs:-1.7,1.12);
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 1.2: $u=f(x+ct)$ profilinin sola kayması]{Alıştırma~1.2:
+$f(x)=e^{-(x-2)^2}$ ve $c=2$ için $u=f(x+ct)$ profilleri. Biçim değişmez;
+tepe noktası birim zamanda $c=2$ birim sola kayar.}
+\label{fig:c1-otelenme}
+\end{figure}
+
+\saglama $u=f(x+ct)$ için $u_t-cu_x=cf'-cf'=0$.
+
+\begin{sonuc}
+$u=f(x+ct)$, $\;u_t-c\,u_x=0$ denklemini sağlar. $c>0$ ise profil biçimini
+koruyarak sola (negatif $x$ yönüne) $c$ hızıyla kayar; $c<0$ ise sağa kayar.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+Aşağıdaki fonksiyonun orijin dışında Laplace denklemini sağladığını gösteriniz:
+\[
+  u(x,y)=\ln(x^2+y^2), \qquad u_{xx}+u_{yy}=0.
+\]
+\end{soru}
+
+\cozum $u$, $(x,y)\neq(0,0)$ olan her noktada tanımlı ve sonsuz kez
+türevlenebilirdir; orijinde $\ln 0$ tanımsızdır. Kısaltma olarak
+$\rho^2=x^2+y^2$ yazalım.
+
+\adim{Birinci türevler}
+\[
+  u_x=\frac{2x}{x^2+y^2},\qquad u_y=\frac{2y}{x^2+y^2}.
+\]
+
+\adim{İkinci türevler} Bölüm kuralıyla
+\[
+  u_{xx}=\frac{2(x^2+y^2)-2x\cdot 2x}{(x^2+y^2)^2}=\frac{2(y^2-x^2)}{(x^2+y^2)^2}.
+\]
+$u$ fonksiyonu $x$ ile $y$'nin yer değiştirmesiyle değişmediği için $u_{yy}$,
+$u_{xx}$ ifadesinde $x$ ile $y$ yer değiştirilerek bulunur:
+\[
+  u_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}.
+\]
+
+\adim{Toplam}
+\[
+  u_{xx}+u_{yy}=\frac{2(y^2-x^2)+2(x^2-y^2)}{(x^2+y^2)^2}=0,\qquad (x,y)\neq(0,0).
+\]
+
+\begin{notkutusu}[Kutupsal koordinatlarla bakış]
+$u=\ln\rho^2=2\ln\rho$ yalnız $\rho$'ya bağlıdır. Laplace operatörünün kutupsal
+biçimi $u_{\rho\rho}+\frac1\rho u_\rho+\frac{1}{\rho^2}u_{\theta\theta}$ olduğundan
+\[
+  u_{\rho\rho}+\frac1\rho\,u_\rho=-\frac{2}{\rho^2}+\frac1\rho\cdot\frac2\rho=0
+\]
+bulunur. Düzlemde Laplace denkleminin dönel simetrik çözümlerinin hepsi
+$A+B\ln\rho$ biçimindedir. Bu fonksiyon Bölüm~8'de daire için Dirichlet
+probleminde ($R_0(r)=A_0+B_0\ln r$) yeniden karşımıza çıkar; burada
+kullandığımız kutupsal Laplace operatörü de orada \dneq{eq:dairekutupsal}
+ele alınır.
+\end{notkutusu}
+
+\begin{sonuc}
+$u_{xx}=\dfrac{2(y^2-x^2)}{(x^2+y^2)^2}$ ve $u_{yy}=\dfrac{2(x^2-y^2)}{(x^2+y^2)^2}$
+olduğundan $(x,y)\neq(0,0)$ için $u_{xx}+u_{yy}=0$ olur.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u=u(x,y)$ olmak üzere aşağıdaki denklemlerin genel çözümünü bulunuz.
+\[
+  \text{(a) } u_x=2xy \qquad \text{(b) } u_{yy}=0 \qquad \text{(c) } u_{xy}=1
+\]
+\end{soru}
+
+\cozum Üç denklemde de $u$'nun kendisi geçmez ve türevler art arda tek bir
+değişkene göre alınır; bu yüzden ADD gibi ardışık integral alınarak
+çözülür. Tek fark şudur: $x$'e göre integral alırken $y$ sabit
+tutulduğu için integral ``sabiti'' $y$'nin keyfi bir fonksiyonudur
+(Örnek~\dn{orn:uxy}).
+
+\adim{(a) $u_x=2xy$} $y$'yi sabit tutup $x$'e göre integral alalım:
+\[
+  u(x,y)=\int 2xy\,dx=x^2y+f(y).
+\]
+Sağlama: $u_x=2xy+0=2xy$.
+
+\adim{(b) $u_{yy}=0$} $x$'i sabit tutup $y$'ye göre bir kez integral alırsak
+$u_y=f(x)$, bir kez daha integral alırsak
+\[
+  u(x,y)=y\,f(x)+g(x)
+\]
+bulunur. Burada $f$ ve $g$ birbirinden bağımsız iki keyfi fonksiyondur. Her
+sabit $x$ için $u$, $y$'nin lineer bir fonksiyonudur.
+
+\adim{(c) $u_{xy}=1$} $u_{xy}=(u_x)_y=1$ yazıp $y$'ye göre integral alalım:
+$u_x=y+h(x)$. Şimdi $x$'e göre integral alırsak
+\[
+  u=xy+\int h(x)\,dx+g(y)
+\]
+olur. $h$ keyfi olduğundan $\int h(x)\,dx$ de keyfi (türevlenebilir) bir
+fonksiyondur; buna $f(x)$ diyelim.
+
+Sağlama: $u=xy+f(x)+g(y)$ için $u_x=y+f'(x)$ ve $u_{xy}=1$.
+
+\begin{sonuc}
+(a) $u=x^2y+f(y)$, \quad (b) $u=y\,f(x)+g(x)$, \quad (c) $u=xy+f(x)+g(y)$;
+\quad $f,g$ keyfi fonksiyonlar.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$a$ ve $b$ keyfi sabitler olmak üzere $z=ax+by$ düzlem ailesinin KTD'sini bulunuz.
+\end{soru}
+
+\cozum Aile iki keyfi sabit içeriyor. Birinci basamaktan iki türev ($p$ ve $q$)
+iki yeni denklem verir; toplam üç denklemden iki sabit yok edilebilir.
+
+\adim{Türevler} $z=ax+by$ eşitliğinin $x$'e ve $y$'ye göre kısmi türevleri
+\[
+  p=z_x=a,\qquad q=z_y=b.
+\]
+
+\adim{Sabitleri yok etme} $a=p$ ve $b=q$ değerlerini ailenin denkleminde
+yerine yazarsak
+\[
+  z=px+qy
+\]
+bulunur.
+
+\saglama Her $z=ax+by$ için $px+qy=ax+by=z$.
+
+\begin{notkutusu}
+$z=px+qy$ denklemini sağlayan yüzeylerin her noktadaki teğet düzlemi
+orijinden geçer. Bunlar tepesi orijinde olan konilerdir, yani birinci
+dereceden homojen fonksiyonlardır (aynı denklem Örnek~\dn{orn:konik}'de
+$z=xf(y/x)$ ailesinden elde edilir). Orijinden geçen düzlemler bu ailenin en
+basit üyeleridir. Bu denklem birinci dereceden homojen
+fonksiyonlar için Euler bağıntısıdır ve Bölüm~3'teki Clairaut denkleminin en
+basit örneğidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$z=px+qy$ \quad (yani $xz_x+yz_y=z$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$a$ ve $b$ keyfi sabitler olmak üzere $z=(x+a)(y+b)$ ailesinin KTD'sini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türevler}
+\[
+  p=z_x=y+b,\qquad q=z_y=x+a.
+\]
+
+\adim{Sabitleri yok etme} $y+b=p$ ve $x+a=q$ olduğundan bunları
+$z=(x+a)(y+b)$ eşitliğinde yerine yazarız:
+\[
+  z=q\cdot p,\qquad\text{yani}\qquad z=pq.
+\]
+
+\saglama $z=(x+a)(y+b)$ için $pq=(y+b)(x+a)=z$.
+
+\begin{sonuc}
+$z=pq$. Bu denklem $p$ ve $q$'ya göre lineer değildir: aile, lineer olmayan
+birinci basamaktan bir KTD'nin çözüm ailesidir (Bölüm~3).
+\end{sonuc}
+
+% =====================================================================
+\kisim{Keyfi sabit ve keyfi fonksiyonların yok edilmesi}
+
+\begin{soru}{2}
+Aşağıdaki ailenin KTD'sini bulunuz ($a$, $b$ keyfi sabitler):
+\[
+  z=ax+by+a^2+b^2 .
+\]
+Bu denklem tipine Bölüm~3'te \emph{Clairaut denklemi} adıyla döneceğiz.
+\end{soru}
+
+\cozum
+\adim{Türevler} $a^2+b^2$ terimi $x$ ve $y$'ye bağlı olmadığından türevde
+kaybolur:
+\[
+  p=a,\qquad q=b.
+\]
+
+\adim{Sabitleri yok etme} $a=p$, $b=q$ değerlerini aile denkleminde yerine
+yazarız:
+\[
+  z=px+qy+p^2+q^2.
+\]
+
+\saglama $z=ax+by+a^2+b^2$ için sağ taraf $ax+by+a^2+b^2=z$ olur.
+
+\begin{notkutusu}[Clairaut denklemi]
+Genel olarak $z=px+qy+f(p,q)$ biçimindeki denkleme \emph{Clairaut denklemi}
+denir. Bu alıştırma tersini de söyler: Clairaut denkleminde $p$ ve $q$ yerine
+herhangi iki sabit $a$, $b$ yazılarak $z=ax+by+f(a,b)$ düzlem ailesi
+çözüm olarak hemen elde edilir. Bölüm~3'te bunun \emph{tam integral} olduğunu
+göreceğiz.
+\end{notkutusu}
+
+\begin{sonuc}
+$z=px+qy+p^2+q^2$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+Merkezi $z$ ekseni üzerinde olan bütün kürelerin oluşturduğu
+\[
+  x^2+y^2+(z-c)^2=R^2 \qquad (c \text{ ve } R \text{ keyfi})
+\]
+ailesinin KTD'sini bulunuz. Sonucu Örnek~\dn{orn:donel} ile karşılaştırınız.
+\end{soru}
+
+\cozum $z$'yi $x$ ve $y$'nin fonksiyonu sayıp denklemi \emph{kapalı} olarak
+türevleyeceğiz; böylece $z$'yi açıkça çözmeye gerek kalmaz.
+
+\adim{$x$'e göre türev} $R$ sabit olduğundan sağ taraf sıfırlanır:
+\[
+  2x+2(z-c)\,p=0 \quad\Longrightarrow\quad x+(z-c)\,p=0.
+\]
+
+\adim{$y$'ye göre türev}
+\[
+  2y+2(z-c)\,q=0 \quad\Longrightarrow\quad y+(z-c)\,q=0.
+\]
+$R$ zaten türev alırken kayboldu. Geriye yalnızca $c$ kaldı.
+
+\adim{$c$'yi yok etme} İki eşitlikten $z-c=-x/p$ ve $z-c=-y/q$ bulunur
+($p,q\neq 0$ olan noktalarda). Bunları eşitlersek $xq=yp$, yani
+\[
+  yp-xq=0
+\]
+elde ederiz. Bu bölmeden kaçınmak için birinci eşitliği $y$ ile, ikinciyi $x$
+ile çarpıp taraf tarafa çıkarmak da yeterlidir:
+$(z-c)(yp-xq)=0$. Kürenin ekvator çemberi ($z=c$) dışında $z-c\neq0$ olduğundan
+aynı sonuç çıkar.
+
+\adim{Karşılaştırma} Örnek~\dn{orn:donel}'de $z$ ekseni etrafındaki bütün
+dönel yüzeyler için de $yp-xq=0$ bulunmuştu. Bu doğaldır: merkezi $z$ ekseni
+üzerinde olan bir küre, $z$ ekseni etrafında dönel bir yüzeydir. Gerçekten,
+küre denklemi
+\[
+  z=c\pm\sqrt{R^2-(x^2+y^2)}
+\]
+biçiminde, $z=h(x^2+y^2)$ olarak yazılabilir.
+
+\saglama Üst yarı küre $z=c+\sqrt{R^2-x^2-y^2}$ için
+$p=-x/\sqrt{R^2-x^2-y^2}$ ve $q=-y/\sqrt{R^2-x^2-y^2}$ olur. Buradan
+$yp-xq=(-xy+xy)/\sqrt{R^2-x^2-y^2}=0$.
+
+\begin{sonuc}
+$yp-xq=0$. Bu, Örnek~\dn{orn:donel}'deki dönel yüzeylerin denklemiyle aynıdır;
+küre ailesi bu denklemin çözümlerinin yalnızca bir alt ailesidir.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$f$ keyfi bir fonksiyon olmak üzere $z=f(x^2-y^2)$ ailesinin KTD'sini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türevler} $w=x^2-y^2$ dersek $w_x=2x$, $w_y=-2y$ ve zincir kuralıyla
+\[
+  p=f'(w)\cdot 2x,\qquad q=f'(w)\cdot(-2y).
+\]
+
+\adim{$f'$'yü yok etme} Birinci eşitliği $y$ ile, ikinciyi $x$ ile çarpalım:
+\[
+  yp=2xy\,f'(w),\qquad xq=-2xy\,f'(w).
+\]
+Taraf tarafa toplarsak $f'$ yok olur:
+\[
+  yp+xq=0.
+\]
+
+\saglama $f(w)=w$ seçelim. $z=x^2-y^2$ için $p=2x$ ve $q=-2y$ olur, dolayısıyla
+\[
+  yp+xq=2xy-2xy=0.
+\]
+
+\begin{sonuc}
+$yp+xq=0$, \;yani $y\,z_x+x\,z_y=0$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+Aşağıdaki ailenin KTD'sini Teorem~\dn{teo:lagrange} yardımıyla bulunuz:
+\[
+  \phi\big(x+y+z,\ x^2+y^2+z^2\big)=0 .
+\]
+\end{soru}
+
+\cozum Teorem~\dn{teo:lagrange}'ye göre $\phi(u,v)=0$ ailesi
+\[
+  Pp+Qq=R,\qquad P=\jak{u,v}{y,z},\quad Q=\jak{u,v}{z,x},\quad R=\jak{u,v}{x,y}
+\]
+denklemini sağlar. Burada
+\[
+  u=x+y+z,\qquad v=x^2+y^2+z^2 .
+\]
+
+\adim{Kısmi türevler}
+\[
+  u_x=u_y=u_z=1,\qquad v_x=2x,\quad v_y=2y,\quad v_z=2z.
+\]
+
+\adim{Jacobi determinantları}
+\[
+  P=\begin{vmatrix}u_y&u_z\\ v_y&v_z\end{vmatrix}
+   =\begin{vmatrix}1&1\\ 2y&2z\end{vmatrix}=2(z-y),\qquad
+  Q=\begin{vmatrix}u_z&u_x\\ v_z&v_x\end{vmatrix}
+   =\begin{vmatrix}1&1\\ 2z&2x\end{vmatrix}=2(x-z),
+\]
+\[
+  R=\begin{vmatrix}u_x&u_y\\ v_x&v_y\end{vmatrix}
+   =\begin{vmatrix}1&1\\ 2x&2y\end{vmatrix}=2(y-x).
+\]
+
+\adim{Denklem} $Pp+Qq=R$ eşitliğini $2$'ye bölüp $-1$ ile çarparsak
+\[
+  (y-z)\,p+(z-x)\,q=x-y
+\]
+elde ederiz.
+
+\saglama $\phi(u,v)=u-c$ seçelim: $x+y+z=c$ düzleminde $p=q=-1$ olur. Sol taraf
+$-(y-z)-(z-x)=x-y$ olur ve sağ tarafa eşittir.
+
+\begin{uyari}
+Determinantlarda değişkenlerin sırası döngüseldir: $(y,z)$, $(z,x)$, $(x,y)$.
+$Q$ için $(x,z)$ sırası kullanılırsa işaret değişir ve yanlış denklem bulunur.
+\end{uyari}
+
+\begin{sonuc}
+$(y-z)\,p+(z-x)\,q=x-y$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$f$ keyfi bir fonksiyon olmak üzere $z=e^{y}f(x-y)$ ailesinin KTD'sini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Türevler} $w=x-y$ olsun; $w_x=1$, $w_y=-1$.
+\[
+  p=e^{y}f'(w),\qquad q=e^{y}f(w)+e^{y}f'(w)\cdot(-1)=e^{y}f(w)-e^{y}f'(w).
+\]
+($q$ hesaplanırken çarpım kuralı kullanıldı: $e^y$ çarpanı da $y$'ye bağlıdır.)
+
+\adim{$f'$'yü yok etme} İki eşitliği taraf tarafa toplarsak $f'$ terimleri
+sadeleşir:
+\[
+  p+q=e^{y}f(w)=z.
+\]
+
+\saglama $f(w)=w$ seçelim: $z=e^y(x-y)$, $p=e^y$,
+$q=e^y(x-y)-e^y$. Buradan $p+q=e^y(x-y)=z$.
+
+\begin{sonuc}
+$p+q=z$, \;yani $z_x+z_y=z$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$f$ ve $g$ keyfi fonksiyonlar olmak üzere $z=f(x)\,g(y)$ ailesinin ikinci
+basamaktan KTD'sini bulunuz.
+\end{soru}
+
+\cozum Aile iki keyfi fonksiyon içerir ve her biri tek değişkenlidir.
+Türevlerde $f,f',g,g'$ görünecek; bunları yok edecek bir bağıntı arıyoruz.
+
+\adim{Türevler}
+\[
+  p=f'(x)\,g(y),\qquad q=f(x)\,g'(y),\qquad s=z_{xy}=f'(x)\,g'(y).
+\]
+($r=f''g$ ve $t=fg''$ yeni fonksiyonlar ($f''$, $g''$) getirdiği için işe
+yaramaz; $s$ ise yalnızca eldeki $f'$ ve $g'$'yü içerir.)
+
+\adim{Yok etme} $p$ ile $q$'yu çarpalım:
+\[
+  pq=f'g\cdot fg'=(fg)\,(f'g')=z\,s .
+\]
+
+\saglama $f=e^{x}$, $g=y^2$ seçelim: $z=e^xy^2$, $p=e^xy^2$, $q=2e^xy$,
+$s=2e^xy$. $pq=2e^{2x}y^3$ ve $zs=e^xy^2\cdot 2e^xy=2e^{2x}y^3$.
+
+\begin{sonuc}
+$z\,s=p\,q$, \;yani $z\,z_{xy}=z_x\,z_y$.
+\end{sonuc}
+
+% =====================================================================
+\kisim{İleri düzey}
+
+\begin{soru}{3}
+$a$ ve $b$ keyfi sabitler olmak üzere
+\[
+  z=a\,e^{bx}\sin(by)
+\]
+ailesini çözüm kabul eden ve $a,b$ içermeyen ikinci basamaktan bir KTD bulunuz.
+\end{soru}
+
+\cozum
+\adim{Birinci ve ikinci türevler}
+\[
+  p=ab\,e^{bx}\sin(by)=b\,z,\qquad q=ab\,e^{bx}\cos(by),
+\]
+\[
+  r=z_{xx}=ab^2e^{bx}\sin(by)=b^2z,\qquad t=z_{yy}=-ab^2e^{bx}\sin(by)=-b^2z.
+\]
+
+\adim{Sabitleri yok etme} $r=b^2z$ ve $t=-b^2z$ eşitliklerini taraf tarafa
+toplarsak hem $a$ hem $b$ kaybolur:
+\[
+  r+t=0 .
+\]
+Yani ailedeki her yüzey Laplace denklemini sağlar.
+
+\begin{notkutusu}[Cevap tek değildir]
+Soru ``bir KTD'' istiyor; $a$ ve $b$ başka yollarla da yok edilebilir. Örneğin
+$p=bz$ eşitliğinden $b=p/z$ bulunup $r=b^2z$ eşitliğinde yerine yazılırsa
+\[
+  z\,r=p^2
+\]
+elde edilir. Bu da ailenin sağladığı, $a,b$ içermeyen ikinci basamaktan bir
+denklemdir (lineer değil, yarı lineer). $r+t=0$ ise lineer olduğu ve ailenin geometrik
+anlamını (harmonik fonksiyonlar) gösterdiği için tercih edilir.
+\end{notkutusu}
+
+\saglama $a=1$, $b=2$: $z=e^{2x}\sin 2y$, $r=4z$, $t=-4z$, $r+t=0$.
+
+\begin{sonuc}
+$r+t=0$, \;yani $z_{xx}+z_{yy}=0$ (Laplace denklemi). (Bir başka geçerli
+cevap: $zr=p^2$.)
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$f$ ve $g$ keyfi olmak üzere $z=f(y+2x)+g(y-3x)$ ailesinin KTD'sini bulunuz.
+Daha genel olarak
+\[
+  z=f(y+m_1x)+g(y+m_2x)
+\]
+ailesinin $r-(m_1+m_2)s+m_1m_2t=0$ denklemini sağladığını gösteriniz.
+\end{soru}
+
+\cozum Önce genel iddiayı kanıtlayacağız; özel durum $m_1=2$, $m_2=-3$ seçilerek
+elde edilir. Ardından aynı sonucu doğrudan yok etme yoluyla da bulacağız.
+
+\adim{Tek terimin türevleri} $F$ iki kez türevlenebilir ve $w=y+mx$ olsun.
+$w_x=m$, $w_y=1$ olduğundan $z=F(w)$ için
+\[
+  r=m^2F''(w),\qquad s=mF''(w),\qquad t=F''(w).
+\]
+Buradan
+\[
+\begin{aligned}
+  r-(m_1+m_2)s+m_1m_2t&=\big(m^2-(m_1+m_2)m+m_1m_2\big)F''(w)\\
+  &=(m-m_1)(m-m_2)\,F''(w).
+\end{aligned}
+\]
+
+\adim{İki terim için} $m=m_1$ (yani $F=f$) veya $m=m_2$ (yani $F=g$) alındığında
+parantez sıfır olur. Denklemin sol tarafı $z$'ye göre lineer olduğundan
+$z=f(y+m_1x)+g(y+m_2x)$ toplamı için de sıfırdır:
+\[
+  r-(m_1+m_2)s+m_1m_2t=0 .
+\]
+
+\adim{Özel durum} $m_1=2$, $m_2=-3$ için $m_1+m_2=-1$ ve $m_1m_2=-6$ olur:
+\[
+  r+s-6t=0 .
+\]
+
+\adim{Doğrudan yok etme ile kontrol} $z=f(y+2x)+g(y-3x)$ için
+\[
+  r=4f''+9g'',\qquad s=2f''-3g'',\qquad t=f''+g''.
+\]
+Son iki eşitlikten $f''$ ve $g''$ çözülürse
+$g''=\frac{2t-s}{5}$, $f''=\frac{3t+s}{5}$ bulunur. Bunlar $r$ eşitliğinde
+yerine yazılırsa
+\[
+  r=\frac{4(3t+s)+9(2t-s)}{5}=\frac{30t-5s}{5}=6t-s
+\]
+yani yine $r+s-6t=0$ elde edilir.
+
+\begin{notkutusu}
+Denklemin sol yanı $(D_x-m_1D_y)(D_x-m_2D_y)z$ biçiminde çarpanlarına
+ayrılır. Bölüm~4'te bu tür denklemleri operatörü çarpanlarına ayırarak
+çözeceğiz (Teorem~\dn{teo:carpan}). Burada $m^2+m-6=(m-2)(m+3)$
+çarpanlanması, $r+s-6t$ operatörünün çarpanlarını verir.
+\end{notkutusu}
+
+\begin{sonuc}
+$z=f(y+2x)+g(y-3x)$ için $r+s-6t=0$. Genel olarak
+$z=f(y+m_1x)+g(y+m_2x)$ ailesi $r-(m_1+m_2)s+m_1m_2t=0$ denklemini sağlar.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$f$ ve $g$ keyfi olmak üzere $z=f(x+y)+x\,g(x+y)$ ailesinin KTD'sini bulunuz.
+(İpucu: Bir önceki alıştırmada $m_1=m_2$ durumunu düşününüz.)
+\end{soru}
+
+\cozum $w=x+y$ olsun; $w_x=w_y=1$. Kısaltma olarak $f,g$ ve türevlerinin $w$
+noktasında hesaplandığını varsayacağız.
+
+\adim{Birinci türevler}
+\[
+  p=f'+g+x\,g',\qquad q=f'+x\,g'.
+\]
+
+\adim{İkinci türevler}
+\[
+  r=f''+2g'+x\,g'',\qquad s=f''+g'+x\,g'',\qquad t=f''+x\,g''.
+\]
+Burada $r$ hesaplanırken $x\,g$ çarpımının iki kez türevi alınmıştır:
+\[
+  (xg)_x=g+xg',\qquad (g+xg')_x=2g'+xg''.
+\]
+
+\adim{Yok etme} Üç eşitlikte $f''$, $g'$, $g''$ olmak üzere üç bilinmeyen var.
+Ardışık farklar alınırsa
+\[
+  r-s=g',\qquad s-t=g'
+\]
+olur. Bunlar eşit olduğundan $r-s=s-t$, yani
+\[
+  r-2s+t=0 .
+\]
+
+\adim{İpucuyla bağlantı} Önceki alıştırmadaki denklem $m_1=m_2=1$ için
+$r-2s+t=0$ olur. Bu denklemin operatörü $(D_x-D_y)^2$ biçiminde katlı
+çarpana sahiptir. Katlı çarpan durumunda ikinci çözüm $F(y+x)$ değil
+$x\,F(y+x)$ biçimindedir \dneq{eq:katli}; ADD'lerdeki $e^{mx}$, $xe^{mx}$
+ikilisinin karşılığı budur.
+
+\saglama Yalnız $x\,g(x+y)$ terimi için yukarıdaki $r,s,t$ değerleri ($f=0$)
+$r-2s+t=(2g'+xg'')-2(g'+xg'')+xg''=0$ verir; $f(x+y)$ terimi için ise
+$r=s=t=f''$ olduğundan $r-2s+t=0$ açıktır.
+
+\begin{sonuc}
+$r-2s+t=0$, \;yani $z_{xx}-2z_{xy}+z_{yy}=0$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$a,b,c$ verilmiş sabitler, $\phi$ keyfi bir fonksiyon olmak üzere
+\[
+  \phi\big(x^2+y^2+z^2,\ ax+by+cz\big)=0
+\]
+ailesinin KTD'sini bulunuz. Bu yüzeylerin geometrik anlamı nedir?
+\end{soru}
+
+\cozum $u=x^2+y^2+z^2$, $v=ax+by+cz$ alıp Teorem~\dn{teo:lagrange}'yi
+uygulayalım.
+
+\adim{Kısmi türevler}
+\[
+  u_x=2x,\quad u_y=2y,\quad u_z=2z,\qquad v_x=a,\quad v_y=b,\quad v_z=c.
+\]
+
+\adim{Jacobi determinantları}
+\[
+  P=\begin{vmatrix}2y&2z\\ b&c\end{vmatrix}=2(cy-bz),\qquad
+  Q=\begin{vmatrix}2z&2x\\ c&a\end{vmatrix}=2(az-cx),
+\]
+\[
+  R=\begin{vmatrix}2x&2y\\ a&b\end{vmatrix}=2(bx-ay).
+\]
+
+\adim{Denklem} $Pp+Qq=R$ eşitliğini $-2$'ye bölersek
+\[
+  (bz-cy)\,p+(cx-az)\,q=ay-bx
+\]
+bulunur.
+
+\adim{Geometrik anlam} $(a,b,c)\neq(0,0,0)$ varsayıyoruz. $u=\text{sabit}$ orijin merkezli bir küre,
+$v=\text{sabit}$ ise $\mathbf n=(a,b,c)$ vektörüne dik bir düzlemdir. Bir küre
+ile bir düzlemin kesişimi, merkezi $\mathbf n$ doğrultusundaki
+\[
+  \ell:\ (x,y,z)=\lambda(a,b,c)
+\]
+ekseni üzerinde olan ve bu eksene dik bir çemberdir
+(Şekil~\ref{fig:c1-donel}). $\phi(u,v)=0$ bağıntısı $u$ ile $v$ arasında bir
+ilişki kurduğundan, yüzey bu çemberlerden bir parametreli bir ailenin
+birleşimidir. Böyle bir yüzey, $\ell$ ekseni etrafında bir eğrinin
+döndürülmesiyle oluşur: $\phi(u,v)=0$ ailesi, \emph{orijinden geçen $(a,b,c)$
+doğrultulu eksen etrafındaki bütün dönel yüzeyler}dir.
+
+\begin{figure}[htbp]
+\centering
+\tdplotsetmaincoords{68}{118}
+\begin{tikzpicture}[tdplot_main_coords,scale=1.15,font=\small]
+  % eksen ve n
+  \draw[thick,ktdgri,-{Stealth}] (0,0,-0.6) -- (0,0,3.2) node[above]{$\ell$ ekseni, $\mathbf n=(a,b,c)$};
+  % küre (orijin merkezli) yalnız silüet
+  \draw[ktdmavi!70,thin] plot[domain=0:360,samples=73,variable=\t] ({2.2*cos(\t)},{2.2*sin(\t)},0);
+  % üç çember: z = h, yarıçap sqrt(R^2-h^2) gibi farklı kürelerden
+  \foreach \h/\rr/\renk in {0.6/1.9/ktdturuncu,1.4/1.55/ktdyesil,2.2/0.9/ktdmor}{
+    \draw[\renk,thick] plot[domain=0:360,samples=73,variable=\t] ({\rr*cos(\t)},{\rr*sin(\t)},\h);
+    \fill[\renk] (0,0,\h) circle (1pt);
+  }
+  \node[ktdgri,anchor=west] at (0,2.0,1.9) {çember $=$ küre $\cap$ düzlem};
+  \fill (0,0,0) circle (1.2pt) node[below left]{$O$};
+\end{tikzpicture}
+\caption[Alıştırma 1.16: dönel yüzeyi oluşturan çemberler]{Alıştırma~1.16:
+$u=$ sabit kürelerle $v=$ sabit düzlemlerin kesişimleri, merkezleri $\ell$
+ekseni üzerinde ve $\ell$'ye dik çemberlerdir. Şekilde $\ell$ ekseni dikey
+çizilmiştir. $\phi(u,v)=0$ bu çemberlerden tek parametreli bir aileyi seçer
+ve bir dönel yüzey oluşturur.}
+\label{fig:c1-donel}
+\end{figure}
+
+\adim{Vektörel yorum ve sağlama} Denklemin katsayı vektörü
+\[
+  (bz-cy,\ cx-az,\ ay-bx)=\mathbf n\times\mathbf r,\qquad \mathbf r=(x,y,z)
+\]
+vektörel çarpımıdır. $\mathbf n\times\mathbf r$, $\ell$ ekseni etrafındaki
+dönmenin hız vektörüdür. Denklem $(\mathbf n\times\mathbf r)\cdot(p,q,-1)=0$
+biçiminde yazılabilir. Bu da dönme doğrultusunun yüzeyin normaline dik, yani
+yüzeye teğet olduğunu söyler. Bu, dönel yüzeylerin tam olarak tarifidir.
+$(a,b,c)=(0,0,1)$ özel durumunda denklem $-yp+xq=0$, yani $yp-xq=0$ olur ve
+Örnek~\dn{orn:donel} sonucuna indirgenir.
+
+\begin{sonuc}
+$(bz-cy)\,p+(cx-az)\,q=ay-bx$. Bu yüzeyler orijinden geçen ve $(a,b,c)$
+doğrultusundaki eksen etrafında dönel yüzeylerdir; her biri, bu eksene dik
+düzlemlerle orijin merkezli kürelerin kesişim çemberlerinden oluşur.
+\end{sonuc}

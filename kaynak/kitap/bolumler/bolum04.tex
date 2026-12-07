@@ -1,0 +1,876 @@
+% =====================================================================
+%  BÖLÜM 4 — Yüksek Basamaktan Lineer Denklemler
+%  Kaynak: 4_KTD_Yüksek Basamaktan.pdf (el yazısı notlar, 16 s.)
+% =====================================================================
+\chapter{Yüksek Basamaktan Lineer Denklemler}
+\label{bol:yuksek}
+
+Şimdiye kadar yalnızca birinci basamaktan denklemleri inceledik. Fizikte ve
+mühendislikte karşılaşılan denklemlerin çoğu ise ikinci basamaktandır: dalga,
+ısı ve Laplace denklemleri bunların en bilinenleridir. Bu bölümde yüksek
+basamaktan \emph{lineer} denklemlere geçiyoruz ve özellikle \emph{sabit
+katsayılı} olanlar üzerinde duruyoruz. Ana fikir ADD'lerden tanıdıktır:
+diferansiyel operatörü cebirsel bir polinom gibi çarpanlarına ayırmak ve her
+çarpanı ayrı ayrı çözmek. Birinci basamaktan her çarpan, Bölüm~\ref{bol:birinci}'deki
+yöntemlerle hemen çözülebildiği için bu yol bizi kısa sürede genel çözüme
+götürür.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Lineer diferansiyel operatör kavramını ve süperpozisyon ilkesini
+        kullanmak,
+  \item Homojen olmayan bir denklemin genel çözümünün tamamlayıcı çözüm ile
+        bir özel çözümün toplamı olduğunu göstermek,
+  \item Sabit katsayılı bir operatörü $D_x$, $D_y$ cinsinden yazıp
+        indirgenebilir olup olmadığına karar vermek,
+  \item İndirgenebilir homojen denklemlerin genel çözümünü, katlı çarpanlar
+        dahil, yazmak,
+  \item Basit sağ taraflar için özel çözüm bulmak.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden ve bölümlerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Sabit katsayılı lineer ADD'ler.} Türev operatörü $D=d/dx$ ile
+        yazılan $(D-r_1)(D-r_2)\,y=0$ denkleminin genel çözümü
+        \[
+          y=c_1e^{r_1x}+c_2e^{r_2x}\ \ (r_1\neq r_2),\qquad
+          y=(c_1+c_2x)\,e^{rx}\ \ (r_1=r_2=r)
+        \]
+        şeklindedir. Katlı kök, çözüme $x$ çarpanı getirir.
+  \item \textbf{Belirsiz katsayılar.} Sağ taraf $e^{kx}$, $\cos kx$, $\sin kx$
+        ya da bir polinom ise özel çözüm aynı biçimde aranır ve katsayılar
+        denklemde yerine konarak bulunur.
+  \item \textbf{Lineer ADD'lerde çözümün yapısı.} Homojen olmayan denklemin
+        genel çözümü, homojen denklemin genel çözümü ile bir özel çözümün
+        toplamıdır.
+  \item \textbf{Bölüm~\ref{bol:birinci}'den.} $a,b,c$ sabit ve $a\neq0$ ise
+        $a\,u_x+b\,u_y+c\,u=0$ denkleminin genel çözümü
+        \[
+          u=e^{-cx/a}\,f(bx-ay)
+        \]
+        şeklindedir; burada $f$ keyfi bir fonksiyondur.
+  \item \textbf{Weierstrass M-testi.} $|u_n(x)|\le M_n$ ve $\sum M_n$
+        yakınsak ise $\sum u_n(x)$ serisi düzgün yakınsaktır.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Isınma: Dalga Denklemini Çarpanlarına Ayırmak}
+\label{sec:isinma4}
+
+Bölüm~\ref{bol:temel}'de $u_{xy}=0$ denkleminin genel çözümünün
+$u=f(x)+g(y)$ olduğunu görmüştük. Şimdi biraz daha zor görünen
+\begin{equation}\label{eq:dalga4}
+  u_{xx}-u_{yy}=0
+\end{equation}
+denklemini ele alalım. Kısmi türevleri $D_x=\partial/\partial x$ ve
+$D_y=\partial/\partial y$ ile gösterirsek denklem
+\[
+  (D_x^2-D_y^2)\,u=0
+\]
+olur. Sayılarda olduğu gibi $D_x^2-D_y^2=(D_x-D_y)(D_x+D_y)$ yazabilir miyiz?
+Sabit katsayılı operatörlerde evet: $(D_x-D_y)(D_x+D_y)u$ ifadesini açarsak
+\[
+  (D_x-D_y)(u_x+u_y)=u_{xx}+u_{xy}-u_{yx}-u_{yy}=u_{xx}-u_{yy}
+\]
+buluruz, çünkü karma türevler eşittir. Şimdi her çarpanı ayrı ayrı
+düşünelim.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item $(D_x+D_y)\,u=0$, yani $u_x+u_y=0$ birinci basamaktan bir denklemdir;
+        çözümü $u=f(x-y)$'dir. Bu fonksiyon için $(D_x+D_y)u=0$ olduğundan
+        önüne hangi operatör gelirse gelsin sonuç sıfırdır.
+  \item $(D_x-D_y)\,u=0$ denkleminin çözümü $u=g(x+y)$'dir. Çarpanların sırası
+        değiştirilebildiğinden bu fonksiyon da \eqref{eq:dalga4}'i sağlar.
+\end{itemize}
+Denklem lineer olduğundan toplam da bir çözümdür:
+\begin{equation}\label{eq:dalga4cozum}
+  u(x,y)=f(x-y)+g(x+y) .
+\end{equation}
+İki keyfi fonksiyon içeren bu ifade, ikinci basamaktan bir denklemden
+beklediğimiz gibi genel çözümdür. $y$'yi zaman olarak düşünürsek $f(x-y)$
+sağa, $g(x+y)$ sola doğru hareket eden birer dalgadır
+(Şekil~\ref{fig:dalga4kar} ve~\ref{fig:dalga4}). Bu çözüm II.~Dönem'de dalga denklemini incelerken
+yeniden karşımıza çıkacak.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.44\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.2cm,height=6.2cm,xmin=-3,xmax=3,ymin=-3,ymax=3,
+    xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty,axis equal image,samples=2]
+  \foreach \c in {-4,-3,...,4}{
+    \addplot[ktdmavi!70,thin,domain=-3:3] {x-\c};
+    \addplot[ktdturuncu!80,thin,domain=-3:3] {\c-x};
+  }
+\end{axis}
+\end{tikzpicture}
+\caption[Dalga denkleminin karakteristik doğruları]{$x-y=c$ (mavi) ve
+$x+y=c$ (turuncu) doğruları. $f$ ilk ailede, $g$ ikinci ailede sabittir.}
+\label{fig:dalga4kar}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=6.8cm,height=6.2cm,view={145}{35},
+    xmin=-3,xmax=3,ymin=0,ymax=2.5,zmin=0,zmax=1.6,
+    xtick=\empty,ytick=\empty,ztick=\empty,xlabel=$x$,ylabel=$y$]
+  \addplot3[surf,shader=interp,colormap name=ktd,
+     domain=-3:3,y domain=0:2.5,samples=41,samples y=21]
+     {exp(-3*(x-y)^2)+0.7*exp(-3*(x+y)^2)};
+\end{axis}
+\end{tikzpicture}
+\caption[İki yöne ilerleyen dalgalar]{$u=e^{-3(x-y)^2}+0.7\,e^{-3(x+y)^2}$.
+$y=0$'da üst üste olan iki tümsek, $y$ arttıkça zıt yönlere ayrılır.}
+\label{fig:dalga4}
+\end{minipage}
+\end{figure}
+
+Bu örnek, bölümün yöntemini özetler: \emph{operatörü birinci basamaktan
+çarpanlara ayır, her çarpanı Bölüm~\ref{bol:birinci}'deki gibi çöz, sonuçları
+topla.} Bunun neden işe yaradığını anlamak için önce lineer operatörlere ve
+süperpozisyon ilkesine bakalım.
+
+% ---------------------------------------------------------------------
+\section{Lineer Operatörler ve Süperpozisyon İlkesi}
+\label{sec:operator}
+
+Belirli bir fonksiyon sınıfındaki her $u$ fonksiyonunu başka bir fonksiyon
+sınıfındaki $Lu$ fonksiyonuna götüren kurala bir \terim{operatör} denir.
+Örneğin
+\[
+  L=\frac{\partial^2}{\partial t^2}-c^2\frac{\partial^2}{\partial x^2}
+\]
+dalga operatörü, ikinci basamaktan türevleri olan her $u(x,t)$ fonksiyonunu
+$Lu=u_{tt}-c^2u_{xx}$ fonksiyonuna götürür. Kısmi türevleri içeren böyle
+operatörlere \terim{kısmi türevli operatör} denir.
+
+\begin{tanim}[Lineer operatör][tan:lineeroperator]
+Her $c_1,c_2$ sabiti ve her $u_1,u_2$ fonksiyonu için
+\begin{equation}\label{eq:lineerop}
+  L(c_1u_1+c_2u_2)=c_1\,Lu_1+c_2\,Lu_2
+\end{equation}
+sağlanıyorsa $L$ operatörüne \terim{lineer} denir.
+\end{tanim}
+
+Türevin özelliklerinden dalga operatörünün lineer olduğu hemen görülür.
+Tümevarımla \eqref{eq:lineerop} sonlu sayıda fonksiyona genişler:
+\[
+  L\Big(\sum_{i=1}^{n}c_iu_i\Big)=\sum_{i=1}^{n}c_i\,Lu_i .
+\]
+$\sum c_iu_i$ ifadesine $u_1,\dots,u_n$ fonksiyonlarının bir
+\terim[lineer kombinasyon]{lineer kombinasyonu} denir.
+
+\paragraph{Toplam ve çarpım.} $L$ ve $M$ iki lineer operatör olsun.
+\[
+  (L+M)\,u=Lu+Mu,\qquad (LM)\,u=L(Mu)
+\]
+ile tanımlanan toplam ve çarpım da lineerdir. Örneğin çarpım için
+\[
+  (LM)(c_1u_1+c_2u_2)=L\big(c_1Mu_1+c_2Mu_2\big)=c_1(LM)u_1+c_2(LM)u_2
+\]
+olur. Dalga operatörü ile $M=y\,\partial_x+x\,\partial_y+xy$ operatörünün
+toplamı, $u=u(x,y,t)$ fonksiyonlarına uygulandığında,
+\[
+  (L+M)\,u=u_{tt}-c^2u_{xx}+y\,u_x+x\,u_y+xy\,u
+\]
+olup yine lineerdir. Genel olarak çarpım değişmeli değildir: $LM\neq ML$
+olabilir. Ancak sabit katsayılı operatörlerde $LM=ML$ olduğunu
+Kısım~\ref{sec:nbasamak}'te göreceğiz.
+
+\paragraph{Homojen ve homojen olmayan denklemler.} $L$ lineer bir kısmi
+türevli operatör ve $G$ verilen bir fonksiyon olmak üzere
+\begin{equation}\label{eq:LuG}
+  Lu=G
+\end{equation}
+denklemine lineer KTD denir. $G\equiv0$ ise denklem \terim{homojen},
+aksi hâlde \terim{homojen olmayan} adını alır.
+
+\begin{teorem}[Süperpozisyon ilkesi][teo:superpozisyon]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,label=(\alph*)]
+  \item $u_1,\dots,u_n$ fonksiyonlarının her biri $Lu=0$ homojen
+        denkleminin bir çözümü ise bunların her lineer kombinasyonu da bu
+        denklemin bir çözümüdür.
+  \item Her $i$ için $u_i$ fonksiyonu $Lu=G_i$ denklemini sağlıyorsa,
+        $\sum c_iu_i$ fonksiyonu da $Lu=\sum c_iG_i$ denklemini sağlar.
+  \item $u$, $Lu=0$ denkleminin genel çözümü ve $v$, $Lu=G$ denkleminin bir
+        özel çözümü ise $Lu=G$ denkleminin genel çözümü $w=u+v$'dir.
+\end{enumerate}
+\end{teorem}
+
+Üçüncü madde ADD'lerdeki \emph{genel çözüm $=$ homojen çözüm $+$ özel çözüm}
+yapısının aynısıdır. Homojen denklemin genel çözümüne bu nedenle
+\terim{tamamlayıcı çözüm} de denir.
+
+\paragraph{Sonsuz süperpozisyon.} Uygulamalarda çoğu zaman sonsuz sayıda
+çözümün toplamına ihtiyaç duyulur. $u_1,u_2,\dots$ fonksiyonları $Lu=0$
+denklemini sağlasın ve
+\[
+  u=\sum_{i=1}^{\infty}c_i\,u_i
+\]
+serisi yakınsak olsun. Bu seri ve $L$'de geçen bütün türevler için terim
+terim türev alarak elde edilen seriler düzgün yakınsaksa, türev ile toplam
+yer değiştirebilir:
+\[
+  Lu=\sum_{i=1}^{\infty}c_i\,Lu_i=0 .
+\]
+Bu koşullar altında sonsuz toplam da bir çözümdür.
+
+\begin{ornek}[Sonsuz süperpozisyon][orn:sonsuzsuper]
+$u_{xx}-u_{yy}=0$ denkleminin $u_n=(x-y)^n$ çözümlerinden yararlanarak
+$\sin(x-y)$ fonksiyonunun da bir çözüm olduğunu gösteriniz.
+
+\cozum Her $n$ için $u_n=(x-y)^n$ bir çözümdür, çünkü
+\eqref{eq:dalga4cozum}'de $f(s)=s^n$, $g\equiv0$ alınmış hâlidir.
+Süperpozisyon ilkesinden her $N$ için
+\[
+  U_N(x,y)=\sum_{n=1}^{N}c_n\,(x-y)^n
+\]
+de bir çözümdür. Şimdi katsayıları $c_{2k}=0$ ve
+$c_{2k-1}=(-1)^{k-1}/(2k-1)!$ olarak seçelim. $N\to\infty$ için
+\[
+  \sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{(2k-1)!}\,(x-y)^{2k-1}=\sin(x-y)
+\]
+olur. Bu seri ve terim terim türevleriyle elde edilen seriler, M-testinden,
+düzlemin her sınırlı bölgesinde düzgün yakınsaktır. O hâlde limit fonksiyon
+da bir çözümdür. Gerçekten de $u=\sin(x-y)$ için $u_{xx}=u_{yy}=-\sin(x-y)$
+olduğundan denklem sağlanır (Şekil~\ref{fig:taylor}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=9cm,height=5.4cm,xmin=-6.5,xmax=6.5,ymin=-2.2,ymax=2.2,restrict y to domain=-4:4,unbounded coords=jump,
+    xlabel={$s=x-y$},ylabel=$u$,samples=120,
+    legend style={at={(0.5,-0.12)},anchor=north,draw=none,font=\footnotesize,
+      legend columns=4,/tikz/every even column/.append style={column sep=6pt}},legend cell align=left]
+  \addplot[ktdmavi!45,domain=-6.5:6.5] {x*(1-x^2/6)};
+  \addlegendentry{$N=3$}
+  \addplot[ktdyesil,domain=-6.5:6.5] {x*(1-x^2/6*(1-x^2/20*(1-x^2/42)))};
+  \addlegendentry{$N=7$}
+  \addplot[ktdturuncu,domain=-6.5:6.5]
+    {x*(1-x^2/6*(1-x^2/20*(1-x^2/42*(1-x^2/72*(1-x^2/110)))))};
+  \addlegendentry{$N=11$}
+  \addplot[ktdkirmizi,very thick,dashed,domain=-6.5:6.5] {sin(deg(x))};
+  \addlegendentry{$\sin s$}
+\end{axis}
+\end{tikzpicture}
+\caption[Sonlu toplamların $\sin(x-y)$'ye yakınsaması]{$U_N$ kısmi
+toplamları $s=x-y$ değişkeninin fonksiyonu olarak. $N$ büyüdükçe kısmi
+toplamlar $\sin s$'ye giderek daha geniş bir aralıkta yaklaşır.}
+\label{fig:taylor}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{İkinci Basamaktan Sabit Katsayılı Denklemler}
+\label{sec:ikinci4}
+
+İki bağımsız değişkenli, ikinci basamaktan en genel lineer denklem
+\[
+  A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G
+\]
+biçimindedir; katsayılar ve $G$, $x$ ile $y$'nin fonksiyonlarıdır. Bu
+denklemin genel çözümünü bulmak, birinci basamaktan denklemlerde olduğu gibi
+her zaman mümkün değildir. Bu kısımda katsayıların sabit olduğu
+\begin{equation}\label{eq:ikincisabit}
+  a\,u_{xx}+b\,u_{xy}+c\,u_{yy}+d\,u_x+e\,u_y+f\,u=0
+\end{equation}
+homojen denklemini ele alıyoruz ($a$, $b$, $c$ aynı anda sıfır değildir).
+
+\paragraph{Operatör polinomu.} $D_x$ ve $D_y$ gösterimiyle
+\eqref{eq:ikincisabit} denklemi $Lu=0$ biçiminde yazılır:
+\[
+  L=a\,D_x^2+b\,D_xD_y+c\,D_y^2+d\,D_x+e\,D_y+f .
+\]
+$L$'de $D_x$ yerine $x$, $D_y$ yerine $y$ yazarak elde edilen
+\[
+  P(x,y)=ax^2+bxy+cy^2+dx+ey+f
+\]
+polinomunun, katsayıları sabit olan iki birinci derece çarpana ayrıldığını
+varsayalım:
+\[
+  P(x,y)=(a_1x+b_1y+c_1)(a_2x+b_2y+c_2) .
+\]
+Bu durumda $L$ de
+\begin{equation}\label{eq:L1L2}
+  L=L_1L_2,\qquad L_1=a_1D_x+b_1D_y+c_1,\quad L_2=a_2D_x+b_2D_y+c_2
+\end{equation}
+biçiminde çarpanlarına ayrılır. Katsayılar sabit olduğundan $L_1L_2=L_2L_1$
+sağlanır. Operatörü böyle çarpanlarına ayrılabilen denkleme
+\terim{indirgenebilir} denir.
+
+\begin{teorem}[Çarpanların çözümleri][teo:carpan]
+$L=L_1L_2$ olsun. $L_1u_1=0$ ve $L_2u_2=0$ ise $u=u_1+u_2$, $Lu=0$
+denkleminin bir çözümüdür.
+\end{teorem}
+
+\noindent\textit{Kanıt.} Lineerlik ve $L_1L_2=L_2L_1$ eşitliğinden
+\[
+  Lu=L_2(L_1u_1)+L_1(L_2u_2)=L_2(0)+L_1(0)=0
+\]
+bulunur.\hfill$\square$
+
+\paragraph{Bir çarpanın çözümü.} $L_1u=0$, yani
+\[
+  a_1u_x+b_1u_y+c_1u=0
+\]
+birinci basamaktan lineer bir denklemdir. Hatırlatmadaki formülden
+$a_1\neq0$ için
+\begin{equation}\label{eq:carpancozum}
+  u_1(x,y)=e^{-c_1x/a_1}\,f_1(b_1x-a_1y)
+\end{equation}
+bulunur. $a_1=0$ ise $b_1\neq0$ olmalıdır; bu durumda denklem
+$b_1u_y+c_1u=0$ olur ve çözüm
+\begin{equation}\label{eq:carpancozumb}
+  u_1(x,y)=e^{-c_1y/b_1}\,f_1(x)
+\end{equation}
+şeklindedir. $L_2$ için de aynı formüller geçerlidir.
+
+\begin{yontem}[İndirgenebilir homojen denklem]
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item Denklemi $D_x$, $D_y$ cinsinden $Lu=0$ olarak yazın.
+  \item $L$'yi birinci derece çarpanlara ayırın.
+  \item Her çarpan için \eqref{eq:carpancozum} ya da \eqref{eq:carpancozumb}
+        formülüyle çözümü yazın.
+  \item Çarpanlar birbirinin sabit katı değilse genel çözüm bu çözümlerin
+        toplamıdır; katlı çarpan için \eqref{eq:katli} kullanılır.
+\end{enumerate}
+\end{yontem}
+
+$L_1$ ile $L_2$ birbirinin sabit katı değilse ve $a_1,a_2\neq0$ ise genel
+çözüm
+\begin{equation}\label{eq:ikifarkli}
+  u(x,y)=e^{-c_1x/a_1}\,f_1(b_1x-a_1y)+e^{-c_2x/a_2}\,f_2(b_2x-a_2y)
+\end{equation}
+olur; $f_1$ ve $f_2$ iki kez türevlenebilen keyfi fonksiyonlardır.
+
+\paragraph{Homojen olmayan durum.} $Lu=G$ denklemi için önce tamamlayıcı
+çözüm \eqref{eq:ikifarkli} ile bulunur. Sonra herhangi bir özel çözüm bulunup
+eklenir (Teorem~\ref{teo:superpozisyon}). Sağ taraf basitse özel çözüm,
+ADD'lerdeki gibi belirsiz katsayılarla aranabilir.
+
+\begin{ornek}[Belirsiz katsayılarla özel çözüm][orn:belirsiz]
+$u_{xx}-u_{yy}-u_x+u_y=2\cos(3x+2y)$ denkleminin genel çözümünü bulunuz.
+
+\cozum Operatör $L=D_x^2-D_y^2-D_x+D_y$ şeklindedir. Gruplayarak
+\[
+  L=(D_x-D_y)(D_x+D_y)-(D_x-D_y)=(D_x-D_y)(D_x+D_y-1)
+\]
+yazabiliriz. Çarpanların çözümleri şöyledir:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item $(D_x+D_y-1)\,u=0$: $a_1=b_1=1$, $c_1=-1$ ile $u_1=e^{x}f_1(x-y)$,
+  \item $(D_x-D_y)\,u=0$: $a_2=1$, $b_2=-1$, $c_2=0$ ile $u_2=f_2(x+y)$.
+\end{itemize}
+Tamamlayıcı çözüm $e^{x}f_1(x-y)+f_2(x+y)$'dir. Özel çözümü
+\[
+  v=A\cos(3x+2y)+B\sin(3x+2y)
+\]
+biçiminde arayalım. Türevler alınıp denklemde yerine konursa ve benzer
+terimler bir araya getirilirse
+\[
+  (-5A-B)\cos(3x+2y)+(A-5B)\sin(3x+2y)=2\cos(3x+2y)
+\]
+bulunur. Buradan $-5A-B=2$ ve $A-5B=0$, yani $A=-\tfrac{5}{13}$,
+$B=-\tfrac{1}{13}$ elde edilir. Genel çözüm
+\[
+  u(x,y)=e^{x}f_1(x-y)+f_2(x+y)-\frac{5}{13}\cos(3x+2y)-\frac1{13}\sin(3x+2y)
+\]
+olarak bulunur. \cozumbitti
+\end{ornek}
+
+\paragraph{Katlı çarpan: $L_1=L_2$.} Şimdi $L=L_1^2$ olduğunu, yani
+\[
+  (a_1D_x+b_1D_y+c_1)^2\,u=0
+\]
+denklemini çözmek istediğimizi varsayalım. $L_1u=w$ diyelim. Bu durumda
+$w$ fonksiyonu $L_1w=0$ denklemini sağlamalıdır; $a_1\neq0$ için
+\[
+  w=e^{-c_1x/a_1}\,g_1(b_1x-a_1y)
+\]
+olur. Geriye birinci basamaktan, homojen olmayan
+\[
+  a_1u_x+b_1u_y+c_1u=e^{-c_1x/a_1}\,g_1(b_1x-a_1y)
+\]
+denklemi kalır. Bölüm~\ref{bol:birinci}'deki karakteristik dönüşümle
+($\xi=x$, $\eta=b_1x-a_1y$) bu denklem
+\[
+  a_1\,u_\xi+c_1u=e^{-c_1\xi/a_1}\,g_1(\eta)
+\]
+biçimini alır ve integrasyon çarpanıyla çözülür. Sonuç, $f_1=g_1/a_1$ ve
+$f_2$ keyfi olmak üzere
+\begin{equation}\label{eq:katli}
+  u(x,y)=e^{-c_1x/a_1}\Big[x\,f_1(b_1x-a_1y)+f_2(b_1x-a_1y)\Big]
+\end{equation}
+olur. ADD'lerdeki gibi, katlı çarpan çözüme bir $x$ çarpanı getirir.
+
+\begin{ornek}[Katlı çarpan ve polinom sağ taraf][orn:katli]
+$u_{xx}-2u_{xy}+u_{yy}=xy$ denkleminin genel çözümünü bulunuz.
+
+\cozum Operatör $L=D_x^2-2D_xD_y+D_y^2=(D_x-D_y)^2$ şeklindedir.
+\eqref{eq:katli} formülünde $a_1=1$, $b_1=-1$, $c_1=0$ alınırsa tamamlayıcı
+çözüm
+\[
+  u_c=x\,f(x+y)+g(x+y)
+\]
+bulunur. Özel çözüm için çarpanları sırayla çözelim. Önce
+\[
+  (D_x-D_y)\,v=xy
+\]
+denkleminin bir özel çözümünü bulalım. $\xi=x$, $\eta=x+y$ dönüşümüyle denklem
+$v_\xi=\xi(\eta-\xi)$ olur ve integralleme
+\[
+  v=-\frac{\xi^3}{3}+\frac{\xi^2\eta}{2}
+\]
+verir. Sonra $(D_x-D_y)\,u=v$ denklemini aynı dönüşümle çözelim:
+\[
+  u_\xi=-\frac{\xi^3}{3}+\frac{\xi^2\eta}{2}
+  \quad\Longrightarrow\quad
+  u=-\frac{\xi^4}{12}+\frac{\xi^3\eta}{6} .
+\]
+Eski değişkenlere dönersek özel çözüm
+\[
+  u_p=-\frac{x^4}{12}+\frac{x^3(x+y)}{6}=\frac{x^4}{12}+\frac{x^3y}{6}
+\]
+olur. Genel çözüm
+\[
+  u(x,y)=x\,f(x+y)+g(x+y)+\frac{x^4}{12}+\frac{x^3y}{6}
+\]
+şeklindedir. Somut bir kontrol: $u_p$ için $u_{xx}=x^2+xy$,
+$u_{xy}=x^2/2$ ve $u_{yy}=0$ olup $u_{xx}-2u_{xy}+u_{yy}=xy$ bulunur.
+\cozumbitti
+\end{ornek}
+
+\begin{uyari}
+Bu örnekte kullanılan yol genel bir yöntemdir: $L=L_1L_2$ ise önce
+$L_1v=G$ denkleminin bir özel çözümü, sonra $L_2u=v$ denkleminin bir özel
+çözümü bulunur. O zaman $Lu=L_1(L_2u)=L_1v=G$ olur. Burada $L_1$ ve $L_2$
+farklı da olabilir, aynı da.
+\end{uyari}
+
+Sağ taraf üstel ya da trigonometrik olduğunda daha da kısa bir yol vardır;
+bunu Kısım~\ref{sec:ustel}'de göreceğiz. Önce yöntemi yüksek basamaktan
+denklemlere genişletelim.
+
+% ---------------------------------------------------------------------
+\section{Yüksek Basamaktan Sabit Katsayılı Denklemler}
+\label{sec:nbasamak}
+
+Şimdi $n$. basamaktan sabit katsayılı lineer denklemlere geçelim. Genel
+biçim
+\begin{equation}\label{eq:FDxDy}
+  F(D_x,D_y)\,u=G(x,y),\qquad
+  F(D_x,D_y)=\sum_{j+k\le n}c_{jk}\,D_x^jD_y^k
+\end{equation}
+şeklindedir. Burada $c_{jk}$ reel sabitlerdir ve
+$D_x^jD_y^k=\partial^{j+k}/\partial x^j\partial y^k$ anlamındadır.
+$G\equiv0$ ise denklem homojendir. Homojen denklemin genel çözümü $n$ keyfi
+fonksiyon içerir ve \eqref{eq:FDxDy}'in tamamlayıcı çözümü adını alır.
+Genel çözüm, bir özel çözüm eklenerek bulunur.
+
+\begin{tanim}[İndirgenebilir operatör][tan:indirgenebilir]
+$F(D_x,D_y)$ operatörü, $\alpha_r$, $\beta_r$, $\gamma_r$ reel sabitler
+olmak üzere birinci basamaktan
+\[
+  L_r=\alpha_rD_x+\beta_rD_y+\gamma_r
+\]
+operatörlerinin çarpımı olarak yazılabiliyorsa \terim{indirgenebilir}, aksi
+hâlde \terim{indirgenemez} adını alır.
+\end{tanim}
+
+Örneğin
+\[
+  (D_x^2-D_xD_y-D_x+D_y)\,u=(D_x-D_y)(D_x-1)\,u=0
+\]
+denklemi indirgenebilirdir. Buna karşılık
+\[
+  (D_x^2-D_y)\,u=0,\quad\text{yani}\quad u_{xx}=u_y
+\]
+denklemi indirgenemez. İkinci denklem, $y$'yi zaman olarak düşünürsek
+\emph{ısı denklemidir}. Bu basit görünüşlü denklemin genel çözümünü bu
+bölümün yöntemleriyle bulamamamızın nedeni budur; onu II.~Dönem'de farklı
+yöntemlerle inceleyeceğiz.
+
+Bundan sonra $F(D_x,D_y)$'nin indirgenebilir olduğunu, yani
+\begin{equation}\label{eq:Fcarpim}
+  F(D_x,D_y)=\prod_{r=1}^{n}\big(\alpha_rD_x+\beta_rD_y+\gamma_r\big)
+\end{equation}
+biçiminde yazılabildiğini varsayıyoruz.
+
+\begin{teorem}[Çarpanların sırası][teo:sira]
+Sabit katsayılı birinci basamaktan operatörler değişmelidir:
+$L_rL_s=L_sL_r$. Dolayısıyla \eqref{eq:Fcarpim}'deki çarpanlar herhangi bir
+sırada yazılabilir.
+\end{teorem}
+
+\noindent\textit{Kanıt.} Açarak
+\[
+  \begin{aligned}
+  L_rL_s={}&\alpha_r\alpha_sD_x^2+(\alpha_r\beta_s+\alpha_s\beta_r)D_xD_y
+  +\beta_r\beta_sD_y^2\\
+  &+(\alpha_r\gamma_s+\alpha_s\gamma_r)D_x
+  +(\beta_r\gamma_s+\beta_s\gamma_r)D_y+\gamma_r\gamma_s
+  \end{aligned}
+\]
+bulunur. Bu ifade $r$ ve $s$'ye göre simetrik olduğundan $L_sL_r$'ye
+eşittir.\hfill$\square$
+
+\begin{teorem}[Tek bir çarpanın katkısı][teo:tekcarpan]
+$L_r=\alpha_rD_x+\beta_rD_y+\gamma_r$, $F(D_x,D_y)$'nin bir çarpanı ve
+$f_r$ keyfi bir fonksiyon olsun.
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,label=(\alph*)]
+  \item $\alpha_r\neq0$ ise
+        $u_r=\exp\!\big(-\gamma_rx/\alpha_r\big)\,f_r(\beta_rx-\alpha_ry)$,
+  \item $\alpha_r=0$, $\beta_r\neq0$ ise
+        $u_r=\exp\!\big(-\gamma_ry/\beta_r\big)\,f_r(x)$
+\end{enumerate}
+fonksiyonu $F(D_x,D_y)\,u=0$ denkleminin bir çözümüdür.
+\end{teorem}
+
+\noindent\textit{Kanıt.} (a) durumunda doğrudan türev alınırsa
+\[
+  \alpha_rD_xu_r+\beta_rD_yu_r+\gamma_ru_r=0
+\]
+bulunur. Teorem~\ref{teo:sira} gereği $F=\Big(\prod_{s\neq r}L_s\Big)L_r$
+yazılabildiğinden $Fu_r=0$ olur. (b) durumu aynı şekilde
+gösterilir.\hfill$\square$
+
+Somut bir örnekle kontrol edelim. $L=D_x+2D_y-3$ çarpanı için
+$\alpha=1$, $\beta=2$, $\gamma=-3$ olduğundan teorem $u=e^{3x}f(2x-y)$
+fonksiyonunu verir. Gerçekten de
+\[
+  u_x=3e^{3x}f+2e^{3x}f',\qquad u_y=-e^{3x}f'
+\]
+olup
+\[
+  u_x+2u_y-3u=3e^{3x}f+2e^{3x}f'-2e^{3x}f'-3e^{3x}f=0
+\]
+bulunur. Bu
+çarpan hangi operatörün içinde yer alırsa alsın, $u$ o operatörün de
+çekirdeğindedir.
+
+\begin{teorem}[Katlı çarpan][teo:katlicarpan]
+$m$ bir doğal sayı ve $L_r^m=(\alpha_rD_x+\beta_rD_y+\gamma_r)^m$,
+$F(D_x,D_y)$'nin bir çarpanı olsun. $f_{r1},\dots,f_{rm}$ keyfi fonksiyonlar
+olmak üzere:
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,label=(\alph*)]
+  \item $\alpha_r\neq0$ ise
+        \[
+          u=\exp\!\Big(-\frac{\gamma_rx}{\alpha_r}\Big)
+          \sum_{s=1}^{m}x^{s-1}f_{rs}(\beta_rx-\alpha_ry),
+        \]
+  \item $\alpha_r=0$, $\beta_r\neq0$ ise
+        \[
+          u=\exp\!\Big(-\frac{\gamma_ry}{\beta_r}\Big)
+          \sum_{s=1}^{m}y^{s-1}f_{rs}(x)
+        \]
+\end{enumerate}
+fonksiyonu $F(D_x,D_y)\,u=0$ denkleminin bir çözümüdür.
+\end{teorem}
+
+Kanıt, $m=2$ için \eqref{eq:katli}'da yaptığımız hesabın tümevarımla
+genelleştirilmesidir. (a) durumunda $\beta_r\neq0$ ise $x^{s-1}$ yerine
+$y^{s-1}$ de yazılabilir.
+
+\begin{notkutusu}[Kaynaktaki bir düzeltme]
+El yazısı notlarda (b) şıkkındaki toplamın terimleri
+$x^{s-1}f_{rs}(\beta_rx)$ biçiminde yazılmıştır. Ancak bu terimlerin her
+biri yalnızca $x$'in bir fonksiyonu olduğundan $m$ terimin toplamı tek bir keyfi fonksiyona indirgenir ve yeni
+çözüm vermez. Doğrusu $y^{s-1}$'dir; nitekim notlardaki örnekte de
+$y^{s-1}$ kullanılmıştır.
+\end{notkutusu}
+
+\paragraph{Genel çözüm.} Teorem~\ref{teo:tekcarpan} ve
+Teorem~\ref{teo:katlicarpan} birlikte şunu verir:
+\begin{equation}\label{eq:Fgenel}
+  F(D_x,D_y)=\prod_{r=1}^{k}\big(\alpha_rD_x+\beta_rD_y+\gamma_r\big)^{m_r},
+  \qquad m_1+\dots+m_k=n
+\end{equation}
+biçiminde çarpanlarına ayrılan ve bütün $\alpha_r$'leri sıfırdan farklı
+olan bir operatör için homojen denklemin genel çözümü
+\begin{equation}\label{eq:genelcozum4}
+  u=\sum_{r=1}^{k}\exp\!\Big(-\frac{\gamma_rx}{\alpha_r}\Big)
+  \sum_{s=1}^{m_r}x^{s-1}f_{rs}(\beta_rx-\alpha_ry)
+\end{equation}
+şeklindedir. $\alpha_r=0$ olan çarpanlar için Teorem~\ref{teo:katlicarpan}(b)
+kullanılır. Toplam $n$ keyfi fonksiyon içerdiğinden bu ifade genel
+çözümdür. Her çarpan tipinin genel çözüme katkısı
+Tablo~\ref{tab:carpankatki}'de özetlenmiştir.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Bir çarpanın genel çözüme katkısı}
+\label{tab:carpankatki}
+\begin{tabular}{@{}l l@{}}
+  \toprule
+  Çarpan & Genel çözüme katkısı \\
+  \midrule
+  $\alpha D_x+\beta D_y+\gamma$,\ \ $\alpha\neq0$ &
+     $e^{-\gamma x/\alpha}\,f(\beta x-\alpha y)$ \\[3pt]
+  $\beta D_y+\gamma$,\ \ $\beta\neq0$ & $e^{-\gamma y/\beta}\,f(x)$ \\[3pt]
+  $(\alpha D_x+\beta D_y+\gamma)^m$,\ \ $\alpha\neq0$ &
+     $e^{-\gamma x/\alpha}\big[f_1+xf_2+\dots+x^{m-1}f_m\big](\beta x-\alpha y)$ \\[3pt]
+  $(\beta D_y+\gamma)^m$,\ \ $\beta\neq0$ &
+     $e^{-\gamma y/\beta}\big[f_1+yf_2+\dots+y^{m-1}f_m\big](x)$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ornek}[Çok çarpanlı bir denklem][orn:cokcarpan]
+Aşağıdaki denklemin genel çözümünü bulunuz:
+\[
+  (D_x^2+4D_x)(D_x+2D_y-3)^2(D_xD_y^2+2D_y^3-3D_y^2)(4D_y-1)^4\,u=0 .
+\]
+
+\cozum Önce operatörü birinci basamaktan çarpanlara ayıralım:
+\[
+  D_x^2+4D_x=D_x(D_x+4),\qquad D_xD_y^2+2D_y^3-3D_y^2=D_y^2(D_x+2D_y-3)
+\]
+olduğundan
+\[
+  F=D_x\,D_y^2\,(D_x+4)\,(D_x+2D_y-3)^3\,(4D_y-1)^4
+\]
+bulunur. Basamak $1+2+1+3+4=11$'dir; genel çözüm 11 keyfi fonksiyon
+içermelidir. Her çarpanın katkısını Tablo~\ref{tab:carpankatki}'den yazalım:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item $D_x$ ($\alpha=1$, $\beta=\gamma=0$): $f_1(y)$,
+  \item $D_y^2$ ($\beta=1$, $\gamma=0$, $m=2$): $f_2(x)+y\,f_3(x)$,
+  \item $D_x+4$ ($\alpha=1$, $\gamma=4$): $e^{-4x}f_4(y)$,
+  \item $(4D_y-1)^4$ ($\beta=4$, $\gamma=-1$, $m=4$):
+        $e^{y/4}\big[f_5(x)+yf_6(x)+y^2f_7(x)+y^3f_8(x)\big]$,
+  \item $(D_x+2D_y-3)^3$ ($\alpha=1$, $\beta=2$, $\gamma=-3$, $m=3$):
+        $e^{3x}\big[f_9+xf_{10}+x^2f_{11}\big](2x-y)$.
+\end{itemize}
+Genel çözüm bu 11 terimin toplamıdır:
+\[
+  \begin{aligned}
+  u={}&f_1(y)+f_2(x)+y\,f_3(x)+e^{-4x}f_4(y)\\
+     &+e^{y/4}\big[f_5(x)+y\,f_6(x)+y^2f_7(x)+y^3f_8(x)\big]\\
+     &+e^{3x}\big[f_9(2x-y)+x\,f_{10}(2x-y)+x^2f_{11}(2x-y)\big].
+  \end{aligned}
+  \formulbitti
+\]
+\end{ornek}
+
+\subsection{Üstel sağ taraf için kısa yol}
+\label{sec:ustel}
+
+Sağ taraf $G=e^{hx+ky}$ biçimindeyse özel çözüm hemen yazılabilir. Her
+türev $e^{hx+ky}$'yi kendisinin bir katına götürür:
+\[
+  D_x\,e^{hx+ky}=h\,e^{hx+ky},\qquad D_y\,e^{hx+ky}=k\,e^{hx+ky}.
+\]
+Dolayısıyla
+\begin{equation}\label{eq:ustel}
+  F(D_x,D_y)\,e^{hx+ky}=F(h,k)\,e^{hx+ky}
+\end{equation}
+olur. $F(h,k)\neq0$ ise
+\[
+  u_p=\frac{e^{hx+ky}}{F(h,k)}
+\]
+bir özel çözümdür. Aynı fikir $\cos(hx+ky)$ ve $\sin(hx+ky)$ için,
+$F$ yalnızca ikinci basamaktan terimler içerdiğinde de işe yarar:
+$D_x^2\to-h^2$, $D_xD_y\to-hk$, $D_y^2\to-k^2$ yazılır.
+$F(h,k)=0$ ise (rezonans) Örnek~\ref{orn:katli}'dan sonraki Dikkat kutusunda anlatılan, çarpanları sırayla çözme yolu kullanılır.
+
+\begin{ornek}[Üstel sağ taraf][orn:ustel]
+$u_{xx}+u_{xy}-2u_{yy}=e^{2x+y}$ denkleminin genel çözümünü bulunuz.
+
+\cozum $F(D_x,D_y)=D_x^2+D_xD_y-2D_y^2=(D_x-D_y)(D_x+2D_y)$ olduğundan
+tamamlayıcı çözüm
+\[
+  u_c=f(x+y)+g(2x-y)
+\]
+olur. $F(2,1)=4+2-2=4\neq0$ olduğundan özel çözüm $u_p=e^{2x+y}/4$'tür.
+Genel çözüm
+\[
+  u(x,y)=f(x+y)+g(2x-y)+\frac14\,e^{2x+y}
+\]
+şeklindedir. \cozumbitti
+\end{ornek}
+
+Bu kısa yol, ADD'lerde $P(D)\,e^{kx}=P(k)\,e^{kx}$ özdeşliğinden
+yararlanarak özel çözüm bulma yönteminin iki değişkenli karşılığıdır.
+Örneğin birinci basamaktan $u_x+u_y=e^{x+y}$ denkleminde $F(1,1)=2$
+olduğundan, Bölüm~\ref{bol:birinci}'deki yöntemlere hiç başvurmadan
+$u_p=e^{x+y}/2$ özel çözümü hemen yazılabilir. Sağ taraf birkaç üstel terimin
+toplamıysa, Teorem~\ref{teo:superpozisyon}(b) gereği her terim için ayrı bir
+özel çözüm bulunur ve bunlar toplanır.
+
+Örneğin $u_{xx}-u_{yy}=e^{x+2y}+3e^{2x}$ denkleminde
+$F(D_x,D_y)=D_x^2-D_y^2$ olup $F(1,2)=-3$ ve $F(2,0)=4$'tür. İki terim için
+ayrı ayrı yazılan özel çözümler toplanırsa
+\[
+u_p=-\frac13\,e^{x+2y}+\frac34\,e^{2x}
+\]
+bulunur. Kontrol etmek de kolaydır: $D_x^2-D_y^2$ işlemi $e^{x+2y}$ terimini
+$-3$ ile, $e^{2x}$ terimini ise $4$ ile çarpar; bu çarpanlar paydalarla
+sadeleşir ve sağ taraf aynen elde edilir. $F(h,k)=0$ olduğunda ise kısa yol
+işlemez ve çarpanlar sırayla çözülür. Bu durumda özel çözüm, ADD'lerdeki
+rezonansta olduğu gibi, bir değişkenle çarpılmış üstel terim içerir.
+Örneğin $u_{xx}-u_{yy}=e^{x-y}$ için $F(1,-1)=0$'dır ve önce
+$(D_x-D_y)v=e^{x-y}$, sonra $(D_x+D_y)u=v$ çözülerek
+$u_p=\tfrac12\,x\,e^{x-y}$ elde edilir.
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Her $c_1,c_2$ ve $u_1,u_2$ için $L(c_1u_1+c_2u_2)=c_1Lu_1+c_2Lu_2$
+        ise $L$ \textbf{lineerdir}. Homojen lineer bir denklemin
+        çözümlerinin her lineer kombinasyonu yine bir çözümdür
+        (\textbf{süperpozisyon}).
+  \item Homojen olmayan denklemin genel çözümü, \textbf{tamamlayıcı çözüm}
+        ile bir \textbf{özel çözümün} toplamıdır.
+  \item Sabit katsayılı operatör birinci basamaktan çarpanlara ayrılıyorsa
+        denklem \textbf{indirgenebilirdir}. Her çarpan bir keyfi fonksiyonlu
+        terim verir; $m$ katlı bir çarpan $x^{s-1}$ (ya da $y^{s-1}$)
+        çarpanlı $m$ terim verir.
+  \item Isı denklemi $u_{xx}=u_y$ gibi \textbf{indirgenemez} denklemler bu
+        yöntemle çözülemez.
+  \item Özel çözüm için belirsiz katsayılar, $F(D_x,D_y)e^{hx+ky}=F(h,k)e^{hx+ky}$
+        kısa yolu ya da çarpanları sırayla çözme yolu kullanılır.
+\end{itemize}
+\end{ozet}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma4}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Lineer operatörler ve süperpozisyon}
+
+\begin{alistirma}{1}
+Aşağıdaki operatörlerden hangileri lineerdir?
+\[
+  \text{(a)}\ Lu=u_x+u\,u_y,\qquad \text{(b)}\ Lu=u_{xx}+x\,u_y,\qquad
+  \text{(c)}\ Lu=u_x+1 .
+\]
+\cevap{Yalnız (b). (a)'da $u\,u_y$ terimi, (c)'de sabit terim
+lineerliği bozar: örneğin (c) için $L(2u)\neq2Lu$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$u_1=x^2-y^2$ ve $u_2=xy$ fonksiyonlarının $u_{xx}+u_{yy}=0$ Laplace
+denklemini sağladığını gösteriniz. $3u_1-5u_2$ de bir çözüm müdür?
+\cevap{$u_{1xx}+u_{1yy}=2-2=0$, $u_2$'nin ikinci türevleri sıfırdır. Denklem
+lineer ve homojen olduğundan $3u_1-5u_2$ de bir çözümdür.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_n=e^{-n^2t}\sin nx$ fonksiyonlarının $u_t=u_{xx}$ ısı denklemini
+sağladığını gösteriniz. $t\ge t_0>0$ için
+\[
+  u=\sum_{n=1}^{\infty}\frac{1}{n^2}\,e^{-n^2t}\sin nx
+\]
+serisinin de bir çözüm olduğunu M-testiyle açıklayınız.
+\cevap{$u_{n,t}=-n^2u_n=u_{n,xx}$. Seri ve terim terim türev serileri
+$t\ge t_0$ için sırasıyla $\sum 1/n^2$ ve $\sum e^{-n^2t_0}$ ile
+sınırlanır; ikisi de yakınsak olduğundan seri bir çözümdür.}
+\end{alistirma}
+
+\subsection*{İkinci basamaktan denklemler}
+
+\begin{alistirma}{1}
+$u_{xx}+3u_{xy}+2u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$(D_x+D_y)(D_x+2D_y)u=0$; $u=f(x-y)+g(2x-y)$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$u_{xx}-4u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$(D_x-2D_y)(D_x+2D_y)u=0$; $u=f(2x+y)+g(2x-y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}-u_{xy}-2u_x+2u_y=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$(D_x-D_y)(D_x-2)u=0$; $u=f(x+y)+e^{2x}g(y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}+2u_{xy}+u_{yy}=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$(D_x+D_y)^2u=0$; $u=x\,f(x-y)+g(x-y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}-u_{yy}=e^{x+2y}$ denkleminin genel çözümünü bulunuz.
+\cevap{$F(1,2)=-3$; $u=f(x+y)+g(x-y)-\tfrac13e^{x+2y}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}-u_{yy}=\cos(x+2y)$ denkleminin bir özel çözümünü bulunuz.
+\cevap{$D_x^2\to-1$, $D_y^2\to-4$ ile $F=3$; $u_p=\tfrac13\cos(x+2y)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$u_{xx}-u_{yy}=e^{x+y}$ denkleminde $F(1,1)=0$ olduğunu gözleyiniz.
+Çarpanları sırayla çözerek bir özel çözüm bulunuz.
+\cevap{$(D_x+D_y)v=e^{x+y}$ için $v=\tfrac12e^{x+y}$; $(D_x-D_y)u=v$ için
+$u_p=\tfrac12\,x\,e^{x+y}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$u_{xx}+u_{xy}-2u_{yy}=x+y$ denkleminin genel çözümünü bulunuz.
+\cevap{Tamamlayıcı çözüm $f(x+y)+g(2x-y)$. Özel çözüm
+$u_p=\tfrac12x^2y$ (kontrol: $u_{xx}=y$, $u_{xy}=x$, $u_{yy}=0$).}
+\end{alistirma}
+
+\subsection*{Yüksek basamaktan denklemler}
+
+\begin{alistirma}{1}
+$(D_x-D_y)^3u=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$u=f_1(x+y)+x\,f_2(x+y)+x^2f_3(x+y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(D_x+2)(D_y-1)(D_x-D_y)\,u=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$u=e^{-2x}f_1(y)+e^{y}f_2(x)+f_3(x+y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(D_x^2-D_y^2)^2u=0$ denkleminin genel çözümünü bulunuz.
+\cevap{Operatör, $(D_x-D_y)^2(D_x+D_y)^2$ çarpımı olarak yazılır. Genel çözüm
+$u=f_1(x+y)+xf_2(x+y)+f_3(x-y)+xf_4(x-y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$D_x^2-D_y$ operatörünün indirgenemez olduğunu gösteriniz.
+\cevap{$(a_1D_x+b_1D_y+c_1)(a_2D_x+b_2D_y+c_2)$ açılırsa $D_y^2$
+katsayısından $b_1b_2=0$, $D_xD_y$ katsayısından $a_1b_2+a_2b_1=0$ ve
+$D_x^2$ katsayısından $a_1a_2=1$ çıkar. Buradan $b_1=b_2=0$ bulunur; o
+zaman $D_y$ terimi oluşamaz. Çelişki.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$D_x^2+D_y^2$ operatörünün reel katsayılı birinci basamaktan çarpanlara
+ayrılmadığını, ancak karmaşık katsayılarla
+$(D_x+iD_y)(D_x-iD_y)$ biçiminde yazılabildiğini gösteriniz. Buna göre
+Laplace denkleminin çözümleri için biçimsel olarak ne söylenebilir?
+\cevap{$a_1a_2=1$, $b_1b_2=1$, $a_1b_2+a_2b_1=0$ reel sayılarla
+sağlanamaz. Biçimsel olarak $u=f(x+iy)+g(x-iy)$; örneğin
+$(x+iy)^2$'nin reel ve sanal kısımları $x^2-y^2$ ve $2xy$ birer
+çözümdür.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{``Complementary Functions for the Linear Homogeneous PDE''}
+  {https://www.youtube.com/watch?v=KwRWqQCwnzc}
+  {Sabit katsayılı homojen denklemlerde çarpanlara ayırma ve tamamlayıcı
+   çözüm (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Terminology''
+  (Partial Differential Equations)}
+  {https://tutorial.math.lamar.edu/Classes/DE/PDETerminology.aspx}
+  {Lineer operatör, homojen denklem ve süperpozisyon ilkesi.}
+\webkaynak{IIT Guwahati --- MA542, Ders~32}
+  {https://www.iitg.ac.in/swaroop/MA542-Lec32-handout.pdf}
+  {Lineer operatörler, indirgenebilir ve indirgenemez sabit katsayılı
+   denklemler.}
+\webkaynak{NITK --- ``Linear partial differential equations of high order
+  with constant coefficients''}
+  {https://sam.nitk.ac.in/courses/MA713/Linear partial differential equations of high order with constant coefficients.pdf}
+  {Tamamlayıcı çözüm ve özel çözüm için çözümlü örnekler.}
+\end{kaynaklar}

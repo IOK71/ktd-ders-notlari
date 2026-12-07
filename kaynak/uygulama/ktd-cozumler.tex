@@ -1,0 +1,42 @@
+% =====================================================================
+%  KISMİ TÜREVLİ DENKLEMLER — Çözümlü Alıştırmalar
+%  Derlemek için:  latexmk ktd-cozumler.tex
+%  Ders notlarına yapılan atıfların numaraları ana-etiketler.aux dosyasından
+%  okunur (ana kitap derlenince ana-etiketler.py ile yeniden üretilebilir).
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{ktd-stil}
+\usepackage{uyg-ek}
+
+\newcommand{\kitapbasligi}{Kısmi Türevli Denklemler}
+\newcommand{\kitapaltbasligi}{Çözümlü Alıştırmalar \textbullet\ I. ve II. Dönem}
+\newcommand{\kitapyazari}{Prof.\ Dr.\ İ.\ Onur Kıymaz}
+\newcommand{\kitapkurumu}{Kırşehir Ahi Evran Üniversitesi}
+\newcommand{\kitapbirimi}{Fen Edebiyat Fakültesi, Matematik Bölümü}
+\newcommand{\kitapyili}{2026}
+
+\begin{document}
+
+\frontmatter
+\include{onkisim/kapak}
+\include{onkisim/onsoz}
+\tableofcontents
+\listoffigures
+
+\mainmatter
+\setcounter{chapter}{0}
+\include{bolumler/donem1}
+\include{bolumler/cozum01}   % Temel Kavramlar ve KTD'lerin Oluşumu
+\include{bolumler/cozum02}   % Birinci Basamaktan Lineer ve Yarı Lineer Denklemler
+\include{bolumler/cozum03}   % Birinci Basamaktan Lineer Olmayan Denklemler
+\include{bolumler/cozum04}   % Yüksek Basamaktan Lineer Denklemler
+\include{bolumler/donem2}
+\include{bolumler/cozum05}   % Değişken Katsayılı Denklemler ve Sınıflandırma
+\include{bolumler/cozum06}   % Dalga Denklemi
+\include{bolumler/cozum07}   % Isı Denklemi
+\include{bolumler/cozum08}   % Laplace Denklemi
+
+\backmatter
+\include{arkakisim/kaynakca}
+
+\end{document}

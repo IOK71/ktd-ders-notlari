@@ -1,0 +1,8 @@
+icu_locale "tr"
+headings_flag 1
+heading_prefix "\\dizinharfi{"
+heading_suffix "}\n"
+group_skip "\n"
+delim_0 "\\dotfill "
+delim_1 "\\dotfill "
+delim_2 "\\dotfill "

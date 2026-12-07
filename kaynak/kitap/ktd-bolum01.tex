@@ -1,0 +1,24 @@
+% =====================================================================
+%  KISMİ TÜREVLİ DENKLEMLER — Ders Notları, Bölüm 1: Temel Kavramlar ve KTD'lerin Oluşumu
+%  Tek başına derlenebilen SADE dosya: kapak, önsöz ve içindekiler yoktur;
+%  yalnızca bölüm metni ve o bölümlerin cevap anahtarı basılır.
+%  Derlemek için:  latexmk ktd-bolum01.tex
+%  Diğer bölümlere yapılan atıflar doğru numarayla çıksın diye önce tüm kitap
+%  (ktd.tex) bir kez derlenmiş olmalıdır; numaralar ktd.aux dosyasından okunur.
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{ktd-stil}
+\IfFileExists{ktd.aux}{%
+  \IfFileExists{xr-hyperref.sty}%
+    {\usepackage{xr-hyperref}\externaldocument{ktd}[ktd.pdf]}%
+    {\usepackage{xr}\externaldocument{ktd}}}{}
+
+\begin{document}
+\mainmatter
+\setcounter{chapter}{0}
+\include{bolumler/bolum01}   % Temel Kavramlar ve KTD'lerin Oluşumu
+
+\backmatter
+\include{arkakisim/cevaplar}
+
+\end{document}

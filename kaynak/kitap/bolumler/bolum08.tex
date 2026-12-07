@@ -1,0 +1,754 @@
+% =====================================================================
+%  BÖLÜM 8 — Laplace Denklemi
+%  Kaynak: 8_KTD_Laplace Denklemi.pdf (el yazısı notlar, 18 s.)
+% =====================================================================
+\chapter{Laplace Denklemi}
+\label{bol:laplace}
+
+Önceki iki bölümde zamanla değişen olayları, yani dalgaları ve ısı
+iletimini inceledik. Bu bölümde zamandan bağımsız, dengeye ulaşmış
+durumları anlatan
+\begin{equation}\label{eq:laplace}
+  \Delta u=u_{xx}+u_{yy}=0
+\end{equation}
+\terim{Laplace denklemi}ni ele alıyoruz. Bölüm~\ref{bol:isi}'nin sonunda
+gördüğümüz gibi, iki boyutlu bir levhada ısı denkleminin kararlı durum
+çözümü bu denklemi sağlar. Aynı denklem elektrostatik potansiyeli,
+sıkıştırılamaz ve girdapsız bir akışkanın hız potansiyelini ve gerilmiş bir
+zarın denge biçimini de anlatır. Dalga denklemi hiperbolik, ısı denklemi
+parabolik tipin temsilcisi olduğu gibi, Laplace denklemi de eliptik tipin
+temsilcisidir. Bu bölümde Laplace denklemi için sınır değer problemlerini
+tanımlayacak, dikdörtgen ve daire bölgelerinde Dirichlet problemini
+değişkenlerine ayırma yöntemiyle çözecek ve daire için çözümü kapalı bir
+integral formülüyle, Poisson integral formülüyle ifade edeceğiz.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Harmonik fonksiyonu tanımak ve Laplace operatörünün yer aldığı
+        başlıca denklemleri bilmek,
+  \item Dirichlet, Neumann ve Robin sınır değer problemlerini ayırt etmek,
+  \item Dikdörtgende Dirichlet problemini değişkenlerine ayırma yöntemiyle
+        çözmek,
+  \item Kutupsal koordinatlarda daire için Dirichlet problemini çözmek,
+  \item Poisson integral formülünü türetmek ve ortalama değer özelliğini
+        kullanmak.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden ve bölümlerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Hiperbolik fonksiyonlar.} $\sinh y=\tfrac12(e^y-e^{-y})$,
+        $\cosh y=\tfrac12(e^y+e^{-y})$. $Y''-\mu^2Y=0$ denkleminin genel
+        çözümü $Y=c_1\cosh\mu y+c_2\sinh\mu y$'dir ve $\sinh0=0$'dır.
+  \item \textbf{Kutupsal koordinatlar.} $x=r\cos\theta$, $y=r\sin\theta$
+        dönüşümüyle zincir kuralı uygulanırsa Laplace operatörü
+        \[
+          u_{xx}+u_{yy}=u_{rr}+\frac1r\,u_r+\frac1{r^2}\,u_{\theta\theta}
+        \]
+        biçimini alır.
+  \item \textbf{Euler denklemi.} $r^2R''+rR'-n^2R=0$ denkleminde $R=r^m$
+        denenirse $m=\pm n$ bulunur. $n=0$ için genel çözüm
+        $R=A+B\ln r$'dir.
+  \item \textbf{Fourier serisi.} $2\pi$ periyotlu bir $f$ için
+        \[
+          a_n=\frac1\pi\int_{-\pi}^{\pi}f(\phi)\cos n\phi\,d\phi,\qquad
+          b_n=\frac1\pi\int_{-\pi}^{\pi}f(\phi)\sin n\phi\,d\phi .
+        \]
+  \item \textbf{Geometrik seri.} $|z|<1$ ise
+        $\displaystyle\sum_{n=0}^{\infty}z^n=\frac1{1-z}$ olur.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Harmonik Fonksiyonlar}
+\label{sec:harmonik}
+
+\begin{tanim}[Harmonik fonksiyon][tan:harmonik]
+Bir $D$ bölgesinde ikinci basamaktan sürekli kısmi türevlere sahip olan ve
+$D$'de Laplace denklemini sağlayan bir fonksiyona $D$'de \terim{harmonik
+fonksiyon} denir.
+\end{tanim}
+
+Birkaç örnekle başlayalım. $u=x^2-y^2$ için $u_{xx}=2$ ve $u_{yy}=-2$
+olduğundan $\Delta u=0$'dır. Benzer şekilde $e^x\sin y$, $e^x\cos y$ ve
+$xy$ fonksiyonları tüm düzlemde harmoniktir. $\ln(x^2+y^2)$ fonksiyonu ise
+başlangıç noktası dışında harmoniktir (Alıştırma~\ref{alis:harmonik1}).
+Laplace denklemi lineer ve homojen olduğundan harmonik fonksiyonların
+herhangi bir lineer birleşimi de harmoniktir.
+
+\paragraph{Laplace operatörünün yer aldığı denklemler.}
+Fizikte çok sık karşılaşılan denklemlerin birçoğu Laplace operatörü
+cinsinden yazılır (Tablo~\ref{tab:laplaceailesi}). Bu denklemlerin hepsinde
+$\Delta$ operatörü, bir noktadaki değerin çevresindeki değerlerin
+ortalamasından ne kadar farklı olduğunu ölçer. Laplace denklemi bu farkın
+her yerde sıfır olduğunu, yani fonksiyonun hiçbir yerde ``tümsek'' ya da
+``çukur'' oluşturmadığını söyler. Bu sezgiyi bölümün sonunda ortalama
+değer özelliği olarak kesin biçimde kanıtlayacağız.
+
+\begin{table}[tbp]
+\centering
+\caption[Laplace operatörünü içeren denklemler]{Laplace operatörünü içeren
+başlıca denklemler.}
+\label{tab:laplaceailesi}
+\small
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Denklem & Biçimi \\
+  \midrule
+  Laplace denklemi & $\Delta u=0$ \\
+  Poisson denklemi & $\Delta u=q(x,y)$ \\
+  Helmholtz denklemi & $\Delta u+\lambda u=0$ \quad ($\lambda>0$) \\
+  Zamandan bağımsız Schrödinger denklemi & $\Delta u+\big[\lambda+q(x,y)\big]u=0$ \\
+  İki boyutlu ısı denklemi & $u_t=k\,\Delta u$ \\
+  İki boyutlu dalga denklemi & $u_{tt}=c^2\,\Delta u$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Sınır Değer Problemleri}
+\label{sec:sinirdeger}
+
+Başlangıç değer problemleri genellikle hiperbolik ve parabolik denklemlerle,
+sınır değer problemleri ise eliptik denklemlerle ilgilidir. Laplace denkleminde zaman
+olmadığından başlangıç koşulu yoktur; çözümü bölgenin sınırında verilen
+koşullar belirler. $D$ düzlemde bir bölge, $C$ de onun sınırı olsun
+(Şekil~\ref{fig:bolge8}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.95]
+  \fill[ktdmavi!12] plot[smooth cycle,tension=0.8] coordinates
+    {(0,0) (2.2,-0.6) (4,0.3) (3.8,2.1) (1.8,2.6) (0.2,1.8)};
+  \draw[ktdmavi,thick] plot[smooth cycle,tension=0.8] coordinates
+    {(0,0) (2.2,-0.6) (4,0.3) (3.8,2.1) (1.8,2.6) (0.2,1.8)};
+  \node at (2,1) {$D$:\ \ $\Delta u=0$};
+  \node[ktdmavi] at (4.35,2.45) {$C$};
+  \draw[->,thick,ktdkirmizi] (3.93,1.2) -- (4.85,1.33) node[right] {$\mathbf n$};
+  \fill (3.93,1.2) circle (1.3pt);
+\end{tikzpicture}
+\caption[Sınır değer problemi için bölge]{Laplace denkleminin sağlandığı
+$D$ bölgesi, sınırı $C$ ve dışa doğru birim normal $\mathbf n$.}
+\label{fig:bolge8}
+\end{figure}
+
+\begin{tanim}[Temel sınır değer problemleri][tan:sinirdeger]
+$D$'de harmonik olan ve $C$ üzerinde
+\begin{enumerate}[label=(\Roman*),leftmargin=2em,itemsep=1pt]
+  \item $u=f$ \hfill (\terim{Dirichlet problemi})
+  \item $\dfrac{\partial u}{\partial n}=f$ \hfill (\terim{Neumann problemi})
+  \item $\dfrac{\partial u}{\partial n}+h\,u=g$ \hfill (\terim{Robin problemi})
+\end{enumerate}
+koşulunu sağlayan bir $u$ fonksiyonu bulunuz. Burada $f$, $g$, $h$
+$C$ üzerinde verilmiş fonksiyonlardır ve $\partial u/\partial n$, $u$'nun dış
+normal doğrultusundaki türevidir.
+\end{tanim}
+
+Fiziksel olarak, sıcaklık için Dirichlet problemi levhanın kenarlarındaki
+sıcaklığın bilindiğini, Neumann problemi ise kenarlardan geçen ısı
+akısının bilindiğini anlatır. Robin problemi çevreyle ısı alışverişine
+karşılık gelir.
+
+\begin{notkutusu}[Neumann probleminin bir koşulu]
+Neumann probleminin çözümü varsa tek değildir: bir çözüme herhangi bir sabit
+eklenirse yine çözüm elde edilir. Üstelik çözüm her $f$ için yoktur.
+Diverjans teoreminden
+$\oint_C\frac{\partial u}{\partial n}\,ds=\iint_D\Delta u\,dA=0$ olduğundan
+$\oint_Cf\,ds=0$ olmalıdır (Alıştırma~\ref{alis:neumann8}). Fiziksel
+olarak bu, kararlı durumda levhaya giren toplam ısının çıkan toplam ısıya
+eşit olması demektir.
+\end{notkutusu}
+
+% ---------------------------------------------------------------------
+\section{Dikdörtgen İçin Dirichlet Problemi}
+\label{sec:dikdortgen}
+
+Düzlemin en basit bölgelerinden biri olan
+$R=\{(x,y):\ 0<x<a,\ 0<y<b\}$ dikdörtgeninde
+\begin{equation}\label{eq:dikdortgen}
+  \begin{aligned}
+  &u_{xx}+u_{yy}=0, && (x,y)\in R,\\
+  &u(0,y)=0,\quad u(a,y)=0, && 0\le y\le b,\\
+  &u(x,0)=0,\quad u(x,b)=f(x), && 0\le x\le a
+  \end{aligned}
+\end{equation}
+problemini çözelim. Dört kenardan üçünde $u=0$, üst kenarda ise $u=f$
+verilmiştir (Şekil~\ref{fig:dikdortgen}).
+
+\paragraph{Ayırma.}
+Çözümü $u(x,y)=X(x)\,Y(y)$ biçiminde arayalım. Denklemde yerine koyarsak
+$X''Y+XY''=0$ olur. Bunu $XY$ ile bölüp değişkenleri ayırırsak
+\[
+  \frac{X''}{X}=-\frac{Y''}{Y}=-\lambda
+\]
+bulunur. Buradan $X''+\lambda X=0$ ve $Y''-\lambda Y=0$ denklemleri elde
+edilir. Homojen sınır koşulları $X(0)=X(a)=0$ ve $Y(0)=0$ ifadelerini
+verir.
+
+\paragraph{Özdeğerler.}
+$X$ için yine tanıdık özdeğer problemiyle karşılaşırız:
+\[
+  \lambda_n=\Big(\frac{n\pi}{a}\Big)^2,\qquad X_n(x)=\sin\frac{n\pi x}{a},
+  \qquad n=1,2,\dots
+\]
+Her $\lambda_n$ için $Y''-\lambda_nY=0$ denkleminin $Y(0)=0$ koşulunu
+sağlayan çözümü, bir sabit çarpan dışında
+\[
+  Y_n(y)=\frac12\Big(e^{n\pi y/a}-e^{-n\pi y/a}\Big)=\sinh\frac{n\pi y}{a}
+\]
+olur. Dalga ve ısı denklemlerindeki salınımlı ya da sönen zaman
+çarpanlarının yerini burada hiperbolik sinüs almıştır. Böylece her $n$
+için
+\[
+  u_n(x,y)=\sin\frac{n\pi x}{a}\,\sinh\frac{n\pi y}{a}
+\]
+fonksiyonu Laplace denklemini ve üç homojen sınır koşulunu sağlar. Bu
+fonksiyonlara \terim{dikdörtgensel harmonikler} denir.
+
+\paragraph{Süperpozisyon.}
+Çözümü $u=\sum c_n\,u_n$ biçiminde ararız. $y=b$ yazılırsa
+\[
+  f(x)=\sum_{n=1}^{\infty}\Big(c_n\sinh\frac{n\pi b}{a}\Big)\sin\frac{n\pi x}{a}
+\]
+olur. Parantez içindeki sayılar $f$'nin Fourier sinüs katsayılarıdır. Bunları
+$b_n$ ile gösterirsek $c_n=b_n/\sinh(n\pi b/a)$ bulunur.
+
+\begin{teorem}[Dikdörtgende Dirichlet probleminin çözümü][teo:dikdortgen]
+$f$ sürekli, parçalı türevlenebilir ve $f(0)=f(a)=0$ ise
+\eqref{eq:dikdortgen} probleminin çözümü
+\begin{equation}\label{eq:dikdortgencozum}
+  u(x,y)=\sum_{n=1}^{\infty}b_n\,
+  \frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}\,\sin\frac{n\pi x}{a},
+  \qquad b_n=\frac2a\int_0^af(x)\sin\frac{n\pi x}{a}\,dx
+\end{equation}
+serisidir.
+\end{teorem}
+
+Kesrin payı ile paydası $y=b$'de birbirine eşittir; $y<b$ için ise pay
+paydadan küçüktür. Yüksek $n$ değerleri için bu oran yaklaşık $e^{-n\pi(b-y)/a}$
+gibi davranır; yani üst kenardaki ince ayrıntılar dikdörtgenin içine
+doğru çok hızlı söner. Şekil~\ref{fig:laplaceyuzey}'te bunu Örnek~\ref{orn:sin3}'teki
+çözüm üzerinde görebilirsiniz.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.44\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.82]
+  \fill[ktdmavi!12] (0,0) rectangle (4,3);
+  \draw[->] (-0.3,0) -- (4.6,0) node[below] {$x$};
+  \draw[->] (0,-0.3) -- (0,3.6) node[left] {$y$};
+  \draw[thick] (0,0) rectangle (4,3);
+  \draw[ktdkirmizi,line width=2pt] (0,3) -- (4,3);
+  \node[above,ktdkirmizi] at (2,3) {$u=f(x)$};
+  \node[below] at (2,0) {$u=0$};
+  \node[left] at (0,1.5) {$u=0$};
+  \node[right] at (4,1.5) {$u=0$};
+  \node at (2,1.5) {$\Delta u=0$};
+  \node[below left] at (0,0) {$0$};
+  \node[below] at (4,-0.02) {$a$};
+  \node[left] at (0,3) {$b$};
+\end{tikzpicture}
+\caption[Dikdörtgen için Dirichlet problemi]{Dikdörtgen için Dirichlet
+problemi: yalnız üst kenarda $u\neq0$.}
+\label{fig:dikdortgen}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.52\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7cm,height=5.6cm,view={-30}{28},xmin=0,xmax=3.1416,ymin=0,ymax=3.1416,
+    zmin=-0.05,zmax=1.05,xlabel=$x$,ylabel=$y$,xtick={0,3.1416},xticklabels={$0$,$\pi$},
+    ytick={0,3.1416},yticklabels={$0$,$\pi$},ztick={0,0.5,1},
+    tick label style={font=\scriptsize},label style={font=\footnotesize}]
+  \addplot3[surf,shader=faceted,faceted color=black!35,
+    colormap={ktdharita}{color=(ktdmavi!10) color=(ktdmavi!60) color=(ktdkirmizi)},samples=21,domain=0:3.1416,y domain=0:3.1416]
+    {0.75*sinh(y)/sinh(pi)*sin(deg(x))-0.25*sinh(3*y)/sinh(3*pi)*sin(deg(3*x))};
+\end{axis}
+\end{tikzpicture}
+\caption[Bir dikdörtgensel Dirichlet probleminin çözümü]{Örnek~\ref{orn:sin3}'ün
+çözümü: üst kenardaki $\sin^3x$ değerleri içeriye doğru söner.}
+\label{fig:laplaceyuzey}
+\end{minipage}
+\end{figure}
+
+\begin{ornek}[Üst kenarda $\sin^3x$][orn:sin3]
+Kenar uzunluğu $\pi$ olan $0<x<\pi$, $0<y<\pi$ karesinde $\Delta u=0$
+denklemini aşağıdaki koşullarla çözünüz:
+\[
+  u(0,y)=u(\pi,y)=0,\qquad u(x,0)=0,\qquad u(x,\pi)=\sin^3x .
+\]
+
+\cozum $a=b=\pi$ olduğundan özfonksiyonlar $\sin nx$'tir. Katsayıları
+integral almadan bulmak için trigonometriden
+\[
+  \sin^3x=\frac34\sin x-\frac14\sin3x
+\]
+özdeşliğini kullanırız. Buradan $b_1=\tfrac34$, $b_3=-\tfrac14$ ve diğer
+bütün $b_n$'ler sıfır olur. \eqref{eq:dikdortgencozum}'ten
+\[
+  u(x,y)=\frac34\,\frac{\sinh y}{\sinh\pi}\,\sin x
+  -\frac14\,\frac{\sinh3y}{\sinh3\pi}\,\sin3x
+\]
+bulunur (Şekil~\ref{fig:laplaceyuzey}). \cozumbitti
+\end{ornek}
+
+\paragraph{Dört kenarda da veri varsa.}
+Genel Dirichlet problemi
+\[
+  u(x,0)=f_1(x),\quad u(x,b)=f_2(x),\quad u(0,y)=f_3(y),\quad u(a,y)=f_4(y)
+\]
+biçimindedir. Laplace denklemi lineer olduğundan problem dört parçaya
+ayrılır: $i$. parçada yalnız $f_i$ sıfırdan farklı, diğer üç veri sıfır
+alınır. Her parça yukarıdaki yöntemle çözülür ve elde edilen
+$u_1,u_2,u_3,u_4$ çözümleri toplanır. Örneğin alt kenar için
+$\sinh(n\pi y/a)$ yerine $\sinh\big(n\pi(b-y)/a\big)$, yan kenarlar için
+ise $x$ ile $y$'nin rolleri değiştirilmiş fonksiyonlar kullanılır.
+Teorem~\ref{teo:dikdortgen}'teki $f(0)=f(a)=0$ koşulu burada her parça için
+geçerlidir: çözümün köşelerde de sürekli olması için dört verinin de
+köşelerde sıfır olması istenir.
+
+\begin{ornek}[Alt ve üst kenarda aynı veri][orn:ikikenar]
+Aynı karede $\Delta u=0$ denklemini, yan kenarlarda
+$u(0,y)=u(\pi,y)=0$, alt ve üst kenarlarda ise $u(x,0)=u(x,\pi)=\sin x$
+koşullarıyla çözünüz.
+
+\cozum Üst kenar problemi Örnek~\ref{orn:sin3}'teki gibi
+$\sin x\,\sinh y/\sinh\pi$ çözümünü verir. Alt kenar probleminin çözümü ise
+$y$ yerine $\pi-y$ yazılarak elde edilir. Toplarsak
+\[
+  u(x,y)=\frac{\sinh y+\sinh(\pi-y)}{\sinh\pi}\,\sin x
+\]
+bulunur. Hiperbolik toplam formülü kullanılırsa aynı sonuç
+\[
+  u(x,y)=\frac{\cosh\big(y-\frac\pi2\big)}{\cosh\frac\pi2}\,\sin x
+\]
+biçiminde de yazılabilir. Bu ifade, problemin $y=\pi/2$ doğrusuna göre
+simetrisini açıkça gösterir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Daire İçin Dirichlet Problemi}
+\label{sec:daire}
+
+Şimdi $D=\{x^2+y^2<a^2\}$ dairesinde
+\begin{equation}\label{eq:daire}
+  u_{xx}+u_{yy}=0\ \ \text{($D$ içinde)},\qquad u=f^*(x,y)\ \ \text{($C$ üzerinde)}
+\end{equation}
+problemini çözelim. Sınır bir çember olduğundan kutupsal koordinatlar
+doğaldır. $x=r\cos\theta$, $y=r\sin\theta$ ile problem
+\begin{equation}\label{eq:dairekutupsal}
+  u_{rr}+\frac1r\,u_r+\frac1{r^2}\,u_{\theta\theta}=0\ \ (0<r<a),\qquad
+  u(a,\theta)=f(\theta)
+\end{equation}
+olur. Burada $f(\theta)=f^*(a\cos\theta,\,a\sin\theta)$'dır.
+
+\paragraph{Ayırma.}
+$u=R(r)\,\Theta(\theta)$ yazıp denklemi $R\Theta/r^2$ ile bölersek
+\[
+  \frac{r^2R''+rR'}{R}=-\frac{\Theta''}{\Theta}=\lambda
+\]
+bulunur. Buradan iki ADD elde edilir:
+\[
+  r^2R''+rR'-\lambda R=0,\qquad \Theta''+\lambda\Theta=0 .
+\]
+
+\paragraph{Periyodiklik koşulu.}
+Burada sınır koşulu yoktur ama başka bir zorunluluk vardır: $(r,\theta)$
+ve $(r,\theta+2\pi)$ aynı noktayı gösterir. Bu yüzden çözüm $\theta$'ya göre
+$2\pi$ periyotlu olmalıdır. $\Theta''+\lambda\Theta=0$ denkleminin $2\pi$
+periyotlu çözümleri yalnızca $\lambda=n^2$ ($n=0,1,2,\dots$) için vardır:
+\[
+  \Theta_0=\text{sabit},\qquad \Theta_n(\theta)=C_n\cos n\theta+D_n\sin n\theta .
+\]
+
+\paragraph{Radyal denklem ve sınırlılık.}
+$\lambda=n^2$ için radyal denklem bir Euler denklemidir. Çözümleri
+\[
+  R_0(r)=A_0+B_0\ln r,\qquad R_n(r)=A_nr^n+B_nr^{-n}\quad(n\ge1)
+\]
+olur. $\ln r$ ve $r^{-n}$ fonksiyonları $r\to0$ iken sınırsız büyür. Oysa
+çözümün dairenin merkezinde de sürekli olması gerekir. Bu yüzden $B_n=0$
+($n=0,1,2,\dots$) seçilmelidir. Elde edilen
+\[
+  r^n\cos n\theta,\qquad r^n\sin n\theta
+\]
+fonksiyonlarına \terim{dairesel harmonikler} denir. Bunlar aslında $x$ ve
+$y$ cinsinden polinomlardır: örneğin $r\cos\theta=x$ ve
+$r^2\sin2\theta=2xy$'dir.
+
+\paragraph{Süperpozisyon.}
+Çözümü
+\begin{equation}\label{eq:daireseri}
+  u(r,\theta)=\frac{a_0}2+\sum_{n=1}^{\infty}\Big(\frac ra\Big)^n
+  \big(a_n\cos n\theta+b_n\sin n\theta\big)
+\end{equation}
+biçiminde arayalım; $r^n$ yerine $(r/a)^n$ yazmak katsayıları sadeleştirir.
+$r=a$ yazılırsa
+\[
+  f(\theta)=\frac{a_0}2+\sum_{n=1}^{\infty}\big(a_n\cos n\theta+b_n\sin n\theta\big)
+\]
+olur. Yani $a_n$ ve $b_n$, $f$'nin $[-\pi,\pi]$ aralığındaki Fourier
+katsayılarıdır.
+
+\begin{teorem}[Daire için Dirichlet probleminin çözümü][teo:daire]
+$f$ sürekli, parçalı türevlenebilir ve $2\pi$ periyotlu ise
+\eqref{eq:dairekutupsal} probleminin çözümü \eqref{eq:daireseri} serisidir;
+burada
+\[
+  a_n=\frac1\pi\int_{-\pi}^{\pi}f(\phi)\cos n\phi\,d\phi,\qquad
+  b_n=\frac1\pi\int_{-\pi}^{\pi}f(\phi)\sin n\phi\,d\phi .
+\]
+\end{teorem}
+
+\noindent\textit{Kanıtın ana fikri.} $M=\frac1\pi\int_{-\pi}^{\pi}|f|\,d\phi$
+dersek $|a_n|\le M$ ve $|b_n|\le M$ olur. $r\le r_0<a$ için serinin $n$.
+terimi $2M(r_0/a)^n$ ile sınırlıdır. Bu, yakınsak bir geometrik seridir;
+dolayısıyla seri $r\le r_0$'da düzgün yakınsar. Terim terim türevler de
+$n^2M(r_0/a)^n$ gibi terimli yakınsak serilerle sınırlandığından düzgün
+yakınsar.
+Her terim harmonik olduğundan toplam da harmoniktir. $r=a$'da ise seri
+$f$'nin Fourier serisine dönüşür ve $f$'ye yakınsar. \hfill$\square$
+
+\begin{ornek}[Sınırda $a\cos^2\theta$][orn:daire1]
+$0<r<a$ dairesinde $u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}=0$
+denklemini $u(a,\theta)=a\cos^2\theta$ koşuluyla çözünüz.
+
+\cozum Fourier katsayılarını integral almadan bulmak için
+\[
+  a\cos^2\theta=\frac a2+\frac a2\cos2\theta
+\]
+yazarız. Buradan $a_0/2=a/2$, $a_2=a/2$ ve diğer bütün katsayılar sıfır
+olur. \eqref{eq:daireseri}'dan
+\[
+  u(r,\theta)=\frac a2+\Big(\frac ra\Big)^2\frac a2\cos2\theta
+  =\frac12\Big(a+\frac{r^2}{a}\cos2\theta\Big)\formulbitti
+\]
+\end{ornek}
+
+\begin{ornek}[Kartezyen koordinatlarda sonuç][orn:daire2]
+$x^2+y^2<1$ dairesinde $u_{xx}+u_{yy}=0$ denklemini, sınır çemberi üzerinde
+$u=y^2$ koşuluyla çözünüz.
+
+\cozum $a=1$ ve sınırda $y=\sin\theta$ olduğundan
+\[
+  u(1,\theta)=\sin^2\theta=\frac12-\frac12\cos2\theta
+\]
+olur. O hâlde $u(r,\theta)=\tfrac12\big(1-r^2\cos2\theta\big)$'dır.
+Kartezyen koordinatlara dönmek için
+$r^2\cos2\theta=r^2\cos^2\theta-r^2\sin^2\theta=x^2-y^2$ yazarız. Sonuç
+\[
+  u(x,y)=\frac12\big(1-x^2+y^2\big)\formulbitti
+\]
+\end{ornek}
+
+Sonucu kontrol etmek kolaydır: $u_{xx}=-1$, $u_{yy}=1$ olduğundan
+$\Delta u=0$'dır ve $x^2+y^2=1$ çemberi üzerinde
+$\tfrac12(1-x^2+y^2)=\tfrac12(y^2+y^2)=y^2$ bulunur. Dikkat edilirse
+sınırdaki $y^2$ fonksiyonunun kendisi harmonik değildir; çözüm, sınırda
+$y^2$ ile çakışan \emph{başka} bir fonksiyondur.
+
+% ---------------------------------------------------------------------
+\section{Poisson İntegral Formülü}
+\label{sec:poisson}
+
+Daire için bulduğumuz seri çözümü, Fourier katsayılarının integral
+ifadeleri yerine konarak tek bir integralle yazılabilir. Bu integral,
+harmonik fonksiyonların birçok önemli özelliğini ortaya çıkarır.
+Katsayıları \eqref{eq:daireseri}'da yerine koyup ($\theta$ ile karışmasın
+diye integral değişkenini $\phi$ ile göstererek) toplam ile integralin
+yerini değiştirelim. $\cos n\phi\cos n\theta+\sin n\phi\sin n\theta
+=\cos n(\theta-\phi)$ olduğundan
+\begin{equation}\label{eq:poissonara}
+  u(r,\theta)=\frac1\pi\int_{-\pi}^{\pi}f(\phi)\Big[\frac12
+  +\sum_{n=1}^{\infty}\Big(\frac ra\Big)^n\cos n(\theta-\phi)\Big]d\phi
+\end{equation}
+bulunur. $r<a$ için seri düzgün yakınsadığından bu işlem geçerlidir.
+
+\paragraph{Köşeli parantezin toplamı.}
+$\rho=r/a<1$, $\alpha=\theta-\phi$ ve $z=\rho\,e^{i\alpha}$ diyelim.
+$z^n=\rho^n(\cos n\alpha+i\sin n\alpha)$ olduğundan köşeli parantez,
+\[
+  \frac12+\sum_{n=1}^{\infty}z^n=\frac12+\frac z{1-z}=\frac{1+z}{2(1-z)}
+\]
+ifadesinin reel kısmıdır. Pay ve payda $1-\bar z$ ile çarpılırsa
+\[
+  |1-z|^2=1-2\rho\cos\alpha+\rho^2,\qquad
+  \mathrm{Re}\,\big[(1+z)(1-\bar z)\big]=1-\rho^2
+\]
+bulunur. Buradan
+\[
+  \frac12+\sum_{n=1}^{\infty}\rho^n\cos n\alpha
+  =\frac{1-\rho^2}{2\big(1-2\rho\cos\alpha+\rho^2\big)}
+\]
+bulunur. $\rho=r/a$ yazıp pay ile paydayı $a^2$ ile çarparsak aşağıdaki
+sonuca ulaşırız.
+
+\begin{teorem}[Poisson integral formülü][teo:poisson]
+Teorem~\ref{teo:daire}'nın koşulları altında, daire için Dirichlet
+probleminin çözümü, $0\le r<a$ için
+\begin{equation}\label{eq:poisson}
+  u(r,\theta)=\frac1{2\pi}\int_{-\pi}^{\pi}
+  \frac{a^2-r^2}{a^2-2ar\cos(\theta-\phi)+r^2}\,f(\phi)\,d\phi
+\end{equation}
+formülüyle verilir.
+\end{teorem}
+
+İntegralin içindeki
+\[
+  K(r,\theta-\phi)=\frac1{2\pi}\,\frac{a^2-r^2}{a^2-2ar\cos(\theta-\phi)+r^2}
+\]
+fonksiyonuna \terim{Poisson çekirdeği} denir. $r<a$ iken payda
+\[
+  a^2-2ar\cos(\theta-\phi)+r^2\ge a^2-2ar+r^2=(a-r)^2>0
+\]
+olduğundan çekirdek her zaman pozitiftir. Çekirdek, sınır üzerindeki her $f(\phi)$ değerine, $(r,\theta)$
+noktasına ne kadar yakın olduğuna göre bir ağırlık verir
+(Şekil~\ref{fig:poissoncekirdek}). Nokta sınıra yaklaştıkça ağırlık
+$\phi=\theta$ çevresinde toplanır ve $u$, $f(\theta)$'ya yaklaşır.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=10cm,height=5cm,xmin=-3.1416,xmax=3.1416,ymin=0,ymax=2,
+    xlabel={$\theta-\phi$},xtick={-3.1416,-1.5708,0,1.5708,3.1416},
+    xticklabels={$-\pi$,$-\pi/2$,$0$,$\pi/2$,$\pi$},ytick={0,0.5,1,1.5},
+    legend style={at={(0.99,0.97)},anchor=north east,font=\scriptsize}]
+  \addplot[ktdmavi,line width=1.2pt,domain=-3.1416:3.1416,samples=100]
+    {(1-0.3^2)/(2*pi*(1-2*0.3*cos(deg(x))+0.3^2))};
+  \addplot[ktdturuncu,line width=1.2pt,domain=-3.1416:3.1416,samples=100]
+    {(1-0.6^2)/(2*pi*(1-2*0.6*cos(deg(x))+0.6^2))};
+  \addplot[ktdkirmizi,line width=1.2pt,domain=-3.1416:3.1416,samples=150]
+    {(1-0.8^2)/(2*pi*(1-2*0.8*cos(deg(x))+0.8^2))};
+  \legend{$r/a=0.3$,$r/a=0.6$,$r/a=0.8$}
+\end{axis}
+\end{tikzpicture}
+\caption[Poisson çekirdeği]{Poisson çekirdeği $K$. Nokta sınıra
+yaklaştıkça ($r/a\to1$) ağırlık $\phi=\theta$ çevresinde toplanır.}
+\label{fig:poissoncekirdek}
+\end{figure}
+
+Poisson formülünden iki önemli sonuç hemen çıkar.
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=2pt]
+  \item $f\equiv1$ alınırsa çözüm $u\equiv1$ olur. Buradan
+        \[
+          \frac1{2\pi}\int_{-\pi}^{\pi}
+          \frac{a^2-r^2}{a^2-2ar\cos(\theta-\phi)+r^2}\,d\phi=1
+        \]
+        bulunur: çekirdeğin integrali her zaman $1$'dir.
+  \item $r=0$ yazılırsa çekirdek $1/(2\pi)$'ye eşit olur ve
+        \[
+          u(0,0)=\frac1{2\pi}\int_{-\pi}^{\pi}f(\phi)\,d\phi
+        \]
+        elde edilir.
+\end{enumerate}
+
+\begin{teorem}[Ortalama değer özelliği][teo:ortalama]
+$u$, merkezi başlangıç noktasında ve yarıçapı $a$ olan kapalı dairede sürekli
+ve bu dairenin içinde harmonik olsun. O hâlde $u$'nun merkezdeki değeri,
+$C$ çemberi üzerindeki değerlerinin ortalamasına eşittir:
+\[
+  u(0,0)=\frac1{2\pi a}\oint_Cu\,ds .
+\]
+\end{teorem}
+
+Burada $ds=a\,d\phi$, $a$ yarıçaplı çemberin yay elemanıdır. Bu özellikten
+\terim{maksimum ilkesi} de çıkar: sınırlı ve bağlantılı bir $D$ bölgesinde
+harmonik, $D\cup C$'de sürekli ve sabit olmayan bir fonksiyon en büyük ve en
+küçük değerini $D$'nin içinde alamaz, yalnızca sınırında alır. Çünkü içteki
+bir $P$ noktasında en büyük değer $M$ alınsaydı, $P$ merkezli küçük
+çemberler üzerinde $u\le M$ olur ve ortalama $M$'ye eşit olduğundan $u$ bu
+çemberler üzerinde $M$'ye eşit olmak zorunda kalırdı; bölge bağlantılı
+olduğundan bu, $u$'nun sabit olmasını gerektirirdi. Maksimum ilkesi Dirichlet probleminin tekliğini de verir:
+iki çözümün farkı sınırda sıfırdır, dolayısıyla en büyük ve en küçük değeri
+sıfırdır ve bu fark her yerde sıfır olmak zorundadır.
+
+\begin{ornek}[Ortalama değer özelliğiyle merkezdeki değer][orn:ortalama]
+Birim dairede harmonik olan ve sınırda $u(1,\theta)=\theta^2$
+($-\pi<\theta\le\pi$) değerini alan fonksiyonun merkezdeki değerini, seriyi
+hesaplamadan bulunuz.
+
+\cozum Ortalama değer özelliğinden
+\[
+  u(0,0)=\frac1{2\pi}\int_{-\pi}^{\pi}\phi^2\,d\phi
+  =\frac1{2\pi}\cdot\frac{2\pi^3}{3}=\frac{\pi^2}3\formulbitti
+\]
+\end{ornek}
+
+Aynı değeri seri çözümünden bulmak isteseydik önce $\theta^2$'nin Fourier
+katsayılarını hesaplamamız gerekirdi; sonra da $r=0$ yazınca serinin sabit
+terim dışındaki bütün terimlerinin sıfır olduğunu görürdük. Ortalama değer
+özelliği bu uzun yolu tek bir integrale indirger. Ayrıca sonuç maksimum
+ilkesiyle de uyumludur: $\pi^2/3$ sayısı, sınırdaki değerlerin en küçüğü
+olan $0$ ile en büyüğü olan $\pi^2$ arasındadır.
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet8}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Laplace denklemini sağlayan fonksiyonlar harmoniktir; denge
+        durumlarını anlatır ve eliptik tipin temsilcisidir.
+  \item Laplace denklemi için başlangıç koşulu yoktur; Dirichlet ($u$),
+        Neumann ($\partial u/\partial n$) ya da Robin koşulları sınırda
+        verilir.
+  \item Dikdörtgende çözüm, $\sin(n\pi x/a)\sinh(n\pi y/a)$
+        dikdörtgensel harmoniklerinin serisidir. Dört kenarda veri varsa
+        problem süperpozisyonla çözülür.
+  \item Dairede periyodiklik $\lambda=n^2$'yi, merkezde sınırlılık
+        $r^n$ terimlerini seçtirir; çözüm $(r/a)^n$ ağırlıklı Fourier
+        serisidir.
+  \item Seri, Poisson integral formülü olarak kapalı biçimde yazılabilir.
+        Buradan ortalama değer özelliği ve maksimum ilkesi çıkar.
+\end{itemize}
+\end{ozet}
+
+Üç temel denklemi böylece tamamlamış olduk. Tablo~\ref{tab:ucdenklem}, bu
+üç denklemin değişkenlerine ayırma yöntemiyle çözümlerinde ortaya çıkan
+yapıyı özetliyor. Her üçünde de $x$ yönündeki özfonksiyonlar aynıdır; fark
+ikinci değişkene bağlı çarpandadır ve bu çarpan, denklemin tipini yansıtır.
+
+\begin{table}[tbp]
+\centering
+\caption[Üç temel denklemin karşılaştırılması]{Uçları ya da yan kenarları
+sıfır tutulan $[0,L]$ aralığında üç temel denklemin ayrılmış çözümleri.}
+\label{tab:ucdenklem}
+\small
+\begin{tabular}{@{}llll@{}}
+  \toprule
+  Denklem & Tip & $x$ çarpanı & İkinci değişkene bağlı çarpan \\
+  \midrule
+  $u_{tt}=c^2u_{xx}$ & Hiperbolik & $\sin\frac{n\pi x}L$ & $\cos\frac{n\pi ct}L$, $\sin\frac{n\pi ct}L$ (salınım) \\[3pt]
+  $u_t=k\,u_{xx}$ & Parabolik & $\sin\frac{n\pi x}L$ & $e^{-k(n\pi/L)^2t}$ (sönüm) \\[3pt]
+  $u_{xx}+u_{yy}=0$ & Eliptik & $\sin\frac{n\pi x}L$ & $\sinh\frac{n\pi y}L$, $\cosh\frac{n\pi y}L$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma8}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Harmonik fonksiyonlar ve sınır değer problemleri}
+
+\begin{alistirma}{1}\label{alis:harmonik1}
+$x^2-y^2$, $e^x\cos y$ ve (başlangıç noktası dışında) $\ln(x^2+y^2)$
+fonksiyonlarının harmonik olduğunu gösteriniz.
+\cevap{Doğrudan türev alınır. Üçüncüsü için $r^2=x^2+y^2$ olmak üzere
+$u_{xx}=2(y^2-x^2)/r^4$ ve $u_{yy}=-u_{xx}$ bulunur.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$u=x^3+\alpha\,xy^2$ fonksiyonunun harmonik olması için $\alpha$ ne
+olmalıdır?
+\cevap{$6x+2\alpha x=0$, yani $\alpha=-3$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Hatırlatmadaki kutupsal Laplace operatörünü kullanarak $r^n\cos n\theta$ ve
+$r^n\sin n\theta$ fonksiyonlarının harmonik olduğunu gösteriniz.
+\cevap{$u=r^n\cos n\theta$ için üç terim sırasıyla $n(n-1)$, $n$ ve
+$-n^2$ katsayılarıyla $r^{n-2}\cos n\theta$ verir; toplamları sıfırdır.}
+\end{alistirma}
+
+\begin{alistirma}{3}\label{alis:neumann8}
+Diverjans teoremini kullanarak, Neumann probleminin bir çözümü varsa
+$\oint_Cf\,ds=0$ olması gerektiğini gösteriniz. Çözüm varsa neden tek
+olamaz?
+\cevap{$\oint_C\partial u/\partial n\,ds=\iint_D\Delta u\,dA=0$. $u$ çözümse
+her $c$ sabiti için $u+c$ de çözümdür.}
+\end{alistirma}
+
+\subsection*{Dikdörtgen}
+
+\begin{alistirma}{1}
+$0<x<\pi$, $0<y<1$ dikdörtgeninde $\Delta u=0$ denklemini, üst kenarda
+$u(x,1)=\sin2x$ ve diğer üç kenarda $u=0$ koşuluyla çözünüz.
+\cevap{$u=\sin2x\,\sinh2y/\sinh2$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Kenar uzunluğu $\pi$ olan karede $\Delta u=0$ denklemini, üst kenarda
+$u(x,\pi)=x(\pi-x)$ ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\cevap{$n=2m-1$ olmak üzere
+$u=\tfrac8\pi\sum_{m\ge1}\sinh(ny)\sin(nx)/\big(n^3\sinh n\pi\big)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<a$, $0<y<b$ dikdörtgeninde $\Delta u=0$ denklemini, sağ kenarda
+$u(a,y)=\sin(\pi y/b)$ ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\cevap{$x$ ile $y$'nin rolleri değişir:
+$u=\sin(\pi y/b)\,\sinh(\pi x/b)/\sinh(\pi a/b)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<\pi$, $0<y<\pi$ karesinde $\Delta u=0$ denklemini, $u(x,0)=\sin x$
+ve diğer kenarlarda $u=0$ koşuluyla çözünüz.
+\cevap{$u=\sin x\,\sinh(\pi-y)/\sinh\pi$.}
+\end{alistirma}
+
+\subsection*{Daire ve Poisson formülü}
+
+\begin{alistirma}{1}
+Birim dairede $u(1,\theta)=\cos\theta$ sınır koşuluyla Dirichlet problemini
+çözüp sonucu $x$, $y$ cinsinden yazınız.
+\cevap{$u=r\cos\theta=x$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Birim dairede $u(1,\theta)=3+\sin2\theta$ için çözümü bulunuz.
+\cevap{$u=3+r^2\sin2\theta=3+2xy$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$r<2$ dairesinde $u(2,\theta)=\sin^3\theta$ sınır koşuluyla Dirichlet
+problemini çözünüz. (İpucu: $\sin3\theta=3\sin\theta-4\sin^3\theta$
+özdeşliğinden $\sin^3\theta$'yı $\sin\theta$ ve $\sin3\theta$ cinsinden
+yazınız.)
+\cevap{$\sin^3\theta=\tfrac34\sin\theta-\tfrac14\sin3\theta$;
+$u=\tfrac38r\sin\theta-\tfrac1{32}r^3\sin3\theta$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Birim dairede sınırda $u=x^2$ olan harmonik fonksiyonu bulunuz.
+(İpucu: Sınırda $x^2=\cos^2\theta=\tfrac12+\tfrac12\cos2\theta$ olur.
+Sonucu Kartezyen koordinatlara çevirirken $r^2\cos2\theta=x^2-y^2$
+eşitliğini kullanınız.)
+\cevap{$u=\tfrac12(1+x^2-y^2)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Birim dairede harmonik olan ve sınırda $1+\cos\theta+\sin^2\theta$
+değerini alan fonksiyonun merkezdeki değerini, çözümü bulmadan
+hesaplayınız.
+\cevap{Ortalama değer özelliğinden $u(0,0)=1+0+\tfrac12=\tfrac32$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Poisson çekirdeği $r<a$ için pozitiftir ve integrali $1$'dir. Bu iki
+özellikten yararlanarak daire için Dirichlet probleminin çözümünün her
+noktada $\min f\le u(r,\theta)\le\max f$ eşitsizliğini sağladığını
+gösteriniz.
+\cevap{$u-\min f=\int K\,(f-\min f)\,d\phi\ge0$ ve benzer şekilde
+$\max f-u\ge0$; çünkü $K>0$ ve $\int K\,d\phi=1$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{G.~Strang (MIT OCW) --- ``Laplace Equation''}
+  {https://www.youtube.com/watch?v=-D4GDdxJrpg}
+  {Laplace denklemi, harmonik fonksiyonlar ve $r^n\cos n\theta$ çözümleri
+   (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Laplace's
+  Equation''}
+  {https://tutorial.math.lamar.edu/Classes/DE/LaplacesEqn.aspx}
+  {Dikdörtgen ve daire için değişkenlerine ayırma, çözülmüş örnekler.}
+\webkaynak{R.~Herman --- \emph{Introduction to PDEs}, ``Laplace's Equation
+  in 2D''}
+  {https://math.libretexts.org/Bookshelves/Differential_Equations/Introduction_to_Partial_Differential_Equations_(Herman)/06:_Problems_in_Higher_Dimensions/6.03:_Laplaces_Equation_in_2D}
+  {Dikdörtgen, daire ve Poisson integral formülü.}
+\end{kaynaklar}

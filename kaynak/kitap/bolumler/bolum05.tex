@@ -1,0 +1,1000 @@
+% =====================================================================
+%  BÖLÜM 5 — Değişken Katsayılı Denklemler ve Sınıflandırma
+%  Kaynak: 5_KTD_Değişken Katsayılı.pdf (el yazısı notlar, 39 s.)
+% =====================================================================
+\chapter{Değişken Katsayılı Denklemler ve Sınıflandırma}
+\label{bol:degisken}
+
+Bölüm~\ref{bol:yuksek}'te sabit katsayılı denklemleri birinci basamaktan
+çarpanlara ayırarak çözdük. Katsayılar $x$ ve $y$'ye bağlı olduğunda bu yol
+genellikle kapanır. Bu bölümde ikinci basamaktan, iki bağımsız değişkenli
+\begin{equation}\label{eq:genel5}
+  A\,u_{xx}+B\,u_{xy}+C\,u_{yy}+D\,u_x+E\,u_y+F\,u=G(x,y)
+\end{equation}
+lineer denklemini inceliyoruz. Burada $A,\dots,F$ katsayıları $x$ ve $y$'nin
+fonksiyonlarıdır ve $A$, $B$, $C$ aynı anda sıfır değildir. Bölümün ilk
+yarısında genel çözümün doğrudan bulunabildiği özel durumları göreceğiz.
+İkinci yarısında ise çok daha genel bir soruya geçeceğiz: denklemin
+\emph{tipi} nedir ve uygun değişkenlerle en basit hangi biçime
+getirilebilir? Bu soru, II.~Dönem'in geri kalanında inceleyeceğimiz dalga,
+ısı ve Laplace denklemlerinin neden bu kadar önemli olduğunu da açıklar.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Yalnızca tek bir değişkene göre türev içeren denklemleri integralleme
+        ya da ADD yöntemleriyle çözmek,
+  \item Euler--Poisson--Darboux ve Euler tipi denklemleri uygun dönüşümlerle
+        çözmek,
+  \item Bir denklemi diskriminantına göre hiperbolik, parabolik ya da eliptik
+        olarak sınıflandırmak,
+  \item Karakteristik koordinatlar yardımıyla denklemi kanonik forma
+        dönüştürmek ve mümkünse genel çözümünü bulmak,
+  \item Kanonik formdaki birinci basamaktan türevleri uygun bir üstel
+        dönüşümle yok etmek.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden ve bölümlerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Konikler.} $ax^2+bxy+cy^2+dx+ey+f=0$ eğrisi, $b^2-4ac$
+        sayısının pozitif, sıfır ya da negatif olmasına göre bir hiperbol,
+        parabol ya da elips (veya bunların bozulmuş bir hâli) belirtir.
+  \item \textbf{İkinci basamaktan zincir kuralı.} $\xi=\xi(x,y)$,
+        $\eta=\eta(x,y)$ ise
+        \[
+          u_x=u_\xi\,\xi_x+u_\eta\,\eta_x,\qquad
+          u_{xx}=u_{\xi\xi}\,\xi_x^2+2u_{\xi\eta}\,\xi_x\eta_x
+          +u_{\eta\eta}\,\eta_x^2+u_\xi\,\xi_{xx}+u_\eta\,\eta_{xx}
+        \]
+        olur; $u_{xy}$ ve $u_{yy}$ benzer biçimde hesaplanır.
+  \item \textbf{Sabit katsayılı ikinci basamaktan ADD.}
+        $y''+py'+qy=0$ denkleminin çözümleri $m^2+pm+q=0$ karakteristik
+        denkleminin köklerinden kurulur. Katsayılar bir parametreye bağlı
+        olsa da yöntem aynıdır.
+  \item \textbf{Bölüm~\ref{bol:birinci} ve Bölüm~\ref{bol:yuksek}'ten.}
+        Birinci basamaktan lineer denklemlerin karakteristik yöntemi ve sabit
+        katsayılı operatörlerin çarpanlara ayrılması.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Doğrudan Çözülebilen Özel Tipler}
+\label{sec:ozeltip5}
+
+Somut bir örnekle başlayalım. Adi diferansiyel denklemlerde $y''=0$
+denkleminin çözümü $y=c_1x+c_2$ biçimindedir. Bunun KTD'deki karşılığı $u_{xx}=0$ denklemidir. $x$'e göre bir
+kez integral alırsak $u_x=f(y)$ buluruz; ``integral sabiti'' $x$'e bağlı
+olmadığı sürece $y$'nin herhangi bir fonksiyonu olabilir. Bir kez daha
+integral alırsak
+\[
+  u(x,y)=x\,f(y)+g(y)
+\]
+elde ederiz. ADD'deki iki sabit, KTD'de iki keyfi fonksiyona dönüşmüştür.
+\eqref{eq:genel5}'deki katsayıların bazıları sıfır olduğunda aynı fikirle,
+yani integralleme ya da bir ADD'ye indirgeme yoluyla genel çözümü bulabiliriz.
+Bu kısımda $p=u_x$, $q=u_y$, $r=u_{xx}$, $s=u_{xy}$, $t=u_{yy}$ Monge
+gösterimini de kullanacağız.
+
+\paragraph{I. Tek bir ikinci türev.} $A\,u_{xx}=G$, $B\,u_{xy}=G$ ya da
+$C\,u_{yy}=G$ denklemlerinde katsayıya bölüp ilgili değişkenlere göre iki
+kez integral almak yeterlidir. Bu sırada diğer değişken bir parametre gibi
+davranır.
+
+\begin{ornek}[İki kez integralleme][orn:ikikez]
+$r=6xy^2-2y$ denkleminin genel çözümünü bulunuz.
+
+\cozum Denklem $u_{xx}=6xy^2-2y$ şeklindedir. $x$'e göre iki kez integral
+alırsak
+\[
+  u_x=3x^2y^2-2xy+f(y),\qquad u(x,y)=x^3y^2-x^2y+x\,f(y)+g(y)
+\]
+bulunur; $f$ ve $g$ keyfi fonksiyonlardır. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Karma türev][orn:karma]
+$y>0$ bölgesinde $y\,u_{xy}-x+ay=0$ denkleminin ($a$ sabit) genel
+çözümünü bulunuz.
+
+\cozum Denklem $u_{xy}=x/y-a$ biçiminde yazılır. Önce $y$'ye, sonra $x$'e göre
+integral alalım:
+\[
+  u_x=x\ln y-ay+f(x),\qquad
+  u(x,y)=\frac{x^2}{2}\ln y-axy+f_1(x)+g(y) .
+\]
+Burada $f_1=\int f\,dx$ de keyfi bir fonksiyondur. \cozumbitti
+\end{ornek}
+
+\paragraph{II. Bir ikinci ve bir birinci türev.} $A\,u_{xx}+D\,u_x=G$
+denkleminde $v=u_x$ dönüşümü yapılırsa $A\,v_x+D\,v=G$ olur. Bu, $y$'nin
+parametre olduğu birinci basamaktan lineer bir ADD'dir. $v$ bulunduktan
+sonra $x$'e göre integral alınarak $u$ elde edilir. $B\,u_{xy}+D\,u_x=G$,
+$B\,u_{xy}+E\,u_y=G$ ve $C\,u_{yy}+E\,u_y=G$ denklemleri de aynı yolla
+çözülür.
+
+\begin{ornek}[$u_y=v$ dönüşümü][orn:uyv]
+$x\neq0$ bölgesinde $x\,u_{xy}+u_y=4e^{2x-y}$ denkleminin genel çözümünü
+bulunuz.
+
+\cozum $u_y=v$ dersek $u_{xy}=v_x$ olur ve denklem
+\[
+  x\,v_x+v=4e^{2x-y}\quad\text{yani}\quad \pd{}{x}(xv)=4e^{2x}e^{-y}
+\]
+biçimini alır. $x$'e göre integral alırsak $xv=2e^{2x-y}+f(y)$, yani
+\[
+  v=\frac2x\,e^{2x-y}+\frac1x\,f(y)
+\]
+bulunur. $v=u_y$ olduğundan $y$'ye göre integral alarak genel çözüm
+\[
+  u(x,y)=-\frac2x\,e^{2x-y}+\frac1x\,f_1(y)+g(x)
+\]
+olarak elde edilir. \cozumbitti
+\end{ornek}
+
+\paragraph{III. Birinci basamaktan bir KTD'ye indirgeme.}
+$A\,u_{xx}+B\,u_{xy}+D\,u_x=G$ denkleminde $v=u_x$ dönüşümü
+\[
+  A\,v_x+B\,v_y+D\,v=G
+\]
+denklemini verir. Bu, Bölüm~\ref{bol:birinci}'deki yöntemlerle çözülen
+birinci basamaktan lineer bir KTD'dir. $B\,u_{xy}+C\,u_{yy}+E\,u_y=G$
+denkleminde ise $v=u_y$ alınır.
+
+\begin{ornek}[Lagrange yöntemine indirgeme][orn:lagrange5]
+$x\,r-y\,s+p=y^2$ denkleminin genel çözümünü bulunuz.
+
+\cozum Denklem $x\,u_{xx}-y\,u_{xy}+u_x=y^2$ şeklindedir. $p=u_x$ ile
+\[
+  x\,p_x-y\,p_y=y^2-p
+\]
+olur. Lagrange yardımcı sistemi
+\[
+  \frac{dx}{x}=\frac{dy}{-y}=\frac{dp}{y^2-p}
+\]
+şeklindedir. İlk iki orandan $xy=c_1$ bulunur. İkinci ve üçüncü orandan
+\[
+  y\,dp-p\,dy+y^2\,dy=0\quad\Longrightarrow\quad
+  d\Big(\frac py+y\Big)=0\quad\Longrightarrow\quad \frac py+y=c_2
+\]
+elde edilir. Böylece $p/y+y=f(xy)$, yani $p=-y^2+y\,f(xy)$ olur. $x$'e göre
+integral alınırsa
+\[
+  u(x,y)=-xy^2+f_1(xy)+g(y)
+\]
+bulunur. Burada $\int y\,f(xy)\,dx=\int f(w)\,dw=f_1(xy)$ kullanılmıştır.
+\cozumbitti
+\end{ornek}
+
+\paragraph{IV. Yalnızca tek değişkene göre türevler.} $A\,u_{xx}+D\,u_x+F\,u=G$
+denkleminde yalnızca $x$'e göre türevler vardır. $y$ bir parametre gibi
+düşünülerek denklem ikinci basamaktan bir ADD gibi çözülür. Benzer şekilde
+$C\,u_{yy}+E\,u_y+F\,u=G$ denklemi de çözülür. Değişken katsayılı ikinci
+basamaktan ADD'leri her zaman çözemediğimiz için bu tipteki her denklemin
+genel çözümü bulunamayabilir; ancak katsayılar $x$'e bağlı değilse yöntem
+her zaman işler.
+
+\begin{ornek}[Parametreli ADD][orn:parametreliADD]
+$y>2$ bölgesinde $u_{xx}-3y\,u_x+2y^2u=2(y-2)\,e^{2x-y}$ denkleminin
+genel çözümünü bulunuz.
+
+\cozum Denklemde yalnızca $x$'e göre türevler vardır. Homojen kısmın
+karakteristik denklemi
+\[
+  m^2-3ym+2y^2=0\quad\Longrightarrow\quad m_1=y,\quad m_2=2y
+\]
+olduğundan homojen çözüm $u_h=f_1(y)\,e^{yx}+f_2(y)\,e^{2yx}$'tir. Özel
+çözümü $u_p=A(y)\,e^{2x-y}$ biçiminde arayalım. $(u_p)_x=2u_p$ ve
+$(u_p)_{xx}=4u_p$ olduğundan denklem
+\[
+  A\,(4-6y+2y^2)=2(y-2)\quad\Longrightarrow\quad A(y-1)(y-2)=y-2
+\]
+verir. $y>2$ olduğundan iki yan $y-2$ ile bölünebilir; yani $A=1/(y-1)$.
+Genel çözüm
+\[
+  u(x,y)=f_1(y)\,e^{xy}+f_2(y)\,e^{2xy}+\frac{1}{y-1}\,e^{2x-y}
+\]
+olarak bulunur. Aynı sonuca Bölüm~\ref{bol:yuksek}'teki operatör
+yaklaşımıyla da varılabilir: $y$ sabit tutulursa operatör
+$(D_x-y)(D_x-2y)$ olur ve $e^{2x}$ için $D_x$ yerine $2$ yazılır.
+
+Bölgenin neden $y>2$ seçildiğine de bakalım. $y=1$ ya da $y=2$ iken
+karakteristik köklerden biri $2$'ye eşit olur ve sağ taraftaki $e^{2x}$
+çarpanı homojen çözümlerden biriyle çakışır. ADD'lerden bildiğimiz gibi bu
+durumda özel çözüm başka bir biçimde aranmalıdır; nitekim $y=1$ için bulduğumuz
+formül tanımsızdır. Seçtiğimiz bölgede böyle bir çakışma yoktur.
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Euler--Poisson--Darboux Denklemi}
+\label{sec:epd}
+
+\begin{equation}\label{eq:epd}
+  (x-y)\,u_{xy}-u_x+u_y=0
+\end{equation}
+değişken katsayılı lineer denklemine \terim{Euler--Poisson--Darboux
+denklemi} denir. Bu denklemde
+\[
+  w=(x-y)\,u,\qquad\text{yani}\qquad u=\frac{w}{x-y}
+\]
+dönüşümü yapısı çok basitleştirir. Türevler
+\[
+  u_x=\frac{w_x}{x-y}-\frac{w}{(x-y)^2},\qquad
+  u_y=\frac{w_y}{x-y}+\frac{w}{(x-y)^2},
+\]
+\[
+  u_{xy}=\frac{w_{xy}}{x-y}+\frac{w_x-w_y}{(x-y)^2}-\frac{2w}{(x-y)^3}
+\]
+olup bunlar \eqref{eq:epd}'de yerine konursa birinci basamaktan türevler ve
+$w$ terimleri birbirini götürür; geriye yalnızca
+\[
+  w_{xy}=0
+\]
+kalır. Bu son denklem iki kez integrallenerek $w=f(x)+g(y)$ bulunur.
+Böylece Euler--Poisson--Darboux denkleminin genel çözümü
+\begin{equation}\label{eq:epdcozum}
+  u(x,y)=\frac{f(x)+g(y)}{x-y}
+\end{equation}
+şeklindedir.
+
+\begin{ornek}[Genelleştirilmiş EPD denklemi][orn:epdgenel]
+$a^2+b^2\neq0$ olmak üzere $(ax-by)\,u_{xy}-\alpha\,u_x+\beta\,u_y=0$
+denkleminin genel çözümünün aynı yolla bulunabilmesi için $\alpha$ ve
+$\beta$ sabitleri ne olmalıdır?
+
+\cozum $w=(ax-by)\,u$ dönüşümünü yapalım. Türevler hesaplanıp denklemde
+yerine konursa
+\[
+  w_{xy}+\frac{(b-\alpha)\,w_x+(\beta-a)\,w_y}{ax-by}
+  +\frac{(a\alpha-2ab+b\beta)\,w}{(ax-by)^2}=0
+\]
+bulunur. Denklemin $w_{xy}=0$ biçimine inmesi için
+\[
+  b-\alpha=0,\qquad \beta-a=0,\qquad a\alpha-2ab+b\beta=0
+\]
+olmalıdır. İlk iki koşul $\alpha=b$ ve $\beta=a$ seçimini verir; bu seçim
+üçüncü koşulu da kendiliğinden sağlar. O hâlde $a=b=1$ özel hâli
+\eqref{eq:epd} olan
+\[
+  (ax-by)\,u_{xy}-b\,u_x+a\,u_y=0
+\]
+denkleminin genel çözümü şudur:
+\[
+  u(x,y)=\frac{f(x)+g(y)}{ax-by}.\formulbitti
+\]
+\end{ornek}
+
+Bu iki örneğin ortak dersi şudur: bağımlı değişkeni uygun bir çarpanla
+değiştirmek, karmaşık görünen bir denklemi doğrudan integrallenebilen bir
+denkleme çevirebilir. Aynı fikre Kısım~\ref{sec:basitlestirme}'de, birinci
+basamaktan türevleri yok ederken yeniden döneceğiz.
+
+% ---------------------------------------------------------------------
+\section{Euler Tipi Denklemler}
+\label{sec:euler}
+
+Katsayıları değişken olduğu hâlde bir dönüşümle sabit katsayılı hâle
+getirilebilen önemli bir sınıf, \terim[Euler tipi denklem]{Euler tipi denklemler}dir:
+\begin{equation}\label{eq:eulertip}
+  \sum_{j,k}c_{jk}\,x^jy^k\,D_x^jD_y^k\,u=G(x,y) .
+\end{equation}
+Burada $c_{jk}$ sabitlerdir; her terimde $x$'in kuvveti $x$'e göre türevin
+basamağına, $y$'nin kuvveti $y$'ye göre türevin basamağına eşittir. Örneğin
+ikinci basamaktan bir Euler denklemi
+\[
+  c_{20}x^2u_{xx}+c_{11}xy\,u_{xy}+c_{02}y^2u_{yy}+c_{10}x\,u_x+c_{01}y\,u_y
+  +c_{00}u=G(x,y)
+\]
+şeklindedir. $x>0$, $y>0$ bölgesinde çalıştığımızı varsayalım ve
+ADD'lerdeki Euler denkleminde olduğu gibi
+\begin{equation}\label{eq:eulerdonusum}
+  x=e^{\xi},\qquad y=e^{\eta}
+\end{equation}
+dönüşümünü yapalım. $D_\xi=\partial/\partial\xi$, $D_\eta=\partial/\partial\eta$
+olmak üzere zincir kuralı
+\[
+  x\,D_x=D_\xi,\qquad y\,D_y=D_\eta
+\]
+verir. İkinci türevler için de
+\[
+  x^2D_x^2=D_\xi(D_\xi-1),\qquad xy\,D_xD_y=D_\xi D_\eta,\qquad
+  y^2D_y^2=D_\eta(D_\eta-1)
+\]
+bulunur. Tümevarımla genel kural
+\begin{equation}\label{eq:eulergenel}
+  x^jy^k\,D_x^jD_y^k
+  =D_\xi(D_\xi-1)\cdots(D_\xi-j+1)\;D_\eta(D_\eta-1)\cdots(D_\eta-k+1)
+\end{equation}
+olur. Böylece \eqref{eq:eulertip} denklemi $\xi,\eta$ değişkenlerinde sabit
+katsayılı bir denkleme, sağ taraf da $G(e^\xi,e^\eta)$ fonksiyonuna dönüşür.
+Bölüm~\ref{bol:yuksek}'teki yöntemlerle çözüldükten sonra $\xi=\ln x$,
+$\eta=\ln y$ yazılır.
+
+\begin{ornek}[Euler tipi denklem][orn:euler]
+$x,y>0$ bölgesinde
+$x^2u_{xx}-3xy\,u_{xy}+2y^2u_{yy}+x\,u_x+2y\,u_y=6xy^2$ denkleminin genel
+çözümünü bulunuz.
+
+\cozum \eqref{eq:eulerdonusum} dönüşümüyle sol taraf
+\[
+  \big[D_\xi(D_\xi-1)-3D_\xi D_\eta+2D_\eta(D_\eta-1)+D_\xi+2D_\eta\big]u
+  =(D_\xi^2-3D_\xi D_\eta+2D_\eta^2)\,u
+\]
+olur. Sağ taraf $6xy^2=6e^{\xi+2\eta}$'dır. Operatör
+\[
+  D_\xi^2-3D_\xi D_\eta+2D_\eta^2=(D_\xi-D_\eta)(D_\xi-2D_\eta)
+\]
+biçiminde çarpanlarına ayrılır. Bu yüzden tamamlayıcı çözüm
+\[
+  u_h=f(\xi+\eta)+g(2\xi+\eta)
+\]
+olur. Özel çözüm için üstel sağ taraf kısa yolunu kullanırız: $D_\xi\to1$ ve
+$D_\eta\to2$ yazılınca operatör $1-6+8=3$ değerini alır. O hâlde
+\[
+  u_p=\tfrac63\,e^{\xi+2\eta}=2e^{\xi+2\eta}
+\]
+özel çözümdür.
+Eski değişkenlere dönersek $\xi+\eta=\ln(xy)$ ve $2\xi+\eta=\ln(x^2y)$
+olduğundan
+\[
+  u(x,y)=F(xy)+G(x^2y)+2xy^2
+\]
+bulunur; burada $F=f\circ\ln$ ve $G=g\circ\ln$ yeni keyfi fonksiyonlardır.
+\cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{İkinci Basamaktan Denklemlerin Sınıflandırılması}
+\label{sec:tipler5}
+
+Hatırlatmadaki konik analojisinden yola çıkalım. \eqref{eq:genel5}
+denkleminin çözümlerinin karakterini en yüksek basamaktan terimler belirler:
+\begin{equation}\label{eq:esaskisim}
+  A\,u_{xx}+B\,u_{xy}+C\,u_{yy} .
+\end{equation}
+Bu ifadeye denklemin \terim[esas kısım]{esas kısmı} denir.
+
+\begin{tanim}[Diskriminant ve tip][tan:tip]
+\[
+  \Delta(x,y)=B^2(x,y)-4A(x,y)\,C(x,y)
+\]
+fonksiyonuna \eqref{eq:genel5} denkleminin \terim[diskriminant]{diskriminantı} denir.
+Bir $(x_0,y_0)$ noktasında $\Delta>0$, $\Delta=0$ ya da $\Delta<0$ olmasına
+göre denklem o noktada sırasıyla \terim{hiperbolik}, \terim{parabolik} ya
+da \terim{eliptik} tiptendir. Bir bölgenin her noktasında aynı tipteyse
+denkleme o bölgede o tipten denir.
+\end{tanim}
+
+Katsayılar sabitse $\Delta$ da sabittir ve denklem tüm düzlemde tek bir
+tiptendir. II.~Dönem'in üç temel denklemi bu üç tipin birer örneğidir:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item dalga denklemi $u_{tt}-c^2u_{xx}=0$ için $\Delta=4c^2>0$: hiperbolik,
+  \item ısı denklemi $u_t-k\,u_{xx}=0$ için $\Delta=0$: parabolik,
+  \item Laplace denklemi $u_{xx}+u_{yy}=0$ için $\Delta=-4<0$: eliptik.
+\end{itemize}
+
+\begin{ornek}[Tipi bölgeden bölgeye değişen denklem][orn:tipbolge]
+$(1-x^2)\,u_{xx}-2xy\,u_{xy}+(1-y^2)\,u_{yy}+x\,u_x+3x^2y\,u_y-2u=0$
+denkleminin tipini belirleyiniz.
+
+\cozum Diskriminant
+\[
+  \Delta=(-2xy)^2-4(1-x^2)(1-y^2)=4\,(x^2+y^2-1)
+\]
+şeklindedir. Buna göre denklem birim çemberin dışında ($x^2+y^2>1$)
+hiperbolik, çember üzerinde parabolik, çemberin içinde ise eliptiktir
+(Şekil~\ref{fig:tipbolge}). Birinci basamaktan terimler tipi etkilemez.
+\cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.6\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.4cm,height=6.4cm,xmin=-2,xmax=2,ymin=-2,ymax=2,
+    xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty,axis equal image]
+  \fill[ktdturuncu!18] (axis cs:-2,-2) rectangle (axis cs:2,2);
+  \fill[ktdmavi!22] (axis cs:0,0) circle[radius=1];
+  \addplot[ktdkirmizi,line width=1.5pt,domain=0:360,samples=80]
+    ({cos(x)},{sin(x)});
+  \node[font=\footnotesize,ktdmavi!80!black] at (axis cs:0,0.45) {eliptik};
+  \node[font=\footnotesize,ktdturuncu!80!black] at (axis cs:1.15,1.6) {hiperbolik};
+  \node[font=\footnotesize,ktdkirmizi,fill=white,inner sep=1pt] at (axis cs:1.05,-1.25) {parabolik};
+\end{axis}
+\end{tikzpicture}
+\caption[Tipi bölgeye göre değişen bir denklem]{Örnek~\ref{orn:tipbolge}'daki
+denklem: diskin içinde eliptik, çember üzerinde parabolik, dışında
+hiperbolik.}
+\label{fig:tipbolge}
+\end{minipage}
+\end{figure}
+
+\paragraph{Tip, değişken değiştirmeyle değişmez.} Yeni değişkenler
+\begin{equation}\label{eq:xieta}
+  \xi=\xi(x,y),\qquad \eta=\eta(x,y)
+\end{equation}
+olsun. Bu fonksiyonların ikinci basamaktan sürekli türevleri olduğunu ve
+\[
+  J=\jak{\xi,\eta}{x,y}=\xi_x\eta_y-\xi_y\eta_x\neq0
+\]
+olduğunu varsayalım; böylece dönüşüm yerel olarak terslenebilir. Zincir
+kuralıyla türevler hesaplanıp \eqref{eq:genel5}'de yerine konursa denklem
+aynı biçimde kalır:
+\begin{equation}\label{eq:donusmus5}
+  A^*u_{\xi\xi}+B^*u_{\xi\eta}+C^*u_{\eta\eta}+D^*u_\xi+E^*u_\eta+F^*u=G^* .
+\end{equation}
+Yeni katsayılar şunlardır:
+\[
+  \begin{aligned}
+  A^*&=A\,\xi_x^2+B\,\xi_x\xi_y+C\,\xi_y^2,\\
+  B^*&=2A\,\xi_x\eta_x+B\,(\xi_x\eta_y+\xi_y\eta_x)+2C\,\xi_y\eta_y,\\
+  C^*&=A\,\eta_x^2+B\,\eta_x\eta_y+C\,\eta_y^2,\\
+  D^*&=A\,\xi_{xx}+B\,\xi_{xy}+C\,\xi_{yy}+D\,\xi_x+E\,\xi_y,\\
+  E^*&=A\,\eta_{xx}+B\,\eta_{xy}+C\,\eta_{yy}+D\,\eta_x+E\,\eta_y,
+  \end{aligned}
+\]
+$F^*=F$ ve $G^*=G$'dir. Doğrudan bir hesapla
+\begin{equation}\label{eq:diskdonusum}
+  (B^*)^2-4A^*C^*=J^2\,\big(B^2-4AC\big)
+\end{equation}
+olduğu görülür.
+
+\begin{teorem}[Tipin korunması][teo:tipkorunur]
+Jacobi determinantı sıfırdan farklı, reel ve ikinci basamaktan sürekli türevli bir
+değişken değiştirmesi altında \eqref{eq:genel5} denkleminin tipi değişmez.
+\end{teorem}
+
+\noindent\textit{Kanıt.} \eqref{eq:diskdonusum}'da $J^2>0$ olduğundan iki
+diskriminantın işareti aynıdır.\hfill$\square$
+
+% ---------------------------------------------------------------------
+\section{Kanonik Formlar}
+\label{sec:kanonik}
+
+Tipin korunduğunu biliyoruz; şimdi her tip için yeni değişkenleri öyle
+seçmek istiyoruz ki denklem en basit biçimini alsın. Bu biçime denklemin
+\terim[kanonik form]{kanonik formu} (normal ya da standart form) denir. Kolaylık için
+yalnızca ikinci basamaktan terimleri ayrı yazalım:
+\begin{equation}\label{eq:H}
+  A\,u_{xx}+B\,u_{xy}+C\,u_{yy}=H(x,y,u,u_x,u_y) .
+\end{equation}
+
+\paragraph{Karakteristik denklem.} $A^*=0$ ve $C^*=0$ olmasını istiyoruz.
+Bu iki koşul aynı biçimdedir; $\xi$ ya da $\eta$ yerine $\tau$ yazarsak
+\[
+  A\,\tau_x^2+B\,\tau_x\tau_y+C\,\tau_y^2=0
+\]
+denklemi elde edilir. $\tau=\text{sabit}$ eğrileri boyunca
+$\tau_x\,dx+\tau_y\,dy=0$, yani $\tau_x/\tau_y=-dy/dx$ olduğundan bu koşul
+\begin{equation}\label{eq:karakteristik2}
+  A\Big(\frac{dy}{dx}\Big)^2-B\,\frac{dy}{dx}+C=0
+\end{equation}
+adi diferansiyel denklemine dönüşür. Buna \eqref{eq:genel5}'in
+\terim[karakteristik denklem]{karakteristik denklemi}, çözüm eğrilerine de \terim[karakteristik eğri]{karakteristik
+eğriler} denir. \eqref{eq:karakteristik2}'den
+\begin{equation}\label{eq:dydx}
+  \frac{dy}{dx}=\frac{B+\sqrt{\Delta}}{2A},\qquad
+  \frac{dy}{dx}=\frac{B-\sqrt{\Delta}}{2A}
+\end{equation}
+bulunur. Reel karakteristik ailelerinin sayısı $\Delta$'nın işaretine bağlıdır: iki
+aile (hiperbolik), bir aile (parabolik) ya da hiç yok (eliptik).
+
+\subsection{Hiperbolik tip}
+
+$\Delta>0$ ise \eqref{eq:dydx} iki farklı reel aile verir:
+$\phi_1(x,y)=c_1$ ve $\phi_2(x,y)=c_2$. $\xi=\phi_1$, $\eta=\phi_2$ alınırsa
+$A^*=C^*=0$ olur ve \eqref{eq:diskdonusum}'dan $B^*\neq0$ çıkar. Denklemi
+$B^*$'e bölersek
+\begin{equation}\label{eq:hiperbolik1}
+  u_{\xi\eta}=H_1(\xi,\eta,u,u_\xi,u_\eta)
+\end{equation}
+bulunur. Bu denkleme \terim{hiperbolik denklemin birinci kanonik formu}
+denir. Ayrıca $\alpha=\xi+\eta$ ve $\beta=\xi-\eta$ dönüşümü yapılırsa
+\begin{equation}\label{eq:hiperbolik2}
+  u_{\alpha\alpha}-u_{\beta\beta}=H_2(\alpha,\beta,u,u_\alpha,u_\beta)
+\end{equation}
+\terim{ikinci kanonik form} elde edilir.
+
+\begin{ornek}[Hiperbolik denklemin kanonik formu][orn:hiperbolik]
+$xy\neq0$ bölgesinde $y^2u_{xx}-x^2u_{yy}=0$ denklemini kanonik forma
+dönüştürünüz.
+
+\cozum $A=y^2$, $B=0$, $C=-x^2$ olup $\Delta=4x^2y^2>0$'dır; denklem
+hiperboliktir. Karakteristik denklem
+\[
+  y^2\Big(\frac{dy}{dx}\Big)^2-x^2=0\quad\Longrightarrow\quad
+  \frac{dy}{dx}=\pm\frac xy
+\]
+verir. İntegralleme $y^2-x^2=c_1$ ve $y^2+x^2=c_2$ ailelerini verir
+(Şekil~\ref{fig:karhiperbol}). Karakteristik koordinatlar
+\[
+  \xi=y^2-x^2,\qquad \eta=y^2+x^2
+\]
+olur. Türevler
+\[
+  u_x=-2x\,u_\xi+2x\,u_\eta,\qquad u_y=2y\,u_\xi+2y\,u_\eta
+\]
+olup ikinci türevler hesaplanıp denklemde yerine konursa
+\[
+  -16x^2y^2\,u_{\xi\eta}-2(x^2+y^2)\,u_\xi+2(y^2-x^2)\,u_\eta=0
+\]
+bulunur. $x^2+y^2=\eta$, $y^2-x^2=\xi$ ve $4x^2y^2=\eta^2-\xi^2$ yazılırsa
+kanonik form
+\[
+  u_{\xi\eta}=\frac{\eta\,u_\xi-\xi\,u_\eta}{2\,(\xi^2-\eta^2)}
+\]
+olarak elde edilir. \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.6\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.4cm,height=6.4cm,xmin=-2,xmax=2,ymin=-2,ymax=2,
+    xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty,axis equal image]
+  \foreach \c in {0.5,1.2,2.2,3.4}{
+    \addplot[ktdmavi,domain=0:360,samples=80] ({sqrt(\c)*cos(x)},{sqrt(\c)*sin(x)});
+  }
+  \foreach \c in {0.4,1.2,2.4}{
+    \addplot[ktdturuncu,domain=-2:2,samples=60] ({x},{sqrt(x^2+\c)});
+    \addplot[ktdturuncu,domain=-2:2,samples=60] ({x},{-sqrt(x^2+\c)});
+    \addplot[ktdturuncu,domain=-2:2,samples=60] ({sqrt(x^2+\c)},{x});
+    \addplot[ktdturuncu,domain=-2:2,samples=60] ({-sqrt(x^2+\c)},{x});
+  }
+\end{axis}
+\end{tikzpicture}
+\caption[Bir hiperbolik denklemin karakteristikleri]{$y^2u_{xx}-x^2u_{yy}=0$
+denkleminin karakteristikleri: $x^2+y^2=c$ çemberleri (mavi) ve
+$y^2-x^2=c$ hiperbolleri (turuncu).}
+\label{fig:karhiperbol}
+\end{minipage}
+\end{figure}
+
+\subsection{Parabolik tip}
+
+Diskriminant sıfır, yani $\Delta=0$ ise \eqref{eq:dydx}'teki iki denklem
+çakışır ve yalnızca tek bir karakteristik aile $\xi=\phi(x,y)=c$ bulunur. Bu durumda $A^*=0$ olur.
+Üstelik $\Delta=0$ iken $A^*$ bir tam karedir. Örneğin $A,C\ge0$ ve
+$B=2\sqrt{AC}$ ise (öteki işaret durumu benzerdir)
+\[
+  A^*=\big(\sqrt A\,\xi_x+\sqrt C\,\xi_y\big)^2=0,\qquad
+  B^*=2\big(\sqrt A\,\xi_x+\sqrt C\,\xi_y\big)\big(\sqrt A\,\eta_x+\sqrt C\,\eta_y\big)=0
+\]
+elde edilir. Yani $\eta$ ne seçilirse seçilsin $B^*=0$'dır. $\eta$'yı,
+$\xi$'den bağımsız olmak koşuluyla, en basit biçimde seçeriz (çoğu zaman
+$\eta=y$ ya da $\eta=x$). Bu durumda $C^*\neq0$ olmak zorundadır; denklemi
+$C^*$'e bölersek
+\begin{equation}\label{eq:parabolik}
+  u_{\eta\eta}=H_3(\xi,\eta,u,u_\xi,u_\eta)
+\end{equation}
+\terim{parabolik denklemin kanonik formu} bulunur.
+
+\begin{ornek}[Parabolik denklem ve genel çözümü][orn:parabolik]
+$x\neq0$ bölgesinde $x^2u_{xx}+2xy\,u_{xy}+y^2u_{yy}=0$ denklemini kanonik
+forma dönüştürünüz ve genel çözümünü bulunuz.
+
+\cozum $\Delta=(2xy)^2-4x^2y^2=0$ olduğundan denklem bu bölgede paraboliktir.
+(Orijinde $A$, $B$, $C$'nin üçü de sıfır olur ve denklem ikinci basamaktan
+olmaktan çıkar. Ayrıca seçeceğimiz $\xi=y/x$ değişkeni $x=0$'da tanımsız
+olduğundan $x\neq0$ bölgesinde çalışıyoruz.)
+Karakteristik denklem
+\[
+  x^2\Big(\frac{dy}{dx}\Big)^2-2xy\,\frac{dy}{dx}+y^2=0
+  \quad\Longrightarrow\quad\Big(x\,\frac{dy}{dx}-y\Big)^2=0
+\]
+olup $y/x=c$ tek karakteristik ailedir. $\xi=y/x$ ve $\eta=x$ seçelim. Bu
+dönüşümün Jacobi determinantı $-1/x$ olup $x\neq0$ bölgesinde sıfırdan
+farklıdır. Türevler hesaplanıp denklemde yerine konursa $u_{\xi\xi}$,
+$u_{\xi\eta}$ ve $u_\xi$ katsayıları sıfır olur; geriye
+$x^2u_{\eta\eta}=0$, yani
+\[
+  u_{\eta\eta}=0
+\]
+kanonik formu kalır. $\eta$'ya göre iki kez integral alınırsa
+$u=f(\xi)+\eta\,g(\xi)$ olur ve genel çözüm
+\[
+  u(x,y)=f\Big(\frac yx\Big)+x\,g\Big(\frac yx\Big)
+\]
+şeklinde bulunur. \cozumbitti
+\end{ornek}
+
+\subsection{Eliptik tip}
+
+$\Delta<0$ ise \eqref{eq:karakteristik2}'nin reel çözümü yoktur; eliptik
+denklemlerin reel karakteristik eğrileri yoktur. Katsayılar analitikse
+\eqref{eq:dydx} denklemleri karmaşık değişkenlerle çözülebilir ve birbirinin
+eşleniği olan iki karmaşık karakteristik ailesi bulunur:
+\[
+  \xi=\alpha+i\beta,\qquad \eta=\alpha-i\beta .
+\]
+Burada $\alpha=\tfrac12(\xi+\eta)$ ve $\beta=\tfrac1{2i}(\xi-\eta)$ reel
+fonksiyonlardır. $A^*=C^*=0$ koşulları, reel ve sanal kısımlar ayrılınca
+$\alpha$, $\beta$ değişkenlerinde $A^{**}=C^{**}$ ve $B^{**}=0$ koşullarına
+dönüşür. Böylece denklem
+\begin{equation}\label{eq:eliptik}
+  u_{\alpha\alpha}+u_{\beta\beta}=H_4(\alpha,\beta,u,u_\alpha,u_\beta)
+\end{equation}
+\terim{eliptik denklemin kanonik formu}nu alır. Esas kısmı Laplace
+operatörüdür.
+
+\begin{ornek}[Eliptik denklemin kanonik formu][orn:eliptik]
+$x\neq0$ için $u_{xx}+x^2u_{yy}=0$ denklemini kanonik forma dönüştürünüz.
+
+\cozum $\Delta=-4x^2<0$ olduğundan denklem eliptiktir. Karakteristik denklem
+$(dy/dx)^2+x^2=0$, yani $dy/dx=\pm ix$ verir; integrallersek
+$2y\mp ix^2=c$ bulunur. Buradan
+\[
+  \alpha=2y,\qquad \beta=-x^2
+\]
+reel değişkenleri elde edilir. Türevler
+\[
+  u_{xx}=-2u_\beta+4x^2u_{\beta\beta},\qquad u_{yy}=4u_{\alpha\alpha}
+\]
+olup denklemde yerine konursa $4x^2(u_{\alpha\alpha}+u_{\beta\beta})=2u_\beta$
+bulunur. $x^2=-\beta$ yazılırsa kanonik form
+\[
+  u_{\alpha\alpha}+u_{\beta\beta}=-\frac{1}{2\beta}\,u_\beta
+\]
+olur. \cozumbitti
+\end{ornek}
+
+\subsection{Sabit katsayılı denklemler}
+
+$A$, $B$, $C$ sabitse karakteristik denklem
+\[
+  A\lambda^2-B\lambda+C=0\qquad(\lambda=dy/dx)
+\]
+cebirsel denklemine iner. Kökleri $\lambda_1$, $\lambda_2$ ise karakteristikler
+$y-\lambda_1x=c_1$ ve $y-\lambda_2x=c_2$ doğrularıdır ve
+\[
+  \xi=y-\lambda_1x,\qquad \eta=y-\lambda_2x
+\]
+alınır. Dönüşüm lineer olduğundan ikinci türevler ($\xi_{xx}$ gibi) sıfırdır
+ve kanonik formdaki birinci basamaktan terimlerin katsayıları sabit kalır.
+
+\begin{ornek}[Üç tip, sabit katsayılar][orn:ucutip]
+Aşağıdaki denklemleri kanonik forma dönüştürünüz:
+\[
+  \text{(a)}\ 4u_{xx}+5u_{xy}+u_{yy}+u_x+u_y=2,\qquad
+  \text{(b)}\ u_{xx}-4u_{xy}+4u_{yy}=e^y,
+\]
+\[
+  \text{(c)}\ u_{xx}+u_{xy}+u_{yy}+u=0 .
+\]
+
+\cozum (a) $\Delta=25-16=9>0$: hiperbolik. $4\lambda^2-5\lambda+1=0$ kökleri
+$\lambda=1$ ve $\lambda=\tfrac14$ olup $\xi=y-x$, $\eta=y-\tfrac x4$ alınır.
+Türevler yerine konunca
+\[
+  -\tfrac94\,u_{\xi\eta}+\tfrac34\,u_\eta=2
+  \quad\Longrightarrow\quad u_{\xi\eta}=\frac13\,u_\eta-\frac89
+\]
+birinci kanonik formu bulunur.
+
+(b) $\Delta=16-16=0$: parabolik. $\lambda^2+4\lambda+4=0$ çift kök
+$\lambda=-2$ verir; $\xi=y+2x$ ve $\eta=y$ alınır. Sonuç
+\[
+  4u_{\eta\eta}=e^{\eta}\quad\Longrightarrow\quad u_{\eta\eta}=\frac14\,e^{\eta}
+\]
+olur.
+
+(c) $\Delta=1-4=-3<0$: eliptik. $\lambda^2-\lambda+1=0$ kökleri
+$\lambda=\tfrac12\pm\tfrac{\sqrt3}{2}i$'dir. Karmaşık karakteristiklerin reel
+ve sanal kısımlarından
+\[
+  \alpha=y-\frac x2,\qquad \beta=-\frac{\sqrt3}{2}\,x
+\]
+alınır. Bu lineer dönüşüm altında $u_{xx}+u_{xy}+u_{yy}=\tfrac34
+(u_{\alpha\alpha}+u_{\beta\beta})$ olur ve kanonik form
+\[
+  u_{\alpha\alpha}+u_{\beta\beta}=-\frac43\,u
+\]
+olarak bulunur. \cozumbitti
+\end{ornek}
+
+\begin{notkutusu}[Kaynaktaki bir düzeltme]
+El yazısı notlarda (c) şıkkının sonucu birinci basamaktan türevler içeren
+bir ifade olarak yazılmıştır. Ancak dönüşüm lineer ve denklemde birinci
+basamaktan terim olmadığından kanonik formda da böyle terim çıkamaz. Doğru
+sonuç yukarıdaki $u_{\alpha\alpha}+u_{\beta\beta}=-\tfrac43u$ ifadesidir;
+sonuç sembolik hesapla da doğrulanmıştır.
+\end{notkutusu}
+
+% ---------------------------------------------------------------------
+\section{Kanonik Formdan Genel Çözüme}
+\label{sec:kanonikcozum}
+
+Bir denklemin genel çözümünü bulmak genellikle zordur. Ancak kanonik form
+bazen o kadar basitleşir ki genel çözüm hemen yazılabilir; sonra dönüşüm
+geri uygulanarak asıl denklemin çözümü bulunur. Örnek~\ref{orn:parabolik}
+bunun ilk örneğiydi. Şimdi fizikte önemli bir örneğe bakalım.
+
+\begin{ornek}[Küresel dalgalar][orn:kuresel]
+$r\neq0$, $c\neq0$ olmak üzere
+$r\,u_{tt}-c^2r\,u_{rr}-2c^2u_r=0$ denkleminin genel çözümünü bulunuz.
+
+\cozum $A=r$, $B=0$, $C=-c^2r$ olup $\Delta=4c^2r^2>0$'dır; denklem
+hiperboliktir. Karakteristik denklem $r\,(dr/dt)^2-c^2r=0$, yani
+$dr/dt=\pm c$ verir; karakteristikler $r+ct=c_1$ ve $r-ct=c_2$ doğrularıdır.
+$\xi=r+ct$, $\eta=r-ct$ dönüşümüyle
+\[
+  u_r=u_\xi+u_\eta,\qquad u_{rr}=u_{\xi\xi}+2u_{\xi\eta}+u_{\eta\eta},\qquad
+  u_{tt}=c^2\big(u_{\xi\xi}-2u_{\xi\eta}+u_{\eta\eta}\big)
+\]
+olur. Yerine konursa $-4c^2r\,u_{\xi\eta}=2c^2(u_\xi+u_\eta)$ bulunur.
+$r=(\xi+\eta)/2$ yazılınca birinci kanonik form
+\[
+  u_{\xi\eta}+\frac{u_\xi+u_\eta}{\xi+\eta}=0
+\]
+elde edilir. Euler--Poisson--Darboux denkleminde kullandığımız
+$v=(\xi+\eta)\,u$ dönüşümü burada da işe yarar: bu dönüşümle denklem
+$v_{\xi\eta}=0$ hâline gelir. Dolayısıyla $v=f(\xi)+g(\eta)$ olur ve
+\[
+  u(r,t)=\frac{f(r+ct)+g(r-ct)}{2r}=\frac{F(r+ct)+G(r-ct)}{r}
+\]
+bulunur; $F=f/2$, $G=g/2$ yeni keyfi fonksiyonlardır. \cozumbitti
+\end{ornek}
+
+Bu denklem, merkezden yayılan küresel dalgaları anlatır. Çözümdeki
+$G(r-ct)/r$ terimi, merkezden uzaklaştıkça genliği $1/r$ oranında azalan ve
+$c$ hızıyla dışa doğru ilerleyen bir dalgadır (Şekil~\ref{fig:kuresel}).
+$F(r+ct)/r$ terimi ise merkeze doğru gelen dalgadır.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=9cm,height=5.2cm,xmin=0.3,xmax=8,ymin=0,ymax=1.15,
+    xlabel=$r$,ylabel=$u$,samples=150,ytick=\empty,
+    legend style={at={(0.98,0.97)},anchor=north east,draw=none,font=\footnotesize},
+    legend cell align=left]
+  \addplot[ktdmavi,domain=0.3:8] {exp(-6*(x-1.5)^2)*1.5/x};
+  \addlegendentry{$t=t_1$}
+  \addplot[ktdyesil,domain=0.3:8] {exp(-6*(x-3.5)^2)*1.5/x};
+  \addlegendentry{$t=t_2$}
+  \addplot[ktdturuncu,domain=0.3:8] {exp(-6*(x-6)^2)*1.5/x};
+  \addlegendentry{$t=t_3$}
+\end{axis}
+\end{tikzpicture}
+\caption[Dışa doğru ilerleyen küresel dalga]{$G(r-ct)/r$ biçimindeki dışa
+giden bir küresel dalganın üç ayrı andaki profili. Dalga $c$ hızıyla
+ilerlerken genliği $1/r$ oranında azalır.}
+\label{fig:kuresel}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Birinci Basamaktan Türevleri Yok Etmek}
+\label{sec:basitlestirme}
+
+Sabit katsayılı denklemlerin kanonik formları, sabitler $a_i$, $b_i$, $c_i$
+ve bilinen fonksiyonlar $f_i$ olmak üzere şöyle özetlenebilir:
+\[
+  \begin{aligned}
+  &\text{Hiperbolik:} && u_{\xi\eta}=a_1u_\xi+a_2u_\eta+a_3u+f_1,\\
+  &\text{Parabolik:} && u_{\eta\eta}=b_1u_\xi+b_2u_\eta+b_3u+f_2,\\
+  &\text{Eliptik:} && u_{\xi\xi}+u_{\eta\eta}=c_1u_\xi+c_2u_\eta+c_3u+f_3 .
+  \end{aligned}
+\]
+Bu formlar yeni bir bağımlı değişkenle daha da sadeleşir. Hiperbolik durumu
+ele alalım ve
+\begin{equation}\label{eq:usteldonusum}
+  u=v\,e^{a\xi+b\eta}
+\end{equation}
+yazalım; $a$ ve $b$ sonradan seçilecek sabitlerdir. Türevler
+\[
+  u_\xi=(v_\xi+av)\,e^{a\xi+b\eta},\qquad u_\eta=(v_\eta+bv)\,e^{a\xi+b\eta},
+\]
+\[
+  u_{\xi\eta}=(v_{\xi\eta}+av_\eta+bv_\xi+abv)\,e^{a\xi+b\eta}
+\]
+olup yerine konunca ve üstel çarpan sadeleşince
+\[
+  v_{\xi\eta}+(b-a_1)\,v_\xi+(a-a_2)\,v_\eta+(ab-a_1a-a_2b-a_3)\,v
+  =f_1\,e^{-(a\xi+b\eta)}
+\]
+bulunur. Birinci basamaktan türevlerin yok olması için $a=a_2$ ve $b=a_1$
+seçilir. Sonuç
+\begin{equation}\label{eq:sadehiperbolik}
+  v_{\xi\eta}=(a_1a_2+a_3)\,v+g_1,\qquad g_1=f_1\,e^{-(a_2\xi+a_1\eta)}
+\end{equation}
+olur. Aynı dönüşüm parabolik ve eliptik formlara da uygulanabilir; sonuçta
+sırasıyla $v_{\eta\eta}=b_1v_\xi+h_2v+g_2$ ($v_\xi$ terimi yok edilemez;
+$b_1\neq0$ ise $a$ uygun seçilerek $h_2=0$ da yapılabilir) ve
+$v_{\xi\xi}+v_{\eta\eta}=h_3v+g_3$ biçimleri elde edilir.
+
+\begin{ornek}[Üstel dönüşüm][orn:usteldonusum]
+$u_{xy}+2u_x+3u_y=0$ denklemindeki birinci basamaktan türevleri yok ediniz.
+
+\cozum Denklem zaten $u_{xy}=-2u_x-3u_y$ kanonik formundadır ve katsayıları
+\[
+  a_1=-2,\qquad a_2=-3,\qquad a_3=0
+\]
+olur. \eqref{eq:sadehiperbolik}'a göre $a=a_2=-3$ ve $b=a_1=-2$ seçilir;
+yani $u=v\,e^{-3x-2y}$ dönüşümü yapılır. Bu dönüşümle
+\[
+  v_{xy}=(a_1a_2+a_3)\,v=6v
+\]
+bulunur. Bu sonucu türevleri doğrudan alarak da kontrol edebiliriz.
+Gerçekten $u=v\,e^{-3x-2y}$ yazıldığında
+\[
+  u_{xy}+2u_x+3u_y=(v_{xy}-6v)\,e^{-3x-2y}
+\]
+eşitliği elde edilir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Yalnızca bir değişkene göre türev içeren ya da $v=u_x$, $v=u_y$ ile
+        birinci basamağa inen denklemler doğrudan çözülür.
+  \item \textbf{Euler--Poisson--Darboux} denklemi $w=(x-y)u$ ile, \textbf{Euler
+        tipi} denklemler $x=e^\xi$, $y=e^\eta$ ile çözülür.
+  \item $\Delta=B^2-4AC$ işaretine göre denklem \textbf{hiperbolik},
+        \textbf{parabolik} ya da \textbf{eliptik}tir; tip, terslenebilir
+        dönüşümlerle değişmez.
+  \item \textbf{Karakteristik denklem} $A(y')^2-By'+C=0$'ın çözümleri
+        karakteristik koordinatları verir ve denklem kanonik forma
+        dönüşür.
+  \item Kanonik formdaki birinci basamaktan türevler $u=v\,e^{a\xi+b\eta}$
+        dönüşümüyle yok edilebilir.
+\end{itemize}
+\end{ozet}
+
+Üç tipi ve kanonik formlarını Tablo~\ref{tab:tipler}'de bir arada
+veriyoruz. Her satırdaki model denklem, ilerleyen bölümlerde ayrıntılı
+olarak inceleyeceğimiz denklemdir.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{İkinci basamaktan denklemlerin tipleri}
+\label{tab:tipler}
+\begin{tabular}{@{}l l l l@{}}
+  \toprule
+  Tip & $\Delta$ & Kanonik form & Model denklem \\
+  \midrule
+  Hiperbolik & $>0$ & $u_{\xi\eta}=H_1$ ya da $u_{\alpha\alpha}-u_{\beta\beta}=H_2$ & Dalga \\
+  Parabolik & $=0$ & $u_{\eta\eta}=H_3$ & Isı \\
+  Eliptik & $<0$ & $u_{\alpha\alpha}+u_{\beta\beta}=H_4$ & Laplace \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma5}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Doğrudan çözülebilen tipler}
+
+\begin{alistirma}{1}
+$u_{xy}=x^2y$ denkleminin genel çözümünü bulunuz.
+\cevap{$u=\tfrac16x^3y^2+f(x)+g(y)$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$x\,u_{xx}=2y$ denkleminin ($x>0$) genel çözümünü bulunuz.
+\cevap{$u_x=2y\ln x+f(y)$; $u=2y\,(x\ln x-x)+x\,f(y)+g(y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xy}+u_x=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$v=u_x$ ile $v_y+v=0$, $v=e^{-y}f(x)$; $u=e^{-y}F(x)+g(y)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}-u_x=e^{x+y}$ denkleminin genel çözümünü bulunuz.
+\cevap{$u=f(y)+g(y)\,e^{x}+x\,e^{x+y}$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}+y^2u=0$ denkleminin genel çözümünü bulunuz.
+\cevap{$y$ parametre: $u=f(y)\cos(xy)+g(y)\sin(xy)$ ($y\neq0$).}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$(x+y)\,u_{xy}+u_x+u_y=0$ denkleminin genel çözümünü bulunuz.
+\cevap{Örnek~\ref{orn:epdgenel}'da $a=1$, $b=-1$:
+$u=\big(f(x)+g(y)\big)/(x+y)$ ($x+y\neq0$).}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$x^2u_{xx}-y^2u_{yy}=0$ denkleminin ($x,y>0$) genel çözümünü Euler
+dönüşümüyle bulunuz.
+\cevap{$(D_\xi-D_\eta)(D_\xi+D_\eta-1)u=0$; $u=F(xy)+x\,G(x/y)$.}
+\end{alistirma}
+
+\subsection*{Sınıflandırma}
+
+\begin{alistirma}{1}
+Tiplerini belirleyiniz: (a) $u_{xx}+2u_{xy}+5u_{yy}=0$,
+(b) $u_{xx}-2u_{xy}+u_{yy}=0$, (c) $3u_{xx}+7u_{xy}+2u_{yy}=0$.
+\cevap{(a) $\Delta=-16$: eliptik; (b) $\Delta=0$: parabolik;
+(c) $\Delta=25$: hiperbolik.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+Tricomi denklemi $y\,u_{xx}+u_{yy}=0$'ın tipini düzlemin her bölgesinde
+belirleyiniz.
+\cevap{$\Delta=-4y$: $y>0$'da eliptik, $y=0$'da parabolik, $y<0$'da
+hiperbolik.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+\eqref{eq:diskdonusum} eşitliğini $A^*$, $B^*$, $C^*$ formüllerinden
+yararlanarak doğrulayınız.
+\cevap{$(B^*)^2-4A^*C^*$ açılıp $\xi_x,\xi_y,\eta_x,\eta_y$'nin kuvvetlerine
+göre düzenlenirse ifade $(B^2-4AC)(\xi_x\eta_y-\xi_y\eta_x)^2$'ye eşit
+çıkar.}
+\end{alistirma}
+
+\subsection*{Kanonik formlar ve genel çözüm}
+
+\begin{alistirma}{2}
+$u_{xx}+4u_{xy}+3u_{yy}=0$ denklemini kanonik forma getirip genel
+çözümünü bulunuz.
+\cevap{$\lambda=1,3$; $\xi=y-x$, $\eta=y-3x$ ile $u_{\xi\eta}=0$;
+$u=f(y-x)+g(y-3x)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xx}-2u_{xy}+u_{yy}=0$ denklemini kanonik forma getirip genel
+çözümünü bulunuz.
+\cevap{$\lambda=-1$; $\xi=x+y$, $\eta=y$ ile $u_{\eta\eta}=0$;
+$u=f(x+y)+y\,g(x+y)$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$u_{xx}+2u_{xy}+5u_{yy}=0$ denklemini kanonik forma getiriniz.
+\cevap{$\lambda=1\pm2i$; $\alpha=y-x$, $\beta=2x$ ile
+$4(u_{\alpha\alpha}+u_{\beta\beta})=0$, yani $u_{\alpha\alpha}+u_{\beta\beta}=0$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x,y>0$ için $x^2u_{xx}-y^2u_{yy}=0$ denklemini karakteristik koordinatlarla
+kanonik forma getiriniz.
+\cevap{$dy/dx=\pm y/x$; $\xi=xy$, $\eta=y/x$. Sonuç
+$-4\xi\eta\,u_{\xi\eta}+2\eta\,u_\eta=0$, yani
+$u_{\xi\eta}=u_\eta/(2\xi)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_{xy}+u_x-2u_y+u=0$ denklemine $u=v\,e^{ax+by}$ dönüşümünü uygulayarak
+$v$ için birinci basamaktan türev içermeyen bir denklem elde ediniz.
+\cevap{$a_1=-1$, $a_2=2$, $a_3=-1$; $a=2$, $b=-1$ ve $v_{xy}=-3v$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$u_{xx}-u_{yy}+2u_x=0$ denkleminin kanonik formunu yazıp birinci
+basamaktan türevleri yok ediniz.
+\cevap{$\xi=x+y$, $\eta=x-y$ ile $4u_{\xi\eta}+2(u_\xi+u_\eta)=0$, yani
+$u_{\xi\eta}=-\tfrac12u_\xi-\tfrac12u_\eta$. $u=v\,e^{-(\xi+\eta)/2}$ ile
+$v_{\xi\eta}=\tfrac14v$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{``(PDE) Lecture 12: Reduction of 2nd order linear PDE into
+  canonical form''}
+  {https://www.youtube.com/watch?v=W_t4zrm8LjE}
+  {Karakteristik denklem ve kanonik forma indirgeme (İngilizce).}
+\videokaynak{``$x^2u_{xx}+2xyu_{xy}+y^2u_{yy}$ PDE convert into canonical
+  form''}
+  {https://www.youtube.com/watch?v=bGfKhECbcqg}
+  {Örnek~\ref{orn:parabolik}'deki parabolik denklemin adım adım çözümü
+   (İngilizce).}
+\videokaynak{``Lec-20: Conversion of Elliptic PDE to Canonical form''}
+  {https://www.youtube.com/watch?v=5ep0Iarr6hI}
+  {Eliptik denklemler için karmaşık karakteristikler (İngilizce).}
+\webkaynak{M.~Grigoryan (UCSB) --- Math 124A, Ders~5}
+  {https://web.math.ucsb.edu/~grigoryan/124A/lecs/lec5.pdf}
+  {İkinci basamaktan denklemlerin sınıflandırılması ve kanonik formlar.}
+\webkaynak{K.~R.~Hiremath (IIT Jodhpur) --- ``Classification of second order
+  PDEs''}
+  {https://home.iitj.ac.in/~k.r.hiremath/teaching/Lecture-notes-PDEs/node17.html}
+  {Diskriminant, karakteristikler ve kanonik formlar.}
+\end{kaynaklar}

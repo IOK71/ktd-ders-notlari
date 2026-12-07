@@ -1,0 +1,311 @@
+% =====================================================================
+%  ktd-stil.sty  —  "Kısmi Türevli Denklemler" ders kitabı stil dosyası
+%  Derleme: LuaLaTeX (latexmk ile; bkz. latexmkrc ve BENIOKU.md)
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ktd-stil}[2026/12/06 KTD kitap stili]
+
+% ---------------------------------------------------------------------
+%  Dil ve yazı tipleri
+% ---------------------------------------------------------------------
+\RequirePackage[turkish,shorthands=off]{babel}
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{fontspec}
+\RequirePackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=MatchLowercase]
+\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]
+\setmathfont{TeX Gyre Pagella Math}
+\linespread{1.08}
+
+% ---------------------------------------------------------------------
+%  Sayfa düzeni: 17 x 24 cm, arkalı önlü (twoside) baskı
+% ---------------------------------------------------------------------
+\RequirePackage[paperwidth=17cm,paperheight=24cm,
+  inner=2.2cm,outer=1.8cm,top=2.3cm,bottom=2.4cm,
+  headsep=0.7cm,footskip=1.0cm,marginparwidth=1.2cm]{geometry}
+
+\RequirePackage{microtype}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,array,tabularx,multirow}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{pifont}
+\RequirePackage{emptypage}          % boş sol sayfalarda başlık basma
+\RequirePackage{etoolbox}
+\RequirePackage{needspace}
+
+% ---------------------------------------------------------------------
+%  Satır içi formüller bölünmesin; sayfa altları dolu kalsın
+% ---------------------------------------------------------------------
+\AtBeginDocument{\binoppenalty=10000 \relpenalty=10000}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\RequirePackage{flafter}   % şekil ve tablolar metindeki yerlerinden önce gelmesin
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+
+% ---------------------------------------------------------------------
+%  Renkler (baskıda gri tonlamada da ayırt edilebilir koyulukta)
+% ---------------------------------------------------------------------
+\definecolor{ktdmavi}{HTML}{1F4E79}
+\definecolor{ktdacikmavi}{HTML}{E8F0F8}
+\definecolor{ktdyesil}{HTML}{2E6B3A}
+\definecolor{ktdacikyesil}{HTML}{EAF4EC}
+\definecolor{ktdturuncu}{HTML}{B35C00}
+\definecolor{ktdacikturuncu}{HTML}{FDF1E3}
+\definecolor{ktdkirmizi}{HTML}{9E2A2B}
+\definecolor{ktdacikkirmizi}{HTML}{FBECEC}
+\definecolor{ktdgri}{HTML}{555555}
+\definecolor{ktdacikgri}{HTML}{F3F3F3}
+\definecolor{ktdmor}{HTML}{5B3F8C}
+\definecolor{ktdacikmor}{HTML}{F1EDF8}
+
+% ---------------------------------------------------------------------
+%  Şekiller: TikZ ve pgfplots
+% ---------------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric,
+  decorations.pathreplacing,patterns,3d,fit,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{
+  ktd/.style={
+    axis lines=middle, every axis plot/.append style={thick},
+    label style={font=\small}, tick label style={font=\footnotesize},
+    colormap={ktd}{rgb255=(31,78,121) rgb255=(120,170,210) rgb255=(253,241,227) rgb255=(179,92,0)},
+  },
+  ktd3d/.style={
+    ktd, axis lines=center, view={125}{25},
+    xlabel=$x$, ylabel=$y$, zlabel=$z$,
+    ticks=none, enlargelimits=0.12,
+    every axis x label/.style={at={(axis cs:\pgfkeysvalueof{/pgfplots/xmax},0,0)},anchor=north east},
+  },
+}
+
+% ---------------------------------------------------------------------
+%  Başlık biçimleri
+% ---------------------------------------------------------------------
+\RequirePackage[explicit]{titlesec}
+\newcommand*{\ktdbolumadi}{}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[ktdmavi] (current page.north west) rectangle
+       ([yshift=-6.0cm]current page.north east);
+   \end{tikzpicture}%
+   \color{white}\large\MakeUppercase{\chaptertitlename}\hspace{0.4em}%
+   {\fontsize{40}{40}\selectfont\bfseries\thechapter}}
+  {0.5cm}
+  {\gdef\ktdbolumadi{#1}\color{white}\Huge\bfseries\raggedright\hyphenpenalty=10000 #1}
+  [\vspace{1.4cm}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\sffamily}
+  {\begin{tikzpicture}[remember picture,overlay]
+     \fill[ktdmavi] (current page.north west) rectangle
+       ([yshift=-4.2cm]current page.north east);
+   \end{tikzpicture}}
+  {0pt}
+  {\gdef\ktdbolumadi{#1}\color{white}\Huge\bfseries #1}
+\titlespacing*{\chapter}{0pt}{-1.2cm}{1.0cm}
+\titlespacing*{name=\chapter,numberless}{0pt}{-1.2cm}{0.9cm}
+
+\titleformat{\section}
+  {\normalfont\sffamily\Large\bfseries\color{ktdmavi}}
+  {\thesection}{0.8em}{#1}
+\titleformat{\subsection}
+  {\normalfont\sffamily\large\bfseries\color{ktdmavi}}
+  {\thesubsection}{0.8em}{#1}
+\titleformat{\subsubsection}
+  {\normalfont\sffamily\normalsize\bfseries}
+  {}{0em}{#1}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+% ---------------------------------------------------------------------
+%  Üst ve alt bilgi (çift sayfa: bölüm, tek sayfa: kısım)
+% ---------------------------------------------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\chaptermark}[1]{\markboth{\if@mainmatter\ifnum\value{chapter}>0 \thechapter.\ \fi\fi #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection.\ #1}}
+\fancyhead[LE]{\sffamily\small\thepage\quad\leftmark}
+\fancyhead[RO]{\sffamily\small\rightmark\quad\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[C]{\sffamily\small\thepage}}
+
+% ---------------------------------------------------------------------
+%  Numaralandırma
+% ---------------------------------------------------------------------
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+\captionsetup{font=small,labelfont={bf,sf,color=ktdmavi},labelsep=period,margin=0.5cm}
+% Yan yana iki panelli şekillerde dar sütun: kenar payı yok, sağ kenar serbest
+\newcommand{\panelaltyazi}{\captionsetup{margin=0pt,justification=raggedright}}
+
+% ---------------------------------------------------------------------
+%  Kutular (tcolorbox)
+% ---------------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\tcbset{
+  % Kısa, bölünmeyen kutular (Tanım, Teorem, Dikkat, Not)
+  ktdtemel/.style={enhanced,unbreakable,sharp corners=south,arc=2mm,
+    boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+    fonttitle=\sffamily\bfseries,before skip=10pt,after skip=10pt},
+  % Uzun, sayfalar arasında bölünebilen öğeler (Örnek, Yöntem, Hatırlatma):
+  % çerçeve yok; yalnızca renkli şerit başlık ve en sonda ince bir çizgi.
+  ktdserit/.style={enhanced,breakable,frame hidden,boxrule=0pt,sharp corners,
+    colback=white,colbacktitle=#1,coltitle=white,
+    fonttitle=\sffamily\bfseries,toptitle=1.2mm,bottomtitle=1.2mm,
+    lefttitle=2.5mm,left=0pt,right=0pt,top=2mm,bottom=2mm,
+    before skip=12pt,after skip=12pt,
+    before={\par\pagebreak[0]\noindent},
+    overlay unbroken and last={\draw[#1,line width=0.9pt]
+      (frame.south west)--(frame.south east);}},
+}
+% Örnek, Tanım ve Teorem tek bir sayaçla, bölüm içinde numaralanır (1.1, 1.2, ...)
+% Kullanım: \begin{ornek}[başlık][etiket] ... \end{ornek}  (ikisi de isteğe bağlı)
+% Not: \label kutunun İÇİNE yazılırsa yanlış numara verir; etiketi 2. argümanla verin.
+\NewTColorBox[auto counter,number within=chapter]{ornek}{O{}o}{ktdserit=ktdyesil,
+  IfValueT={#2}{label={#2}},
+  title={Örnek~\thetcbcounter\ifx\relax#1\relax\else\ \textendash\ #1\fi}}
+% Köprü (hyperref) hedefleri bölümler arasında çakışmasın:
+\providecommand{\theHtcb@cnt@ornek}{}
+\renewcommand{\theHtcb@cnt@ornek}{\thechapter.\arabic{tcb@cnt@ornek}}
+\newcommand{\cozum}{\par\smallskip\noindent{\sffamily\bfseries\color{ktdyesil}Çözüm.}\ }
+% Çözüm sonu işareti: satır sonuna yaslanır, tek başına yeni satıra düşmez
+\newcommand{\cozumbitti}{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak
+  \hfil{\color{ktdyesil}$\blacktriangleleft$}\parfillskip=0pt\finalhyphendemerits=0\par}
+% Çözüm ortalanmış bir formülle bitiyorsa formülün içinde (\[ ... \]) kullanılır.
+\newcommand{\formulbitti}{\tag*{\color{ktdyesil}$\blacktriangleleft$}}
+% Tanım
+\NewTColorBox[use counter from=ornek]{tanim}{O{}o}{ktdtemel,IfValueT={#2}{label={#2}},
+  colback=ktdacikmavi,colframe=ktdmavi,
+  title={Tanım~\thetcbcounter\ifx\relax#1\relax\else\ (#1)\fi}}
+% Teorem / Önerme
+\NewTColorBox[use counter from=ornek]{teorem}{O{}o}{ktdtemel,IfValueT={#2}{label={#2}},
+  colback=ktdacikmor,colframe=ktdmor,
+  title={Teorem~\thetcbcounter\ifx\relax#1\relax\else\ (#1)\fi}}
+% Yöntem (adım adım)
+\newtcolorbox{yontem}[1][]{ktdserit=ktdyesil,
+  title={\ding{43}~Yöntem\ifx\relax#1\relax\else: #1\fi}}
+% Uyarı / Dikkat
+\newtcolorbox{uyari}[1][Dikkat]{ktdtemel,colback=ktdacikkirmizi,colframe=ktdkirmizi,
+  title={\ding{110}~#1}}
+% Not (yan bilgi, tarihçe, terminoloji)
+\newtcolorbox{notkutusu}[1][Not]{ktdtemel,colback=ktdacikgri,colframe=ktdgri,
+  title={#1}}
+% Ön bilgi hatırlatması (bölüm girişleri)
+\newtcolorbox{hatirlatma}[1][Ön Bilgi Hatırlatması]{ktdserit=ktdturuncu,
+  title={\ding{46}~#1}}
+% Bölüm hedefleri
+\newtcolorbox{hedefler}{ktdtemel,colback=ktdacikmavi,colframe=ktdmavi,
+  title={Bu bölümün sonunda şunları yapabileceksiniz}}
+% Bölüm özeti
+\newtcolorbox{ozet}{ktdtemel,colback=ktdacikmavi,colframe=ktdmavi,
+  title={Bölüm Özeti}}
+
+% ---------------------------------------------------------------------
+%  Alıştırmalar: zorluk düzeyi (1, 2, 3 yıldız) ve otomatik cevap anahtarı
+%  Kullanım:  \begin{alistirma}{2} soru ... \cevap{cevap metni} \end{alistirma}
+% ---------------------------------------------------------------------
+\newcommand{\zorluk}[1]{{\color{ktdturuncu}%
+  \ifcase#1\or\ding{72}\or\ding{72}\ding{72}\or\ding{72}\ding{72}\ding{72}\fi}}
+\newcommand{\zorlukaciklama}{%
+  \zorluk{1}~Temel \quad \zorluk{2}~Orta \quad \zorluk{3}~İleri}
+\newcounter{alistirma}[chapter]
+\renewcommand{\thealistirma}{\thechapter.\arabic{alistirma}}
+\newcommand*{\ktdaktifzorluk}{1}
+% Liste tabanlı: uzun alıştırmalar sayfa sonunda bölünebilir, boşluk kalmaz
+\newenvironment{alistirma}[1]{%
+  \refstepcounter{alistirma}\gdef\ktdaktifzorluk{#1}%
+  \begin{list}{}{\setlength{\leftmargin}{1.6cm}\setlength{\labelwidth}{1.5cm}%
+    \setlength{\labelsep}{0.1cm}\setlength{\topsep}{7pt plus 3pt minus 2pt}}%
+  % Numara ve yıldızlar aynı satırda: tek satırlık sorularda üst üste binme olmaz
+  \item[{\makebox[1.5cm][l]{\sffamily\bfseries\color{ktdmavi}\thealistirma\,%
+    {\scriptsize\zorluk{#1}}}}]\ignorespaces}
+ {\end{list}}
+
+\ExplSyntaxOn
+\seq_new:N \g_ktd_cevap_seq
+\tl_new:N \g_ktd_cevap_son_bolum_tl
+\NewDocumentCommand{\cevap}{+m}{
+  \tl_set:Nx \l_tmpa_tl {\thechapter}
+  \tl_if_eq:NNF \g_ktd_cevap_son_bolum_tl \l_tmpa_tl
+    {
+      \seq_gput_right:Nx \g_ktd_cevap_seq
+        { \exp_not:N \ktdcevapbolumbasligi {\thechapter} {\exp_not:o{\ktdbolumadi}} }
+      \tl_gset:Nx \g_ktd_cevap_son_bolum_tl {\thechapter}
+    }
+  \seq_gput_right:Nx \g_ktd_cevap_seq
+    { \exp_not:N \ktdcevapsatiri {\thealistirma} {\ktdaktifzorluk} {\exp_not:n{#1}} }
+}
+\NewDocumentCommand{\cevaplariyazdir}{}{ \seq_map_inline:Nn \g_ktd_cevap_seq {##1} }
+\ExplSyntaxOff
+\newcommand{\ktdcevapbolumbasligi}[2]{%
+  \section*{Bölüm~#1: #2}\addcontentsline{toc}{section}{Bölüm~#1: #2}}
+\newcommand{\ktdcevapsatiri}[3]{%
+  \par\smallskip\noindent\hangindent=1.6cm\hangafter=1
+  \makebox[1.6cm][l]{\sffamily\bfseries\color{ktdmavi}#1\,{\scriptsize\zorluk{#2}}}%
+  #3\par}
+
+% ---------------------------------------------------------------------
+%  Bölüm sonu kaynakları (web ve video)
+% ---------------------------------------------------------------------
+% Tıklanabilir bağlantılar: içindekiler, atıflar, denklem numaraları, kaynaklar.
+% Metin içindeki atıflar koyu mavi (kaynak atıfları yeşil) görünür; baskıda da
+% okunaklı kalır. İçindekiler ve listeler siyah kalır ama yine tıklanabilir.
+\RequirePackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=ktdmavi,citecolor=ktdyesil,
+  urlcolor=ktdmavi,filecolor=ktdmavi,bookmarksnumbered=true,linktoc=all,
+  pdfcreator={LuaLaTeX}}
+\AtBeginDocument{%
+  \let\ktd@toc\tableofcontents
+  \renewcommand{\tableofcontents}{\begingroup\hypersetup{linkcolor=black}\ktd@toc\endgroup}%
+  \let\ktd@lof\listoffigures
+  \renewcommand{\listoffigures}{\begingroup\hypersetup{linkcolor=black}\ktd@lof\endgroup}%
+  \let\ktd@lot\listoftables
+  \renewcommand{\listoftables}{\begingroup\hypersetup{linkcolor=black}\ktd@lot\endgroup}}
+\RequirePackage{bookmark}
+\RequirePackage{xurl}
+\newenvironment{kaynaklar}{\sloppy%
+  \section*{Ek Kaynaklar: Web ve Video}%
+  \addcontentsline{toc}{section}{Ek Kaynaklar: Web ve Video}%
+  \begin{itemize}[leftmargin=1.4em,itemsep=4pt]}
+ {\end{itemize}}
+\newcommand{\webkaynak}[3]{\item[{\color{ktdmavi}\ding{224}}]%
+  \textbf{#1}\\{\small #3}\\{\footnotesize\color{ktdmavi}\url{#2}}}
+\newcommand{\videokaynak}[3]{\item[{\color{ktdkirmizi}\ding{226}}]%
+  \textbf{#1}\\{\small #3}\\{\footnotesize\color{ktdmavi}\url{#2}}}
+
+% ---------------------------------------------------------------------
+%  Dizin
+% ---------------------------------------------------------------------
+\RequirePackage[noautomatic]{imakeidx}
+\makeindex[intoc,columns=2,columnsep=1cm,title=Dizin]
+\newcommand{\dizinharfi}[1]{\par\bigskip{\sffamily\bfseries\large\color{ktdmavi}#1}\par\nopagebreak\smallskip}
+% Metinde kalın yazıp dizine ekler:  \terim{yarı lineer}
+% İsteğe bağlı argüman dizindeki yalın biçimdir:  \terim[ilk integral]{ilk integrali}
+\newcommand{\terim}[2][]{\textbf{#2}\if\relax\detokenize{#1}\relax\index{#2}\else\index{#1}\fi}
+
+% ---------------------------------------------------------------------
+%  Matematik kısaltmaları
+% ---------------------------------------------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdd}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\pdk}[3]{\frac{\partial^2 #1}{\partial #2\,\partial #3}}
+\newcommand{\jak}[2]{\frac{\partial(#1)}{\partial(#2)}}
+\newcommand{\KTD}{KTD}
+\newcommand{\ADD}{ADD}
+
+\endinput

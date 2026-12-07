@@ -1,0 +1,679 @@
+% =====================================================================
+%  BÖLÜM 7 — Isı Denklemi
+%  Kaynak: 7_KTD_Isı Denklemi.pdf (el yazısı notlar, 11 s.)
+% =====================================================================
+\chapter{Isı Denklemi}
+\label{bol:isi}
+
+Sıcak bir çay kaşığını soğuk suya daldırdığımızda sıcaklık kaşık boyunca
+yavaş yavaş dengelenir; sıcak bölgeler soğur, soğuk bölgeler ısınır ve
+başlangıçtaki keskin farklar kısa sürede yumuşar. Bu olayı anlatan
+\begin{equation}\label{eq:isi}
+  u_t-k\,u_{xx}=0
+\end{equation}
+\terim{ısı denklemi}, parabolik tipteki denklemlerin temsilcisidir. Burada
+$u(x,t)$ sıcaklık, $k>0$ ise maddenin ısıyı ne kadar kolay ilettiğini
+gösteren \terim{difüzyon sabiti}dir. Aynı denklem bir maddenin bir sıvı
+içinde yayılmasını, gözenekli bir ortamdaki sızmayı ve olasılık
+kuramındaki rastgele yürüyüşü de anlatır. Bu bölümde denklemi bir çubuktan
+türetecek, Bölüm~\ref{bol:dalga}'da öğrendiğimiz değişkenlerine ayırma
+yöntemiyle farklı sınır koşulları altında çözecek ve çözümün tek olduğunu
+enerji yöntemiyle kanıtlayacağız. Son olarak ısı ve dalga denklemlerinin
+davranışlarını karşılaştıracağız.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Isı denklemini enerjinin korunumu ve Fourier yasasından türetmek,
+  \item Dirichlet ve Neumann sınır koşullarının fiziksel anlamını bilmek,
+  \item Uçları sabit sıcaklıktaki çubuk problemini değişkenlerine ayırma
+        yöntemiyle çözmek,
+  \item Homojen olmayan sınır koşullarını kararlı durum çözümüyle
+        homojen hâle getirmek,
+  \item Çözümün tekliğini enerji yöntemiyle kanıtlamak,
+  \item Isı ve dalga denklemlerinin çözümleri arasındaki temel farkları
+        açıklamak.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden ve bölümlerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Özdeğer problemi (Bölüm~\ref{bol:dalga}).} $X''+\lambda X=0$,
+        $X(0)=X(L)=0$ probleminin sıfırdan farklı çözümleri yalnızca
+        \[
+          \lambda_n=\Big(\frac{n\pi}{L}\Big)^2,\qquad
+          X_n(x)=\sin\frac{n\pi x}{L},\qquad n=1,2,\dots
+        \]
+        için vardır.
+  \item \textbf{Fourier sinüs ve kosinüs serileri.} $[0,L]$'de tanımlı bir
+        $f$ için katsayılar
+        \[
+          b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx,\qquad
+          a_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}{L}\,dx
+        \]
+        formülleriyle bulunur. Kosinüs serisinin sabit terimi $a_0/2$'dir.
+  \item \textbf{Birinci basamaktan lineer ADD.} $T'+aT=0$ denkleminin genel
+        çözümü $T(t)=C\,e^{-at}$'dir.
+  \item \textbf{Kısmi integrasyon.}
+        $\displaystyle\int_0^Lv\,w''\,dx=\big[v\,w'\big]_0^L-\int_0^Lv'\,w'\,dx .$
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Isı İletimi Problemi}
+\label{sec:isiiletimi}
+
+Uzunluğu $L$ olan, homojen ve düz bir çubuğu $x$ ekseni üzerinde
+$0\le x\le L$ aralığına yerleştirelim. Çubuk yeterince ince olsun; böylece
+herhangi bir anda bir dik kesitteki sıcaklık her noktada aynı alınabilir.
+Çubuğun yan yüzeyi yalıtılmış olsun, yani yanlardan ısı kaybı olmasın. Bu
+durumda ısı yalnızca $x$ doğrultusunda akar ve $t$ anında $x$ noktasındaki
+kesitin sıcaklığı tek bir $u(x,t)$ fonksiyonuyla verilir
+(Şekil~\ref{fig:cubuk}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[>=Stealth]
+  \shade[left color=ktdkirmizi!70,right color=ktdmavi!50] (0,0) rectangle (8,0.8);
+  \draw[thick] (0,0) rectangle (8,0.8);
+  \draw[line width=2.2pt,gray] (0,-0.08) -- (8,-0.08);
+  \draw[line width=2.2pt,gray] (0,0.88) -- (8,0.88);
+  \draw[dashed] (3,-0.25) -- (3,1.05);
+  \draw[dashed] (4.4,-0.25) -- (4.4,1.05);
+  \node[below] at (3,-0.25) {$x$};
+  \node[below] at (4.4,-0.25) {$x+\Delta x$};
+  \draw[->,thick] (2.3,0.4) -- (3.0,0.4);
+  \draw[->,thick] (4.4,0.4) -- (5.1,0.4);
+  \node[above,font=\footnotesize] at (2.55,0.95) {$q(x,t)$};
+  \node[above,font=\footnotesize] at (5.0,0.95) {$q(x+\Delta x,t)$};
+  \node[below] at (0,-0.25) {$0$};
+  \node[below] at (8,-0.25) {$L$};
+  \draw[->] (8.3,0.4) -- (9.1,0.4) node[right] {$x$};
+  \node[font=\scriptsize,gray] at (6.6,1.3) {yalıtılmış yüzey};
+\end{tikzpicture}
+\caption[Yan yüzeyi yalıtılmış ince çubuk]{Yan yüzeyi yalıtılmış ince bir
+çubuk. Isı yalnızca $x$ doğrultusunda akar; $q$ ısı akısıdır.}
+\label{fig:cubuk}
+\end{figure}
+
+\paragraph{Denklemin türetilmesi.}
+Çubuğun $[x,\,x+\Delta x]$ parçasını düşünelim. Kesit alanı $A$, yoğunluğu
+$\rho$, özgül ısısı $\sigma$ olsun. Bu parçadaki ısı enerjisi yaklaşık
+$\sigma\rho A\,u\,\Delta x$'tir. Enerjinin korunumuna göre parçadaki
+enerjinin değişim hızı, sol yüzden giren ısı akısı ile sağ yüzden çıkan ısı
+akısının farkına eşittir. Birim alandan birim zamanda geçen ısıya
+\terim{ısı akısı} diyelim ve $q(x,t)$ ile gösterelim. O hâlde
+\[
+  \sigma\rho A\,\Delta x\,u_t=A\big[q(x,t)-q(x+\Delta x,t)\big]
+\]
+olur. Isı, sıcaktan soğuğa doğru ve sıcaklık farkıyla orantılı bir hızla
+akar. Bu deneysel gerçeğe \terim{Fourier yasası} denir:
+\[
+  q=-\kappa\,u_x .
+\]
+Burada $\kappa>0$ ısı iletkenlik katsayısıdır. Eksi işareti, $u_x>0$ iken
+(sağ taraf daha sıcakken) ısının sola aktığını söyler. Bu yasa yerine
+konup her iki yan $\sigma\rho A\,\Delta x$ ile bölünür ve $\Delta x\to0$
+için limite geçilirse
+\[
+  u_t=k\,u_{xx},\qquad k=\frac{\kappa}{\sigma\rho}
+\]
+bir boyutlu ısı denklemi elde edilir. $k$'nın birimi m$^2$/s'dir. Bakır
+gibi iyi iletkenlerde $k$ büyük, tahta gibi yalıtkanlarda küçüktür.
+
+\paragraph{Başlangıç ve sınır koşulları.}
+Sıcaklığın zamanla nasıl değiştiğini bulmak için başlangıçtaki dağılım
+bilinmelidir:
+\begin{equation}\label{eq:isibaslangic}
+  u(x,0)=f(x),\qquad 0\le x\le L .
+\end{equation}
+Isı denklemi zamana göre birinci basamaktan olduğu için, dalga
+denkleminden farklı olarak, yalnızca \emph{bir} başlangıç koşulu
+gerekir. Uçlarda ise fiziksel duruma göre farklı koşullar yazılır:
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item \textbf{Sabit sıcaklık (Dirichlet koşulu).} Uçlar buzlu suya
+        daldırılmışsa $u(0,t)=0$ ve $u(L,t)=0$ olur. Daha genel olarak
+        $u(0,t)=T_1$, $u(L,t)=T_2$ yazılabilir.
+  \item \textbf{Yalıtılmış uç (Neumann koşulu).} Uçtan ısı geçmiyorsa ısı
+        akısı sıfırdır; Fourier yasasından $u_x(0,t)=0$, $u_x(L,t)=0$
+        bulunur.
+  \item \textbf{Çevreyle ısı alışverişi (Robin koşulu).} Uç, sıcaklığı
+        $T_0$ olan bir ortamla temas ediyorsa, $h>0$ olmak üzere
+        $-\kappa\,u_x(L,t)=h\,\big[u(L,t)-T_0\big]$ yazılır.
+\end{itemize}
+Bu bölümde ilk iki tür koşulla çalışacağız.
+
+% ---------------------------------------------------------------------
+\section{Uçları Sıfır Sıcaklıkta Tutulan Çubuk}
+\label{sec:isidirichlet}
+
+\begin{equation}\label{eq:isiproblem}
+  \begin{aligned}
+  &u_t-k\,u_{xx}=0, && 0<x<L,\ t>0,\\
+  &u(x,0)=f(x), && 0\le x\le L,\\
+  &u(0,t)=0,\quad u(L,t)=0, && t\ge0
+  \end{aligned}
+\end{equation}
+problemini değişkenlerine ayırma yöntemiyle çözelim. Adımlar
+Bölüm~\ref{bol:dalga}'dakilerle aynıdır; yalnızca zaman denklemi
+değişir.
+
+\paragraph{Ayırma.}
+$u(x,t)=X(x)\,T(t)$ yazıp denklemde yerine koyarsak $X\,T'=k\,X''\,T$
+eşitliği elde edilir. Her iki yanı $kXT$ ile bölersek
+\[
+  \frac{T'(t)}{k\,T(t)}=\frac{X''(x)}{X(x)}=-\lambda
+\]
+olur. Sol yan yalnız $t$'ye, orta kısım yalnız $x$'e bağlı olduğundan ikisi
+de aynı $-\lambda$ sabitine eşittir. Böylece
+\[
+  X''+\lambda X=0,\qquad T'+\lambda k\,T=0
+\]
+adi diferansiyel denklemleri bulunur.
+
+\paragraph{Özdeğer problemi.}
+Sınır koşulları $X(0)T(t)=0$ ve $X(L)T(t)=0$ ifadelerini verir. $T\equiv0$
+çözümü işe yaramadığından $X(0)=X(L)=0$ olmalıdır. Bu, dalga denkleminde
+çözdüğümüz özdeğer problemiyle aynıdır. $\lambda\le0$ için yalnızca sıfır
+çözümü vardır; $\lambda>0$ için ise
+\[
+  \lambda_n=\Big(\frac{n\pi}{L}\Big)^2,\qquad X_n(x)=\sin\frac{n\pi x}{L},
+  \qquad n=1,2,3,\dots
+\]
+bulunur.
+
+\paragraph{Zaman denklemi ve süperpozisyon.}
+Her $n$ için $T'+\lambda_nkT=0$ denkleminin çözümü
+$T_n(t)=e^{-k\lambda_nt}$'dir. Dalga denklemindeki salınımlı kosinüs ve
+sinüslerin yerini burada azalan üstel fonksiyonlar alır. Denklem ve sınır
+koşulları lineer ve homojen olduğundan
+\begin{equation}\label{eq:isiseri}
+  u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-k(n\pi/L)^2t}\,\sin\frac{n\pi x}{L}
+\end{equation}
+toplamı da denklemi ve sınır koşullarını sağlar. $t=0$ yazılırsa
+\[
+  f(x)=\sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{L}
+\]
+olmalıdır. Her iki yan $\sin(m\pi x/L)$ ile çarpılıp $0$'dan $L$'ye
+integrallenirse, sinüslerin dikliğinden yalnızca $n=m$ terimi kalır.
+
+\begin{teorem}[Isı denkleminin Fourier serisi çözümü][teo:isiseri]
+$f$ sürekli, parçalı türevlenebilir ve $f(0)=f(L)=0$ ise
+\eqref{eq:isiproblem} probleminin çözümü \eqref{eq:isiseri} serisidir;
+burada
+\begin{equation}\label{eq:isikatsayi}
+  b_n=\frac2L\int_0^Lf(x)\sin\frac{n\pi x}{L}\,dx,\qquad n=1,2,3,\dots
+\end{equation}
+\end{teorem}
+
+Seri, her $t>0$ için çok hızlı yakınsar: $n$. terim $e^{-kn^2\pi^2t/L^2}$
+çarpanını taşır ve bu çarpan $n$ büyüdükçe son derece hızlı küçülür. Bu
+yüzden $f$ köşeli, hatta süreksiz olsa bile $t>0$ için $u$ sonsuz kez
+türevlenebilir bir fonksiyondur. Isı denklemi başlangıçtaki pürüzleri
+anında düzeltir.
+
+\begin{ornek}[Tek terimli başlangıç verisi][orn:isi1]
+Aşağıdaki başlangıç ve sınır değer problemini çözünüz:
+\[
+  u_t=u_{xx}\ \ (0<x<\pi),\qquad u(x,0)=\sin x,\qquad u(0,t)=u(\pi,t)=0 .
+\]
+
+\cozum $k=1$ ve $L=\pi$ olduğundan $\lambda_n=n^2$ ve özfonksiyonlar
+$\sin nx$'tir. \eqref{eq:isikatsayi}'ten
+\[
+  b_n=\frac2\pi\int_0^\pi\sin x\,\sin nx\,dx=
+  \begin{cases}1, & n=1,\\ 0, & n\neq1\end{cases}
+\]
+bulunur. Serinin yalnızca ilk terimi kalır:
+\[
+  u(x,t)=e^{-t}\sin x\formulbitti
+\]
+\end{ornek}
+
+Sonuç, sıcaklık dağılımının biçimini koruyup yalnızca genliğinin üstel
+olarak azaldığını söylüyor. Bu, dalga denklemindeki durağan dalganın ısı
+denklemindeki karşılığıdır: salınım yerine sönüm vardır.
+
+\begin{ornek}[İki modun farklı hızlarla sönmesi][orn:isi2]
+Aşağıdaki başlangıç ve sınır değer problemini çözünüz:
+\[
+  u_t=u_{xx}\ \ (0<x<\pi),\quad u(x,0)=3\sin2x-\sin5x,\quad u(0,t)=u(\pi,t)=0 .
+\]
+
+\cozum Başlangıç verisi zaten özfonksiyonlar cinsinden yazılmıştır;
+integral almadan $b_2=3$ ve $b_5=-1$ okunur. $\lambda_2=4$ ve $\lambda_5=25$
+olduğundan
+\[
+  u(x,t)=3e^{-4t}\sin2x-e^{-25t}\sin5x
+\]
+bulunur. İkinci terimin genliğinin birincininkine oranı $\tfrac13e^{-21t}$'dir;
+örneğin $t=0.2$ anında bu oran yaklaşık $0.005$'tir. Kısa bir süre sonra
+sıcaklık dağılımı neredeyse yalnızca $3e^{-4t}\sin2x$ olur. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Parabol biçimli başlangıç sıcaklığı][orn:isi3]
+Aşağıdaki başlangıç ve sınır değer problemini çözünüz:
+\[
+  u_t=u_{xx}\ \ (0<x<\pi),\qquad u(x,0)=x(\pi-x),\qquad u(0,t)=u(\pi,t)=0 .
+\]
+
+\cozum Katsayıları kısmi integrasyonla hesaplayalım:
+\[
+  b_n=\frac2\pi\int_0^\pi x(\pi-x)\sin nx\,dx=\frac{4\big(1-(-1)^n\big)}{\pi n^3}.
+\]
+Çift $n$ için $b_n=0$, tek $n=2m-1$ için $b_n=8/\big(\pi(2m-1)^3\big)$'tür.
+Dolayısıyla
+\[
+  u(x,t)=\frac8\pi\sum_{m=1}^{\infty}\frac{e^{-(2m-1)^2t}}{(2m-1)^3}\,
+  \sin(2m-1)x\formulbitti
+\]
+\end{ornek}
+
+Bu çözümde ilk terimin katsayısı $8/\pi\approx2.546$, ikinci terimin
+katsayısı ise $8/(27\pi)\approx0.094$'tür; üstelik ikinci terim
+$e^{-9t}$ ile söner. Bu yüzden $t=0$'da bile tek terim, en yüksek sıcaklık
+olan $\pi^2/4\approx2.467$ değerine yakın bir sonuç ($8/\pi\approx2.546$,
+yaklaşık \%3 farkla) verir. Şekil
+\ref{fig:isiprofil}'de çözümün farklı anlardaki profilleri, Şekil
+\ref{fig:sonme}'te ise ilk üç modun sönme çarpanları görülüyor.
+
+Pratik hesaplarda bu durum büyük kolaylık sağlar. Örneğin $t=0.1$ anında
+üçüncü terimin, yani $n=5$ teriminin katsayısı
+$\tfrac8{125\pi}\,e^{-2.5}\approx0.0017$'dir. Dolayısıyla serinin ilk iki
+terimi, sıcaklığı yaklaşık $0.002$ duyarlılıkla verir; $t=0.13$ anında bu
+hata $0.0008$'e, yani binde birin altına iner. $t$ büyüdükçe
+gereken terim sayısı daha da azalır ve $t\ge1$ için tek terim yeterlidir.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.6cm,height=5cm,xmin=0,xmax=3.1416,ymin=0,ymax=3.6,
+    xtick={1.5708,3.1416},xticklabels={$\pi/2$,$\pi$},ytick={1,2},
+    legend style={at={(0.5,0.99)},anchor=north,legend columns=2,font=\scriptsize}]
+  \addplot[ktdkirmizi,line width=1.2pt,domain=0:3.1416,samples=60] {x*(pi-x)};
+  \addplot[ktdturuncu,line width=1.1pt,domain=0:3.1416,samples=60]
+    {8/pi*(exp(-0.3)*sin(deg(x))+exp(-2.7)*sin(deg(3*x))/27+exp(-7.5)*sin(deg(5*x))/125)};
+  \addplot[ktdmavi,line width=1.1pt,domain=0:3.1416,samples=60]
+    {8/pi*(exp(-1)*sin(deg(x))+exp(-9)*sin(deg(3*x))/27)};
+  \addplot[ktdmavi!50,line width=1.1pt,domain=0:3.1416,samples=60]
+    {8/pi*exp(-2)*sin(deg(x))};
+  \legend{$t=0$,$t=0.3$,$t=1$,$t=2$}
+\end{axis}
+\end{tikzpicture}
+\caption[Isı denkleminde sıcaklık profilleri]{Örnek~\ref{orn:isi3}:
+sıcaklık profilleri zamanla alçalır ve $\sin x$ biçimine yaklaşır.}
+\label{fig:isiprofil}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.6cm,height=5cm,xmin=0,xmax=1.5,ymin=0,ymax=1.08,
+    xlabel=$t$,ytick={0,0.5,1},xtick={0,0.5,1,1.5},
+    legend style={at={(0.99,0.99)},anchor=north east,font=\scriptsize}]
+  \addplot[ktdmavi,line width=1.2pt,domain=0:1.5,samples=60] {exp(-x)};
+  \addplot[ktdturuncu,line width=1.2pt,domain=0:1.5,samples=60] {exp(-4*x)};
+  \addplot[ktdkirmizi,line width=1.2pt,domain=0:1.5,samples=60] {exp(-9*x)};
+  \legend{$e^{-t}$,$e^{-4t}$,$e^{-9t}$}
+\end{axis}
+\end{tikzpicture}
+\caption[Modların sönme hızları]{İlk üç modun sönme çarpanları ($k=1$,
+$L=\pi$). Yüksek modlar çok daha hızlı söner.}
+\label{fig:sonme}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Homojen Olmayan Sınır Koşulları}
+\label{sec:kararli}
+
+Uçlar sıfır yerine sabit $T_1$ ve $T_2$ sıcaklıklarında tutulursa, yani
+\[
+  u(0,t)=T_1,\qquad u(L,t)=T_2
+\]
+ise, değişkenlerine ayırma doğrudan uygulanamaz. Çünkü $X(0)T(t)=T_1$
+eşitliği her $t$ için sağlanamaz. Bu güçlük fiziksel bir sezgiyle aşılır:
+yeterince uzun süre beklenirse sıcaklık zamanla değişmeyen bir dağılıma
+oturur. Bu dağılıma \terim{kararlı durum çözümü} denir ve $v(x)$ ile
+gösterilir. $v$ zamana bağlı olmadığından $v_t=0$, dolayısıyla $v''=0$
+olur. Sınır koşullarıyla birlikte
+\[
+  v(x)=T_1+(T_2-T_1)\,\frac xL
+\]
+bulunur. Şimdi $w=u-v$ farkını tanımlayalım. $v$ denklemi sağladığı için
+$w$ de ısı denklemini sağlar. Üstelik $w(0,t)=w(L,t)=0$'dır ve başlangıç
+koşulu $w(x,0)=f(x)-v(x)$ olur. Böylece $w$ için \eqref{eq:isiproblem}
+türünde, sınır koşulları homojen bir problem elde ederiz.
+
+\begin{yontem}[Homojen olmayan sabit sınır koşulları]
+\begin{enumerate}[leftmargin=1.4em,itemsep=1pt]
+  \item $v''=0$, $v(0)=T_1$, $v(L)=T_2$ problemini çözerek kararlı durumu
+        bulun.
+  \item $w=u-v$ için başlangıç verisi $f-v$ olan homojen problemi
+        Teorem~\ref{teo:isiseri} ile çözün.
+  \item $u=v+w$ yazın. $t\to\infty$ iken $w\to0$ olduğundan $u\to v$'dir.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Bir ucu ısıtılan çubuk][orn:isikararli]
+Aşağıdaki başlangıç ve sınır değer problemini çözünüz:
+\[
+  u_t=u_{xx}\ \ (0<x<1),\qquad u(x,0)=0,\qquad u(0,t)=0,\ \ u(1,t)=1 .
+\]
+
+\cozum Kararlı durum $v(x)=x$'tir. $w=u-x$ için başlangıç verisi
+$w(x,0)=-x$ olur. Katsayılar
+\[
+  b_n=2\int_0^1(-x)\sin n\pi x\,dx=\frac{2(-1)^n}{n\pi}
+\]
+olarak bulunur. Böylece
+\[
+  u(x,t)=x+\frac2\pi\sum_{n=1}^{\infty}\frac{(-1)^n}{n}\,
+  e^{-n^2\pi^2t}\sin n\pi x\formulbitti
+\]
+\end{ornek}
+
+Başlangıçta çubuğun her yeri sıfır sıcaklıktadır. Zaman ilerledikçe ısı
+sağ uçtan içeri girer ve dağılım doğrusal $v(x)=x$ profiline yaklaşır. En
+yavaş sönen terim $e^{-\pi^2t}$'dir; örneğin $t=0.5$ anında bu çarpan
+yaklaşık $0.007$'dir. Yani yarım birim zaman sonra çubuk pratikte kararlı
+duruma ulaşmıştır.
+
+% ---------------------------------------------------------------------
+\section{Uçları Yalıtılmış Çubuk}
+\label{sec:isineumann}
+
+Şimdi uçlardan da ısı kaçmadığını varsayalım:
+\begin{equation}\label{eq:isineumann}
+  u_t-k\,u_{xx}=0,\qquad u(x,0)=f(x),\qquad u_x(0,t)=u_x(L,t)=0 .
+\end{equation}
+Değişkenlerine ayırma yine $X''+\lambda X=0$ denklemini verir, ancak sınır
+koşulları bu kez $X'(0)=X'(L)=0$'dır. Üç durumu inceleyelim.
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item $\lambda<0$ için yalnızca sıfır çözümü vardır.
+  \item $\lambda=0$ için $X=a+bx$ olur ve $X'=b=0$ bulunur. Bu kez sabit
+        fonksiyon bir özfonksiyondur: $\lambda_0=0$, $X_0=1$.
+  \item $\lambda=\mu^2>0$ için $X=a\cos\mu x+b\sin\mu x$ çözümünde
+        $X'(0)=b\mu=0$ olduğundan $b=0$ olur. $X'(L)=-a\mu\sin\mu L=0$
+        koşulu ise $\mu L=n\pi$ verir.
+\end{itemize}
+Böylece özfonksiyonlar $\cos(n\pi x/L)$, $n=0,1,2,\dots$ olur ve çözüm
+\begin{equation}\label{eq:isikosinus}
+  u(x,t)=\frac{a_0}2+\sum_{n=1}^{\infty}a_n\,e^{-k(n\pi/L)^2t}\cos\frac{n\pi x}{L},
+  \qquad a_n=\frac2L\int_0^Lf(x)\cos\frac{n\pi x}{L}\,dx
+\end{equation}
+biçiminde bulunur. $t\to\infty$ iken bütün üstel terimler söner ve
+\[
+  u(x,t)\to\frac{a_0}2=\frac1L\int_0^Lf(x)\,dx
+\]
+olur. Yani yalıtılmış bir çubuğun sıcaklığı, başlangıçtaki sıcaklığın
+ortalamasına yaklaşır. Bu, toplam ısı enerjisinin korunduğunu söyleyen
+fiziksel sezgiyle uyumludur.
+
+\begin{ornek}[Yalıtılmış çubukta dengelenme][orn:isineumann]
+Aşağıdaki başlangıç ve sınır değer problemini çözünüz:
+\[
+  u_t=u_{xx}\ \ (0<x<\pi),\qquad u(x,0)=x,\qquad u_x(0,t)=u_x(\pi,t)=0 .
+\]
+
+\cozum $L=\pi$ olduğundan özfonksiyonlar $\cos nx$'tir. Sabit terim
+\[
+  \frac{a_0}2=\frac1\pi\int_0^\pi x\,dx=\frac\pi2
+\]
+olarak bulunur. $n\ge1$ için kısmi integrasyonla
+\[
+  a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2\big((-1)^n-1\big)}{\pi n^2}
+\]
+elde edilir. Bu sayı çift $n$ için sıfır, tek $n=2m-1$ için
+$-4/\big(\pi(2m-1)^2\big)$'dir. Sonuç olarak
+\[
+  u(x,t)=\frac\pi2-\frac4\pi\sum_{m=1}^{\infty}
+  \frac{e^{-(2m-1)^2t}}{(2m-1)^2}\cos(2m-1)x\formulbitti
+\]
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Çözümün Tekliği}
+\label{sec:isiteklik}
+
+Bulduğumuz seri çözümünün tek çözüm olduğunu göstermek için
+\terim{enerji yöntemi} adı verilen bir fikir kullanacağız.
+
+\begin{teorem}[Teklik][teo:isiteklik]
+\eqref{eq:isiproblem} probleminin, $0\le x\le L$, $t\ge0$ bölgesinde
+sürekli, $x$'e göre iki kez ve $t$'ye göre bir kez sürekli türevlenebilir
+en fazla bir çözümü vardır.
+\end{teorem}
+
+\noindent\textit{Kanıt.} $u_1$ ve $u_2$ iki çözüm olsun ve
+$w=u_1-u_2$ diyelim. Problem lineer olduğundan $w$,
+\[
+  w_t-k\,w_{xx}=0,\qquad w(x,0)=0,\qquad w(0,t)=w(L,t)=0
+\]
+problemini sağlar. Şimdi
+\[
+  E(t)=\frac1{2k}\int_0^Lw^2(x,t)\,dx
+\]
+fonksiyonunu tanımlayalım. $t$'ye göre türev alıp denklemi kullanırsak
+\[
+  E'(t)=\frac1k\int_0^Lw\,w_t\,dx=\int_0^Lw\,w_{xx}\,dx
+\]
+olur. Kısmi integrasyon uygulanırsa ve sınır koşulları kullanılırsa
+\[
+  E'(t)=\big[w\,w_x\big]_0^L-\int_0^Lw_x^2\,dx=-\int_0^Lw_x^2\,dx\le0
+\]
+bulunur. Yani $E$ artmayan bir fonksiyondur ve $E(t)\le E(0)$'dır.
+Başlangıç koşulundan $E(0)=0$ olur. Öte yandan $E(t)\ge0$ olduğu
+tanımından açıktır. Bu iki eşitsizlik birlikte $E(t)=0$ verir. $w$ sürekli
+olduğundan bu ancak $w\equiv0$ ile mümkündür; yani $u_1=u_2$'dir.
+\hfill$\square$
+
+\begin{notkutusu}[Maksimum ilkesi]
+Isı denkleminin bir başka önemli özelliği \terim{maksimum ilkesi}dir:
+$0\le x\le L$, $0\le t\le T$ dikdörtgeninde bir çözümün en büyük (ve en
+küçük) değeri ya $t=0$ anında ya da $x=0$, $x=L$ uçlarında alınır. Yani
+çubuğun içinde kendiliğinden bir ``sıcak nokta'' oluşamaz. Teklik bu
+ilkeden de çıkarılabilir.
+\end{notkutusu}
+
+% ---------------------------------------------------------------------
+\section{Isı ve Dalga Denklemlerinin Karşılaştırılması}
+\label{sec:karsilastirma}
+
+İki denklemin uçları sabit tel ve çubuk için bulduğumuz çözümleri
+yapıca birbirine çok benzer: ikisi de $\sin(n\pi x/L)$ özfonksiyonlarının
+serisidir. Fark zaman çarpanlarındadır. Dalga denkleminde her mod
+$\cos\omega_nt$ ve $\sin\omega_nt$ ile sonsuza kadar salınır; ısı
+denkleminde ise $e^{-k\lambda_nt}$ ile söner. Bu küçük fark iki denklemin
+davranışını kökten değiştirir (Tablo~\ref{tab:isidalga}).
+
+\begin{table}[tbp]
+\centering
+\caption[Isı ve dalga denklemlerinin karşılaştırılması]{Isı ve dalga
+denklemlerinin temel özellikleri.}
+\label{tab:isidalga}
+\small
+\begin{tabularx}{\linewidth}{@{}l X X@{}}
+  \toprule
+  Özellik & Dalga denklemi & Isı denklemi \\
+  \midrule
+  Tip & Hiperbolik & Parabolik \\
+  Başlangıç koşulu & İki: $u$ ve $u_t$ & Bir: $u$ \\
+  Zaman çarpanı & $\cos\omega_nt$, $\sin\omega_nt$ (salınım) & $e^{-k\lambda_nt}$ (sönüm) \\
+  Yayılma hızı & Sonlu: $c$ & Sınırsız (her nokta hemen etkilenir) \\
+  Pürüzler & Korunur ve taşınır & Anında düzelir \\
+  Zamanda geriye gitmek & Mümkün ($t\to-t$ simetrisi) & Kararsız; iyi kurulmuş değil \\
+  Uzun süre sonra & Salınım sürer & Kararlı duruma yaklaşır \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+Özellikle yayılma hızı farkı dikkat çekicidir. Dalga denkleminde bir
+noktadaki bozulma ancak $c$ hızıyla uzaklara ulaşır. Isı denkleminde ise
+çubuğun bir ucuna dokunulduğu anda diğer uçtaki sıcaklık da, çok az da
+olsa, hemen değişir. Bu, Fourier yasasının mikroskobik ölçekte tam
+doğru olmamasından kaynaklanan matematiksel bir idealleştirmedir; ama
+günlük ölçeklerde çok iyi sonuç verir.
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+\label{sec:ozet7}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item Yalıtılmış ince bir çubukta sıcaklık $u_t=k\,u_{xx}$ denklemini
+        sağlar; denklem enerjinin korunumu ve Fourier yasasından çıkar.
+  \item Uçları sıfır sıcaklıktaki çubuğun çözümü
+        $\sum b_n\,e^{-k(n\pi/L)^2t}\sin(n\pi x/L)$ serisidir; $b_n$,
+        $f$'nin Fourier sinüs katsayılarıdır.
+  \item Yüksek modlar çok hızlı söndüğünden çözüm $t>0$ için pürüzsüzdür
+        ve kısa sürede ilk moda benzer.
+  \item Sabit uç sıcaklıkları, doğrusal kararlı durum çözümü çıkarılarak
+        homojen hâle getirilir.
+  \item Uçları yalıtılmış çubukta kosinüs serisi kullanılır ve sıcaklık
+        başlangıçtaki ortalamaya yaklaşır.
+  \item Çözümün tekliği enerji yöntemiyle kanıtlanır.
+\end{itemize}
+\end{ozet}
+
+Kararlı durum çözümünü bulurken iki boyutlu bir levhayı düşünseydik $v''=0$
+denkleminin yerini $v_{xx}+v_{yy}=0$ alırdı. Bu, bir sonraki bölümün konusu
+olan Laplace denklemidir. Orada da değişkenlerine ayırma yöntemini
+kullanacağız; ancak bu kez zaman yerine ikinci bir uzay değişkeni olacak.
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma7}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Uçları sıfır sıcaklıkta}
+
+\begin{alistirma}{1}
+$u=e^{-kn^2t}\sin nx$ fonksiyonunun her $n$ tam sayısı için
+$u_t=k\,u_{xx}$ denklemini ve $u(0,t)=u(\pi,t)=0$ koşullarını sağladığını
+gösteriniz.
+\cevap{$u_t=-kn^2u$ ve $u_{xx}=-n^2u$; ayrıca $\sin0=\sin n\pi=0$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$0<x<\pi$ aralığında $u_t=u_{xx}$ denklemini $u(x,0)=\sin3x$ ve
+$u(0,t)=u(\pi,t)=0$ koşullarıyla çözünüz.
+\cevap{$u=e^{-9t}\sin3x$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$0<x<1$ aralığında $u_t=2u_{xx}$ denklemini, $u(0,t)=u(1,t)=0$ sınır
+koşulları ve $u(x,0)=\sin\pi x+4\sin3\pi x$ başlangıç koşuluyla
+çözünüz.
+\cevap{$u=e^{-2\pi^2t}\sin\pi x+4e^{-18\pi^2t}\sin3\pi x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<\pi$ aralığında $u_t=u_{xx}$ denklemini, $u(x,0)=1$ başlangıç
+koşulu ve $u(0,t)=u(\pi,t)=0$ sınır koşullarıyla çözünüz.
+\cevap{$u=\tfrac4\pi\sum_{m\ge1}e^{-(2m-1)^2t}\sin\big((2m-1)x\big)/(2m-1)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<1$ aralığında $u_t=u_{xx}$ denklemini, $u(x,0)=x$ başlangıç koşulu
+ve $u(0,t)=u(1,t)=0$ sınır koşullarıyla çözünüz.
+\cevap{$u=\tfrac2\pi\sum_{n\ge1}(-1)^{n+1}e^{-n^2\pi^2t}\sin(n\pi x)/n$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+\eqref{eq:isiseri} çözümünün ilk teriminin genliği ne kadar sürede
+başlangıç değerinin yarısına iner? Bu süre $L$'ye ve $k$'ya nasıl
+bağlıdır?
+\cevap{$t=L^2\ln2/(k\pi^2)$. Çubuk iki kat uzun olursa süre dört katına
+çıkar; $k$ iki katına çıkarsa süre yarıya iner.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$u_t=u_{xx}-h\,u$ ($h>0$ sabit) denklemi, yan yüzeyden çevreye ısı kaybını
+anlatır. $u=e^{-ht}v$ dönüşümüyle $v$'nin ısı denklemini sağladığını
+gösteriniz. $0<x<\pi$, $u(x,0)=\sin x$, $u(0,t)=u(\pi,t)=0$ için çözümü
+bulunuz.
+\cevap{$v_t=v_{xx}$; $u=e^{-(1+h)t}\sin x$.}
+\end{alistirma}
+
+\subsection*{Homojen olmayan sınır koşulları}
+
+\begin{alistirma}{1}
+Uçları $T_1$ ve $T_2$ sıcaklıklarında tutulan, uzunluğu $L$ olan çubuğun
+kararlı durum sıcaklığını bulunuz. $T_1=1$, $T_2=3$, $L=1$ için yazınız.
+\cevap{$v=T_1+(T_2-T_1)x/L$; $v=1+2x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$0<x<\pi$ aralığında $u_t=u_{xx}$ denklemini $u(0,t)=0$, $u(\pi,t)=\pi$ ve
+$u(x,0)=x+\sin x$ koşullarıyla çözünüz.
+\cevap{$v=x$, $w(x,0)=\sin x$; $u=x+e^{-t}\sin x$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Örnek~\ref{orn:isikararli}'teki çubuğun orta noktasının sıcaklığı hangi
+değere yaklaşır? Serinin yalnızca ilk sıfırdan farklı terimini kullanarak
+sıcaklığın son değerine $0.01$ kadar yaklaşması için geçen süreyi
+tahmin ediniz.
+\cevap{Sıcaklık $\tfrac12$'ye yaklaşır. $x=\tfrac12$'de çift $n$ terimleri sıfırdır; ilk
+terim $-\tfrac2\pi e^{-\pi^2t}$ olup $\tfrac2\pi e^{-\pi^2t}=0.01$'den
+$t\approx0.42$.}
+\end{alistirma}
+
+\subsection*{Uçları yalıtılmış çubuk ve diğer koşullar}
+
+\begin{alistirma}{1}
+$0<x<\pi$ aralığında $u_t=u_{xx}$ denklemini $u_x(0,t)=u_x(\pi,t)=0$ ve
+$u(x,0)=1+\cos2x$ koşullarıyla çözünüz.
+\cevap{$u=1+e^{-4t}\cos2x$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+Aynı problemi $u(x,0)=\cos^2x$ için çözünüz. Sıcaklık hangi değere
+yaklaşır?
+\cevap{$\cos^2x=\tfrac12+\tfrac12\cos2x$; $u=\tfrac12+\tfrac12e^{-4t}\cos2x$;
+$\tfrac12$'ye yaklaşır.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+\eqref{eq:isineumann} probleminin çözümü için $\displaystyle
+Q(t)=\int_0^Lu(x,t)\,dx$ toplam ısısının zamanla değişmediğini gösteriniz.
+\cevap{$Q'(t)=\int_0^Lku_{xx}\,dx=k\big[u_x\big]_0^L=0$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Bir ucu sıfır sıcaklıkta, diğer ucu yalıtılmış çubuk için, yani
+$X(0)=0$, $X'(L)=0$ koşullarıyla $X''+\lambda X=0$ probleminin
+özdeğerlerini ve özfonksiyonlarını bulunuz.
+\cevap{$\lambda_n=\Big(\dfrac{(2n-1)\pi}{2L}\Big)^2$,
+$X_n=\sin\dfrac{(2n-1)\pi x}{2L}$, $n=1,2,\dots$}
+\end{alistirma}
+
+\begin{alistirma}{3}
+Enerji yöntemini kullanarak \eqref{eq:isineumann} probleminin en fazla
+bir çözümü olduğunu gösteriniz.
+\cevap{$w=u_1-u_2$ için $E=\tfrac1{2k}\int w^2$; $E'=[ww_x]_0^L-\int
+w_x^2\le0$ çünkü $w_x=0$ uçlarda. $E(0)=0$, $E\ge0$ olduğundan $w\equiv0$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{G.~Strang (MIT OCW) --- ``Heat Equation''}
+  {https://www.youtube.com/watch?v=i8rnEl8O-r0}
+  {Isı denkleminin Fourier serisiyle çözümü ve modların sönmesi
+   (İngilizce).}
+\webkaynak{P.~Dawkins --- \emph{Paul's Online Notes}, ``Solving the Heat
+  Equation''}
+  {https://tutorial.math.lamar.edu/Classes/DE/SolvingHeatEquation.aspx}
+  {Dirichlet, Neumann ve karışık koşullar için çözülmüş örnekler.}
+\webkaynak{M.~Grigoryan (UCSB) --- Math 124A, Ders~17--18}
+  {https://web.math.ucsb.edu/~grigoryan/124A/lectures.html}
+  {Dirichlet ve Neumann koşullarıyla değişkenlerine ayırma.}
+\webkaynak{J.~Feldman (UBC) --- ``Solution of the Heat Equation by
+  Separation of Variables''}
+  {https://personal.math.ubc.ca/~feldman/m267/heatSln.pdf}
+  {Isı denkleminin türetilmesi ve seri çözümü üzerine kısa notlar.}
+\end{kaynaklar}

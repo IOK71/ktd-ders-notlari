@@ -1,0 +1,804 @@
+\chapter{Birinci Basamaktan Lineer ve Yarı Lineer Denklemler}
+
+\begin{kullanilan}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Sabit katsayılı $au_x+bu_y=0$ denkleminin genel çözümü $u=f(bx-ay)$
+        (Kısım~\dn{sec:sabitkatsayi}, denklem~\dneq{eq:sabitcozum}).
+  \item $Au_x+Bu_y+Cu=G$ için karakteristik denklem $dy/dx=B/A$ ve
+        $\xi=x$, $\eta=\psi(x,y)$ dönüşümü (Kısım~\dn{sec:lineer1}).
+  \item Lagrange denklemi $Pp+Qq=R$: yardımcı sistem
+        $\frac{dx}{P}=\frac{dy}{Q}=\frac{dz}{R}$, iki bağımsız ilk integralden
+        genel çözüm $F(u,v)=0$ (Teorem~\dn{teo:lagrangeyontemi}).
+  \item Cauchy problemi için yöntem (Kısım~\dn{sec:cauchy}) ve
+        $J=x'Q-y'P$ koşulu (Teorem~\dn{teo:cauchy}).
+  \item Dik yüzeyler: $f(x,y,z)=c$ ailesine dik yüzeyler
+        $f_xp+f_yq=f_z$ denklemini sağlar (denklem~\dneq{eq:dikkosul}).
+  \item $n$ değişkenli denklemler için yardımcı sistem
+        (Kısım~\dn{sec:ndegisken}).
+\end{itemize}
+\end{kullanilan}
+
+% =====================================================================
+\kisim{Lineer denklemler}
+
+\begin{soru}{1}
+$3u_x+2u_y=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Geometrik anlam} Sol taraf $(3,2)\cdot\nabla u$ iç çarpımıdır. Denklem,
+$u$'nun $(3,2)$ doğrultusundaki türevinin sıfır olduğunu, yani $u$'nun bu
+doğrultudaki her doğru boyunca sabit kaldığını söyler.
+
+\adim{Karakteristik doğrular} Karakteristik denklem
+\[
+  \frac{dy}{dx}=\frac{2}{3}\quad\Longrightarrow\quad 3y=2x+\text{sabit}
+  \quad\Longrightarrow\quad 2x-3y=c .
+\]
+
+\adim{Genel çözüm} $u$ her $2x-3y=c$ doğrusu üzerinde sabit olduğundan yalnızca
+$c$'ye bağlıdır:
+\[
+  u(x,y)=f(2x-3y),\qquad f\ \text{keyfi}.
+\]
+Bu, \dneq{eq:sabitcozum} formülünün $a=3$, $b=2$ için yazılmış hâlidir.
+
+\saglama $u_x=2f'$, $u_y=-3f'$ olduğundan $3u_x+2u_y=6f'-6f'=0$.
+
+\begin{sonuc}
+$u(x,y)=f(2x-3y)$, \;$f$ türevlenebilir keyfi bir fonksiyon.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+Aşağıdaki başlangıç değer problemini çözünüz:
+\[
+  u_x+2u_y=0,\qquad u(x,0)=\sin x .
+\]
+\end{soru}
+
+\cozum
+\adim{Genel çözüm} $a=1$ ve $b=2$ olduğundan \dneq{eq:sabitcozum} formülü
+\[
+  u=f(bx-ay)=f(2x-y)
+\]
+verir.
+
+\adim{Başlangıç koşulu} $y=0$ yazalım:
+\[
+  u(x,0)=f(2x)=\sin x .
+\]
+$s=2x$ dersek $x=s/2$ ve $f(s)=\sin(s/2)$ bulunur.
+
+\adim{Çözüm} $f$'nin argümanına $2x-y$ yazarız:
+\[
+  u(x,y)=\sin\frac{2x-y}{2}=\sin\Big(x-\frac y2\Big).
+\]
+
+\saglama $u_x=\cos(x-\tfrac y2)$, $u_y=-\tfrac12\cos(x-\tfrac y2)$ olduğundan
+$u_x+2u_y=0$. Ayrıca $u(x,0)=\sin x$.
+
+\begin{uyari}
+Sık yapılan hata $f(s)=\sin s$ alıp $u=\sin(2x-y)$ yazmaktır. Bu fonksiyon
+denklemi sağlar ama $u(x,0)=\sin 2x\neq\sin x$ olur. Başlangıç koşulundaki
+fonksiyonun argümanı ile genel çözümdeki argüman her zaman karşılaştırılmalıdır.
+\end{uyari}
+
+\begin{sonuc}
+$u(x,y)=\sin\Big(x-\dfrac y2\Big)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$u_x+y\,u=0$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Denklemde $u_y$ yoktur ($B=0$). Kısım~\dn{sec:lineer1}'deki nota göre
+karakteristikler $y=\text{sabit}$ doğrularıdır ve dönüşüme gerek yoktur: $y$
+parametre gibi davranır.
+
+\adim{ADD olarak çözme} Sabit bir $y$ için denklem
+\[
+  \frac{du}{dx}+y\,u=0
+\]
+birinci basamaktan lineer ADD'sidir. Değişkenlerine ayırırsak
+$\dfrac{du}{u}=-y\,dx$ ve $\ln|u|=-xy+\text{sabit}$ bulunur.
+
+\adim{Sabitin yerine fonksiyon} ``Sabit'' $y$'ye bağlı olabilir:
+\[
+  u(x,y)=f(y)\,e^{-xy}.
+\]
+($u\equiv0$ çözümü de $f\equiv 0$ seçimiyle bu formülün içindedir.)
+
+\saglama $u_x=-y\,f(y)\,e^{-xy}=-y\,u$, yani $u_x+yu=0$.
+
+\begin{sonuc}
+$u(x,y)=f(y)\,e^{-xy}$, \;$f$ keyfi.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$y\,u_x-x\,u_y=0$ denkleminin genel çözümünü bulunuz. Karakteristik eğriler nelerdir?
+\end{soru}
+
+\cozum Burada $A=y$, $B=-x$, $C=G=0$.
+
+\adim{Karakteristik denklem}
+\[
+  \frac{dy}{dx}=\frac{B}{A}=-\frac{x}{y}
+  \quad\Longrightarrow\quad y\,dy=-x\,dx
+  \quad\Longrightarrow\quad x^2+y^2=c .
+\]
+Burada $y\neq0$ varsaydık; $y=0$ noktalarında $dx/dy=-y/x$ yazılarak aynı
+çemberler bulunur. Karakteristik eğriler merkezi orijinde olan çemberlerdir
+(Şekil~\ref{fig:c2-cember}).
+
+\adim{Genel çözüm} Denklemin sağ tarafı ve $u$'lu terimi olmadığından $u$ her
+karakteristik boyunca sabittir:
+\[
+  u(x,y)=f(x^2+y^2).
+\]
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6cm,height=6cm,xmin=-2.4,xmax=2.4,ymin=-2.4,ymax=2.4,
+    axis equal image,xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty]
+  \foreach \rr in {0.5,1,1.5,2}{
+    \addplot[ktdmavi,thick,domain=0:360,samples=90] ({\rr*cos(x)},{\rr*sin(x)});
+  }
+  \draw[-{Stealth},ktdturuncu,thick] (axis cs:1.41,0.513) -- (axis cs:1.564,0.09);
+  \draw[-{Stealth},ktdturuncu,thick] (axis cs:-0.513,1.41) -- (axis cs:-0.09,1.564);
+  \draw[-{Stealth},ktdturuncu,thick] (axis cs:-1.41,-0.513) -- (axis cs:-1.564,-0.09);
+  \draw[-{Stealth},ktdturuncu,thick] (axis cs:0.513,-1.41) -- (axis cs:0.09,-1.564);
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 2.4: çember karakteristikler]{Alıştırma~2.4:
+karakteristikler $x^2+y^2=c$ çemberleridir. Oklar $(A,B)=(y,-x)$ vektörünü
+gösterir; bu vektör her noktada çembere teğettir ve $u$ bu yönde değişmez.}
+\label{fig:c2-cember}
+\end{figure}
+
+\saglama $u_x=2xf'$, $u_y=2yf'$ olduğundan $yu_x-xu_y=2xyf'-2xyf'=0$.
+
+\begin{notkutusu}
+$(y,-x)$ vektörü $(x,y)$ konum vektörüne diktir; yani denklem $u$'nun açısal
+yöndeki türevinin sıfır olduğunu söyler. Kutupsal koordinatlarda denklem
+$u_\theta=0$ olur ve çözüm yalnız $\rho$'ya bağlıdır. Orijin tekil noktadır:
+orada $A=B=0$ olur ve karakteristik tanımlanamaz.
+\end{notkutusu}
+
+\begin{sonuc}
+Karakteristikler $x^2+y^2=c$ çemberleri; genel çözüm $u(x,y)=f(x^2+y^2)$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$u_x+u_y+u=e^{x+2y}$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Burada $A=B=C=1$ ve $G=e^{x+2y}$. Kısım~\dn{sec:lineer1}'deki yöntemi
+adım adım uygulayalım.
+
+\adim{Karakteristik denklem} $\dfrac{dy}{dx}=\dfrac BA=1$, buradan
+$y-x=c$. O hâlde $\psi(x,y)=y-x$.
+
+\adim{Dönüşüm} $\xi=x$, $\eta=y-x$ olsun. Ters dönüşüm $x=\xi$,
+$y=\eta+\xi$'dir. $u(x,y)=w(\xi,\eta)$ için zincir kuralı
+\[
+  u_x=w_\xi\,\xi_x+w_\eta\,\eta_x=w_\xi-w_\eta,\qquad
+  u_y=w_\xi\,\xi_y+w_\eta\,\eta_y=w_\eta
+\]
+verir. Toplarsak $u_x+u_y=w_\xi$; $w_\eta$ terimleri sadeleşir. Sağ taraf
+\[
+  e^{x+2y}=e^{\xi+2(\eta+\xi)}=e^{3\xi+2\eta}.
+\]
+Dönüşmüş denklem
+\[
+  w_\xi+w=e^{3\xi+2\eta}.
+\]
+
+\adim{ADD'yi çözme} $\eta$ sabit sayılır. İntegrasyon çarpanı $e^{\xi}$:
+\[
+  \big(e^{\xi}w\big)_\xi=e^{4\xi+2\eta}
+  \quad\Longrightarrow\quad
+  e^{\xi}w=\frac14\,e^{4\xi+2\eta}+f(\eta).
+\]
+Buradan
+\[
+  w=\frac14\,e^{3\xi+2\eta}+e^{-\xi}f(\eta).
+\]
+
+\adim{Eski değişkenlere dönüş} $3\xi+2\eta=3x+2(y-x)=x+2y$ olduğundan
+\[
+  u(x,y)=\frac14\,e^{x+2y}+e^{-x}f(y-x).
+\]
+
+\saglama İlk terim için $u_x+u_y+u=\big(\frac14+\frac24+\frac14\big)e^{x+2y}
+=e^{x+2y}$. İkinci terim $v=e^{-x}f(y-x)$ için
+$v_x=-e^{-x}f-e^{-x}f'$ ve $v_y=e^{-x}f'$ olur. Bunlardan
+$v_x+v_y+v=0$ bulunur. Yani ikinci terim homojen denklemin genel çözümü,
+birinci terim ise bir özel çözümdür.
+
+\begin{sonuc}
+$u(x,y)=\dfrac14\,e^{x+2y}+e^{-x}f(y-x)$, \;$f$ keyfi.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$p-2q=3x^2\sin(y+2x)$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Burada $z=z(x,y)$, $A=1$, $B=-2$, $C=0$ ve $G=3x^2\sin(y+2x)$.
+
+\adim{Karakteristikler} $\dfrac{dy}{dx}=-2$, buradan $y+2x=c$. Sağ
+taraftaki $\sin(y+2x)$ çarpanı karakteristikler boyunca sabittir; bu işimizi
+kolaylaştıracak.
+
+\adim{Dönüşüm} $\xi=x$, $\eta=y+2x$ alalım. Zincir kuralıyla
+\[
+  z_x=w_\xi+2w_\eta,\qquad z_y=w_\eta,\qquad z_x-2z_y=w_\xi .
+\]
+Dönüşmüş denklem
+\[
+  w_\xi=3\xi^2\sin\eta .
+\]
+
+\adim{İntegral} $\eta$ sabit tutularak
+\[
+  w=\xi^3\sin\eta+f(\eta).
+\]
+
+\adim{Eski değişkenler}
+\[
+  z(x,y)=x^3\sin(y+2x)+f(y+2x).
+\]
+
+\saglama $p=3x^2\sin(y+2x)+2x^3\cos(y+2x)+2f'$ ve
+$q=x^3\cos(y+2x)+f'$ olur. Buradan
+\[
+  p-2q=3x^2\sin(y+2x).
+\]
+
+\begin{sonuc}
+$z(x,y)=x^3\sin(y+2x)+f(y+2x)$, \;$f$ keyfi.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Yarı lineer denklemler}
+
+\begin{soru}{1}
+$p+q=z$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum Bu bir Lagrange denklemidir: $P=Q=1$, $R=z$.
+
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{1}=\frac{dy}{1}=\frac{dz}{z}.
+\]
+
+\adim{Birinci ilk integral} İlk iki orandan $dx=dy$, yani
+\[
+  u=x-y=c_1 .
+\]
+
+\adim{İkinci ilk integral} Birinci ve üçüncü oranlardan
+$\dfrac{dz}{z}=dx$, yani $\ln|z|=x+\text{sabit}$:
+\[
+  v=z\,e^{-x}=c_2 .
+\]
+$u$ ve $v$ bağımsızdır, çünkü $u$ $z$ içermez, $v$ ise içerir:
+$\jak{u,v}{y,z}=(-1)\cdot e^{-x}\neq 0$.
+
+\adim{Genel çözüm} Teorem~\dn{teo:lagrangeyontemi}'ye göre $F(x-y,\ ze^{-x})=0$.
+Bunu $z$'ye göre çözersek $ze^{-x}=f(x-y)$, yani
+\[
+  z=e^{x}f(x-y).
+\]
+
+\saglama $p=e^xf+e^xf'$, $q=-e^xf'$ ve $p+q=e^xf=z$.
+
+\begin{notkutusu}[Alıştırma 1.11 ile bağlantı]
+Alıştırma~1.11'de $z=e^{y}g(x-y)$ ailesinden $p+q=z$ denklemi elde edilmişti.
+İki aile aynıdır: $e^{x}f(x-y)=e^{y}\,e^{x-y}f(x-y)$ olduğundan
+$g(s)=e^{s}f(s)$ seçmek yeterlidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$z=e^{x}f(x-y)$ \;(veya $F(x-y,\ ze^{-x})=0$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{1}
+$xp+yq=z$ denkleminin genel çözümünü Lagrange yöntemiyle bulunuz ve sonucu
+Bölüm~\dn{bol:temel}'deki Örnek~\dn{orn:konik} ile karşılaştırınız.
+\end{soru}
+
+\cozum $P=x$, $Q=y$, $R=z$. $x\neq0$ bölgesinde çalışalım.
+
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{x}=\frac{dy}{y}=\frac{dz}{z}.
+\]
+
+\adim{İlk integraller} İlk iki orandan $\ln|y|=\ln|x|+\text{sabit}$, yani
+$u=\dfrac yx=c_1$. Birinci ve üçüncü orandan aynı biçimde
+$v=\dfrac zx=c_2$. $v$, $z$ içerdiği hâlde $u$ içermediği için ikisi
+bağımsızdır.
+
+\adim{Genel çözüm} $F\Big(\dfrac yx,\dfrac zx\Big)=0$. İkinci argümana göre
+çözülürse $\dfrac zx=f\Big(\dfrac yx\Big)$, yani
+\[
+  z=x\,f\Big(\frac yx\Big).
+\]
+
+\adim{Karşılaştırma} Örnek~\dn{orn:konik}'de tam tersi yapılmıştı:
+$z=x\,f(y/x)$ ailesinden keyfi fonksiyon yok edilerek $xp+yq=z$ denklemi
+bulunmuştu. Burada Lagrange yöntemi aynı aileyi geri verdi. Geometrik olarak
+çözümler tepesi orijinde olan konilerdir: yardımcı sistemin karakteristikleri
+$(x,y,z)=\lambda(x_0,y_0,z_0)$ biçimindeki, orijinden çıkan ışınlardır ve
+her çözüm yüzeyi bu ışınlardan örülür.
+
+\saglama $\xi=y/x$ dersek
+\[
+  p=f-\frac yx\,f',\qquad q=f'
+\]
+olur. Buradan $xp+yq=xf-yf'+yf'=xf=z$.
+
+\begin{sonuc}
+$F\Big(\dfrac yx,\dfrac zx\Big)=0$, \;yani $z=x\,f\Big(\dfrac yx\Big)$: tepesi
+orijinde olan koniler. Bu, Örnek~\dn{orn:konik}'deki yok etme işleminin
+tersidir.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$yz\,p+zx\,q=xy$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{yz}=\frac{dy}{zx}=\frac{dz}{xy}.
+\]
+
+\adim{Birinci ilk integral} İlk iki oranı eşitleyip içler dışlar çarpımı
+yaparsak $zx\,dx=yz\,dy$. $z\neq0$ ile bölersek $x\,dx=y\,dy$, yani
+\[
+  u=x^2-y^2=c_1 .
+\]
+
+\adim{İkinci ilk integral} İkinci ve üçüncü oranlardan $xy\,dy=zx\,dz$ ve
+$x\neq 0$ ile bölersek $y\,dy=z\,dz$:
+\[
+  v=y^2-z^2=c_2 .
+\]
+
+\adim{Genel çözüm}
+\[
+  F\big(x^2-y^2,\ y^2-z^2\big)=0 .
+\]
+
+\begin{notkutusu}[Başka bir kısa yol]
+Oranların pay ve paydaları sırasıyla $x$, $y$, $z$ ile çarpılırsa üç oran
+\[
+  \frac{x\,dx}{xyz}=\frac{y\,dy}{xyz}=\frac{z\,dz}{xyz}
+\]
+olur, yani $x\,dx=y\,dy=z\,dz$. Buradan iki ilk integral tek satırda okunur.
+Üçüncü olası ilk integral $x^2-z^2=u+v$ bağımsız değildir.
+\end{notkutusu}
+
+\saglama $F(u,v)=u$, yani $x^2-y^2=c$ yüzeyini alalım. Bu yüzey $z$'ye bağlı
+olmadığı için $z$ ekseni boyunca uzanan bir silindirdir; $z=z(x,y)$ biçiminde
+yazılamaz. Bu yüzden $F(u,v)=u-v$ seçelim: $x^2-2y^2+z^2=0$. Kapalı türevle
+$p=-x/z$, $q=2y/z$ bulunur. Buradan
+\[
+  yz\,p+zx\,q=-xy+2xy=xy .
+\]
+
+\begin{sonuc}
+$F\big(x^2-y^2,\ y^2-z^2\big)=0$, \;$F$ keyfi.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$(y+z)\,p+(z+x)\,q=x+y$ denkleminin genel çözümünü bulunuz. (İpucu: oranları
+çıkararak ve toplayarak $d(x-y)$, $d(y-z)$, $d(x+y+z)$ diferansiyellerini elde ediniz.)
+\end{soru}
+
+\cozum
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{y+z}=\frac{dy}{z+x}=\frac{dz}{x+y}.
+\]
+
+\adim{Orantı özelliği} Eşit oranlarda payları ve paydaları aynı sayılarla
+çarpıp toplarsak oran değişmez. Bunu üç kez kullanalım:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $(1,-1,0)$ çarpanları:
+        $\dfrac{dx-dy}{(y+z)-(z+x)}=\dfrac{d(x-y)}{-(x-y)}$,
+  \item $(0,1,-1)$ çarpanları:
+        $\dfrac{dy-dz}{(z+x)-(x+y)}=\dfrac{d(y-z)}{-(y-z)}$,
+  \item $(1,1,1)$ çarpanları:
+        $\dfrac{dx+dy+dz}{2(x+y+z)}=\dfrac{d(x+y+z)}{2(x+y+z)}$.
+\end{itemize}
+Bu üç oran birbirine eşittir.
+
+\adim{Birinci ilk integral} İlk iki oranı eşitlersek
+\[
+  \frac{d(x-y)}{x-y}=\frac{d(y-z)}{y-z}
+  \quad\Longrightarrow\quad \ln|x-y|=\ln|y-z|+\text{sabit},
+\]
+yani
+\[
+  u=\frac{x-y}{y-z}=c_1 .
+\]
+
+\adim{İkinci ilk integral} Birinci ve üçüncü oranı eşitlersek
+\[
+  -\frac{d(x-y)}{x-y}=\frac{d(x+y+z)}{2(x+y+z)}
+  \quad\Longrightarrow\quad
+  -\ln|x-y|=\tfrac12\ln|x+y+z|+\text{sabit}.
+\]
+İki tarafı $2$ ile çarpıp düzenlersek $\ln\big[(x-y)^2\,|x+y+z|\big]=\text{sabit}$:
+\[
+  v=(x+y+z)(x-y)^2=c_2 .
+\]
+
+\adim{Genel çözüm}
+\[
+  F\left(\frac{x-y}{y-z},\ (x+y+z)(x-y)^2\right)=0 .
+\]
+
+\saglama Bir $u$ fonksiyonunun ilk integral olup olmadığını görmenin en hızlı
+yolu, karakteristikler boyunca türevinin sıfır olduğunu, yani
+\[
+  Pu_x+Qu_y+Ru_z=0
+\]
+eşitliğini denetlemektir. $v=(x+y+z)(x-y)^2$ için
+\[
+\begin{gathered}
+  v_x=(x-y)^2+2(x+y+z)(x-y),\qquad v_y=(x-y)^2-2(x+y+z)(x-y),\\
+  v_z=(x-y)^2
+\end{gathered}
+\]
+olur. Buradan
+\[
+  Pv_x+Qv_y+Rv_z=(x-y)^2\cdot 2(x+y+z)+2(x+y+z)(x-y)\,\big[(y+z)-(z+x)\big]=0 .
+\]
+$u$ için de benzer hesap sıfır verir.
+
+\begin{sonuc}
+$F\left(\dfrac{x-y}{y-z},\ (x+y+z)(x-y)^2\right)=0$, \;$F$ keyfi.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$x(y^2-z^2)\,p+y(z^2-x^2)\,q=z(x^2-y^2)$ denkleminin genel çözümünü bulunuz.
+\end{soru}
+
+\cozum
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{x(y^2-z^2)}=\frac{dy}{y(z^2-x^2)}=\frac{dz}{z(x^2-y^2)}.
+\]
+Hiçbir iki oran doğrudan ayrılabilir değil; çarpan yöntemini kullanacağız.
+
+\adim{$x,y,z$ çarpanları} Pay ve paydaları sırasıyla $x$, $y$, $z$ ile çarpıp
+toplarsak yeni payda
+\[
+  x^2(y^2-z^2)+y^2(z^2-x^2)+z^2(x^2-y^2)=0
+\]
+olur. Payda sıfır olduğu hâlde oranın sonlu kalabilmesi için pay da sıfır
+olmalıdır:
+\[
+  x\,dx+y\,dy+z\,dz=0
+  \quad\Longrightarrow\quad u=x^2+y^2+z^2=c_1 .
+\]
+
+\adim{$1/x,1/y,1/z$ çarpanları} Bu kez yeni payda
+\[
+  (y^2-z^2)+(z^2-x^2)+(x^2-y^2)=0
+\]
+olur. Yine pay sıfır olmalıdır:
+\[
+  \frac{dx}{x}+\frac{dy}{y}+\frac{dz}{z}=0
+  \quad\Longrightarrow\quad \ln|xyz|=\text{sabit}
+  \quad\Longrightarrow\quad v=xyz=c_2 .
+\]
+
+\adim{Genel çözüm}
+\[
+  F\big(x^2+y^2+z^2,\ xyz\big)=0 .
+\]
+
+\saglama $v=xyz$ için
+$Pv_x+Qv_y+Rv_z=xyz\big[(y^2-z^2)+(z^2-x^2)+(x^2-y^2)\big]=0$;
+$u=x^2+y^2+z^2$ için de toplam $2\big[x^2(y^2-z^2)+y^2(z^2-x^2)+z^2(x^2-y^2)\big]=0$.
+
+\begin{sonuc}
+$F\big(x^2+y^2+z^2,\ xyz\big)=0$, \;$F$ keyfi.
+\end{sonuc}
+
+% =====================================================================
+\kisim{Cauchy problemi ve dik yüzeyler}
+
+\begin{soru}{2}
+$xp+yq=z$ denkleminin $\Gamma$: $x=t$, $y=1$, $z=t^2$ eğrisinden geçen çözüm
+yüzeyini bulunuz.
+\end{soru}
+
+\cozum Kısım~\dn{sec:cauchy}'teki yöntemi izleyeceğiz.
+
+\adim{İlk integraller} Alıştırma~2.8'den
+\[
+  u=\frac yx=c_1,\qquad v=\frac zx=c_2 .
+\]
+
+\adim{Çözümün varlığı} $\Gamma$ boyunca $x'=1$, $y'=0$, $P=x=t$, $Q=y=1$
+olduğundan
+\[
+  J=x'Q-y'P=1\cdot1-0\cdot t=1\neq0 .
+\]
+Teorem~\dn{teo:cauchy}'ye göre çözüm $\Gamma$'nın yakınında vardır ve tektir.
+
+\adim{$\Gamma$'yı yerine yazma} $t\neq0$ için
+\[
+  c_1=\frac1t,\qquad c_2=\frac{t^2}{t}=t .
+\]
+
+\adim{$t$'yi yok etme} İki eşitliği çarparsak $c_1c_2=1$ bulunur.
+
+\adim{Yüzey} $c_1$ yerine $u$, $c_2$ yerine $v$ yazılırsa
+\[
+  \frac yx\cdot\frac zx=1\quad\Longrightarrow\quad yz=x^2,
+  \qquad\text{yani}\qquad z=\frac{x^2}{y}\quad(y>0).
+\]
+
+\saglama $z=x^2/y$ için $p=2x/y$ ve $q=-x^2/y^2$ olur. Buradan
+\[
+  xp+yq=\frac{2x^2}{y}-\frac{x^2}{y}=\frac{x^2}{y}=z .
+\]
+$\Gamma$ üzerinde $y=1$ olduğundan $z=x^2=t^2$ sağlanır.
+
+\begin{notkutusu}
+Yöntemde $t\neq0$ gerekti, çünkü $u=y/x$ ifadesi $x=0$'da tanımsızdır. Ama
+bulunan $z=x^2/y$ yüzeyi $\Gamma$'nın $t=0$'daki $(0,1,0)$ noktasını da içerir;
+yani çözüm bütün $\Gamma$ boyunca geçerlidir. Çözümün doğal tanım bölgesi,
+$\Gamma$'nın izdüşümü olan $y=1$ doğrusunu içeren $y>0$ yarı düzlemidir.
+\end{notkutusu}
+
+\begin{sonuc}
+$yz=x^2$, \;yani $z=\dfrac{x^2}{y}$ \;($y>0$).
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{2}
+$xy=cz$ ailesine dik yüzeylerin genel denklemini bulunuz.
+\end{soru}
+
+\cozum
+\adim{Aileyi $f(x,y,z)=c$ biçiminde yazma} $z\neq 0$ için
+\[
+  f(x,y,z)=\frac{xy}{z}=c .
+\]
+
+\adim{Diklik koşulu} \dneq{eq:dikkosul} denklemi $f_xp+f_yq=f_z$'dir.
+\[
+  f_x=\frac yz,\qquad f_y=\frac xz,\qquad f_z=-\frac{xy}{z^2}.
+\]
+Yerine yazıp $z^2$ ile çarparsak
+\[
+  yz\,p+xz\,q=-xy .
+\]
+
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{yz}=\frac{dy}{xz}=\frac{dz}{-xy}.
+\]
+
+\adim{İlk integraller} İlk iki orandan $xz\,dx=yz\,dy$, yani $x\,dx=y\,dy$:
+\[
+  u=x^2-y^2=c_1 .
+\]
+Birinci ve üçüncü orandan $-xy\,dx=yz\,dz$, yani $x\,dx=-z\,dz$:
+\[
+  v=x^2+z^2=c_2 .
+\]
+
+\adim{Genel çözüm} Aranan dik yüzeyler
+\[
+  F\big(x^2-y^2,\ x^2+z^2\big)=0 .
+\]
+
+\saglama $F(u,v)=v-u$ seçelim: $y^2+z^2=k$ (dairesel silindir). Kapalı türevle
+$p=0$, $q=-y/z$ olur. Buradan $yz\cdot0+xz\cdot(-y/z)=-xy$ sağlanır.
+Geometrik olarak: $y^2+z^2=k$ silindirinin normali $(0,y,z)$ ve
+$xy=cz$ yüzeyinin normali $(y,x,-c)$ olur. İç çarpım $xy-cz=0$ çıkar; çünkü
+nokta $xy=cz$ üzerindedir.
+
+\begin{sonuc}
+$F\big(x^2-y^2,\ x^2+z^2\big)=0$, \;$F$ keyfi.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$u_x+u_y=0$ denklemi için $y=x$ doğrusu üzerinde $u(x,x)=g(x)$ verilsin.
+Çözümün ancak $g$ sabitse var olduğunu ve bu durumda sonsuz çoklukta çözüm
+bulunduğunu gösteriniz. Sonucu Teorem~\dn{teo:cauchy} ile açıklayınız.
+\end{soru}
+
+\cozum
+\adim{Genel çözüm} $a=b=1$ ile \dneq{eq:sabitcozum} formülü
+\[
+  u(x,y)=f(x-y)
+\]
+verir. Her çözüm bu biçimdedir.
+
+\adim{Varlık için gerek koşul} $y=x$ doğrusu üzerinde $x-y=0$ olduğundan
+\[
+  u(x,x)=f(0)\quad\text{(her $x$ için aynı sayı)}.
+\]
+Koşulun sağlanması için $g(x)=f(0)$, yani $g$ sabit olmalıdır. $g$ sabit
+değilse (ör.\ $g(x)=x$) hiçbir çözüm yoktur.
+
+\adim{Sonsuz çokluk} $g\equiv k$ sabit olsun. $f(0)=k$ olan \emph{her}
+türevlenebilir $f$ için $u=f(x-y)$ hem denklemi hem koşulu sağlar. Örneğin
+\[
+  u=k,\qquad u=k+(x-y),\qquad u=k+\sin(x-y),\qquad u=k\,e^{x-y}
+\]
+hepsi çözümdür. Yani çözüm tek değildir; sonsuz çoklukta çözüm vardır.
+
+\adim{Teorem~\dn{teo:cauchy} ile açıklama} Başlangıç eğrisi
+$\Gamma:\ x=t,\ y=t,\ z=g(t)$ ve $P=Q=1$ olduğundan
+\[
+  J(t)=x'(t)\,Q-y'(t)\,P=1\cdot1-1\cdot1=0 .
+\]
+$J\equiv0$ olduğu için teoremin varlık-teklik koşulu sağlanmaz. Gerçekten
+karakteristik denklem $dy/dx=1$, karakteristikler $y-x=c$ doğrularıdır ve
+$y=x$ bunlardan biridir. Bir karakteristik boyunca $u$ zaten sabit olmak
+zorundadır. Bu yüzden orada keyfi veri verilemez ($g$ sabit değilse çözüm
+yok). Ayrıca veri, karakteristiğin dışındaki değerleri belirlemez ($g$ sabitse
+sonsuz çözüm). Teoremin $J\equiv0$ durumunda söylediği iki olasılık tam olarak
+bunlardır.
+
+\begin{sonuc}
+Genel çözüm $u=f(x-y)$ olduğundan $y=x$ üzerinde $u=f(0)$ sabittir. $g$ sabit
+değilse çözüm yoktur. $g\equiv k$ ise $f(0)=k$ olan her $f$ bir çözüm verir.
+Sebep: $y=x$ bir karakteristiktir, $J=0$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+Yarı lineer $u_t+u\,u_x=0$ denkleminin (viskozitesiz Burgers denklemi)
+$u(x,0)=x$ koşulunu sağlayan çözümünü bulunuz. (İpucu: yardımcı sistem
+$\dfrac{dt}{1}=\dfrac{dx}{u}=\dfrac{du}{0}$'dır.)
+\end{soru}
+
+\cozum Bağımsız değişkenler $t$ ve $x$, bağımlı değişken $u$'dur. Lagrange
+denkleminde $P=1$ ($u_t$'nin katsayısı), $Q=u$ ($u_x$'in katsayısı), $R=0$.
+
+\adim{Birinci ilk integral} $\dfrac{du}{0}$ oranı, karakteristikler boyunca
+$du=0$ olması demektir:
+\[
+  u=c_1 .
+\]
+
+\adim{İkinci ilk integral} $\dfrac{dt}{1}=\dfrac{dx}{u}$ ve $u=c_1$ sabit
+olduğundan $dx=c_1\,dt$, yani $x-c_1t=c_2$. $c_1$ yerine $u$ yazarsak
+\[
+  x-ut=c_2 .
+\]
+
+\adim{Genel çözüm} $F(u,\ x-ut)=0$, yani $u=f(x-ut)$ (kapalı biçimde).
+
+\adim{Başlangıç koşulu} $t=0$ için $u(x,0)=f(x)=x$, yani $f(s)=s$. O hâlde
+\[
+  u=x-ut\quad\Longrightarrow\quad u\,(1+t)=x
+  \quad\Longrightarrow\quad u(x,t)=\frac{x}{1+t}\qquad(t>-1).
+\]
+
+\adim{Karakteristiklerin resmi} $x_0$ noktasından çıkan karakteristik boyunca
+$u=x_0$ sabittir. Karakteristik $x=x_0+x_0t=x_0(1+t)$ doğrusudur
+(Şekil~\ref{fig:c2-burgers}). $t>0$ yönünde bu doğrular birbirinden
+uzaklaşır; kesişmedikleri için çözüm her $t\geq0$ için tanımlıdır. Geriye
+doğru gidildiğinde ise hepsi $t=-1$ anında $x=0$ noktasında kesişir; $u$
+burada tanımsız olur.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=9.5cm,height=5.6cm,xmin=-4.2,xmax=4.2,ymin=-1.15,ymax=1.6,
+    xlabel=$x$,ylabel=$t$,xtick={-3,-2,-1,1,2,3},ytick={-1,1},
+    extra y ticks={0},extra y tick labels={}]
+  \foreach \xo in {-2,-1.5,-1,-0.5,0,0.5,1,1.5,2}{
+    \addplot[ktdmavi,thin,domain=-1:1.6,samples=2] ({\xo*(1+x)},{x});
+  }
+  \addplot[ktdkirmizi,dashed,domain=-4.2:4.2,samples=2] {-1};
+  \fill[ktdkirmizi] (axis cs:0,-1) circle (1.5pt);
+  \node[ktdkirmizi,anchor=north west,font=\small] at (axis cs:0.6,-1) {$t=-1$: bütün karakteristikler kesişir};
+\end{axis}
+\end{tikzpicture}
+\caption[Alıştırma 2.15: Burgers denkleminin karakteristikleri]{Alıştırma~2.15:
+$u(x,0)=x$ verisiyle Burgers denkleminin karakteristikleri $x=x_0(1+t)$.
+Her doğru boyunca $u=x_0$ sabittir. $t>0$ için doğrular açılır (yelpaze),
+$t=-1$'de hepsi orijinde kesişir.}
+\label{fig:c2-burgers}
+\end{figure}
+
+\saglama $u=x/(1+t)$ için
+\[
+  u_t=-\frac{x}{(1+t)^2},\qquad u\,u_x=\frac{x}{1+t}\cdot\frac1{1+t}=\frac{x}{(1+t)^2}
+\]
+olduğundan $u_t+uu_x=0$. Ayrıca $u(x,0)=x$.
+
+\begin{notkutusu}[Kapalı çözüm ve çatlama]
+Bu tür denklemlerde $u=f(x-ut)$ çözümü genellikle \emph{kapalı}dır;
+burada $f$ lineer olduğu için açıkça çözülebildi. Başlangıç verisi azalan bir
+fonksiyon olsaydı (ör.\ $u(x,0)=-x$), karakteristikler $t>0$ yönünde
+kesişirdi. Bu durumda $u=-x/(1-t)$ çözümü $t=1$ anında tanımsız olurdu.
+Burgers denkleminde \emph{şok dalgalarının} oluşması bu mekanizmayla açıklanır.
+\end{notkutusu}
+
+\begin{sonuc}
+$u(x,t)=\dfrac{x}{1+t}$, \;$t>-1$.
+\end{sonuc}
+
+% ---------------------------------------------------------------------
+\begin{soru}{3}
+$x\,u_x+y\,u_y+z\,u_z=3u$ denkleminin genel çözümünü bulunuz. Çözümlerin
+$3$.\ dereceden homojen fonksiyonlar olduğunu gösteriniz.
+\end{soru}
+
+\cozum Üç bağımsız değişkenli ($x,y,z$) ve bağımlı değişkeni $u$ olan bir
+Lagrange denklemi. Kısım~\dn{sec:ndegisken}'ya göre üç bağımsız ilk integral
+gerekir. $x\neq 0$ bölgesinde çalışalım.
+
+\adim{Yardımcı sistem}
+\[
+  \frac{dx}{x}=\frac{dy}{y}=\frac{dz}{z}=\frac{du}{3u}.
+\]
+
+\adim{İlk integraller}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item $\dfrac{dx}{x}=\dfrac{dy}{y}$ \;$\Rightarrow$\; $u_1=\dfrac yx=c_1$,
+  \item $\dfrac{dx}{x}=\dfrac{dz}{z}$ \;$\Rightarrow$\; $u_2=\dfrac zx=c_2$,
+  \item $\dfrac{du}{3u}=\dfrac{dx}{x}$ \;$\Rightarrow$\; $\ln|u|=3\ln|x|+\text{sabit}$
+        \;$\Rightarrow$\; $u_3=\dfrac{u}{x^3}=c_3$.
+\end{itemize}
+Yalnız $u_3$ bağımlı değişkeni içerir; üçü bağımsızdır.
+
+\adim{Genel çözüm} $F\big(\frac yx,\frac zx,\frac{u}{x^3}\big)=0$. Son
+argümana göre çözülürse
+\[
+  u(x,y,z)=x^3\,f\Big(\frac yx,\frac zx\Big),\qquad f\ \text{iki değişkenli keyfi fonksiyon}.
+\]
+
+\adim{Homojenlik} Her $\lambda>0$ için $\frac{\lambda y}{\lambda x}=\frac yx$
+ve $\frac{\lambda z}{\lambda x}=\frac zx$ olduğundan
+\[
+  u(\lambda x,\lambda y,\lambda z)=\lambda^3x^3\,f\Big(\frac yx,\frac zx\Big)
+  =\lambda^3\,u(x,y,z).
+\]
+Yani her çözüm 3.~dereceden homojen bir fonksiyondur.
+
+\begin{notkutusu}[Euler teoremi]
+Tersi de doğrudur: $u$ 3.~dereceden homojen ise
+$u(\lambda x,\lambda y,\lambda z)=\lambda^3u(x,y,z)$ eşitliğinin $\lambda$'ya göre
+türevi alınıp $\lambda=1$ konursa $xu_x+yu_y+zu_z=3u$ bulunur
+(homojen fonksiyonlar için Euler teoremi). Dolayısıyla bu denklemin
+çözümleri \emph{tam olarak} 3.~dereceden homojen fonksiyonlardır.
+\end{notkutusu}
+
+\saglama $u=x^3f(\xi,\zeta)$, $\xi=y/x$, $\zeta=z/x$ olsun. Kısaltma için
+$f_1=f_\xi$, $f_2=f_\zeta$ yazalım:
+\[
+  u_x=3x^2f-xy\,f_1-xz\,f_2,\qquad u_y=x^2f_1,\qquad u_z=x^2f_2 .
+\]
+Buradan $xu_x+yu_y+zu_z=3x^3f-x^2yf_1-x^2zf_2+x^2yf_1+x^2zf_2=3u$.
+
+\begin{sonuc}
+$u=x^3\,f\Big(\dfrac yx,\dfrac zx\Big)$, \;$f$ keyfi;
+$u(\lambda x,\lambda y,\lambda z)=\lambda^3u(x,y,z)$.
+\end{sonuc}

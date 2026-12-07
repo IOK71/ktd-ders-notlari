@@ -1,0 +1,78 @@
+# Kaynaklar (kaynak/) ya da dönüştürücü (araclar/) değişince web sitesini
+# yeniden üretir ve GitHub Pages'te yayınlar. Elle başlatmak için:
+# Actions sekmesi -> "Siteyi üret ve yayınla" -> Run workflow.
+name: Siteyi üret ve yayınla
+
+on:
+  push:
+    branches: [main]
+    paths: ['kaynak/**', 'araclar/**', '.github/workflows/yayinla.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  uret:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerekli programları kur (pandoc, LuaLaTeX, TeX Gyre fontları)
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            pandoc poppler-utils texlive-luatex texlive-latex-extra texlive-pictures \
+            texlive-lang-european texlive-science texlive-fonts-recommended \
+            tex-gyre fonts-texgyre fonts-texgyre-math
+          luaotfload-tool --update || true
+
+      - name: MathJax ve JSXGraph'ı indir
+        run: |
+          mkdir -p /tmp/libs/mj /tmp/libs/jx && cd /tmp/libs
+          npm pack mathjax@3.2.2 jsxgraph@1.14.4
+          tar xzf mathjax-3.2.2.tgz -C mj
+          tar xzf jsxgraph-1.14.4.tgz -C jx
+
+      - name: Şekil önbelleği
+        uses: actions/cache@v4
+        with:
+          path: ~/ktd-sekil-onbellek
+          key: sekiller-${{ hashFiles('kaynak/**/*.tex', 'kaynak/kitap/ktd-stil.sty') }}
+          restore-keys: sekiller-
+
+      - name: Ana kitabı derle (numaralar .aux dosyalarına yazılsın)
+        working-directory: kaynak/kitap
+        run: |
+          lualatex -interaction=nonstopmode ktd.tex > /dev/null || true
+          lualatex -interaction=nonstopmode ktd.tex | tail -5 || true
+          test -s bolumler/bolum01.aux
+
+      - name: Siteyi üret
+        working-directory: araclar
+        run: |
+          python3 build.py ../kaynak/kitap ../kaynak/uygulama ../_site 2>&1 | tee uretim.log
+          if grep -q "derlenemedi\|numara farkı\|bilinmeyen etiket" uretim.log; then echo "::warning::Üretim günlüğünde uyarılar var"; fi
+          cp ../araclar/BENIOKU.txt ../_site/ 2>/dev/null || true
+          touch ../_site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  yayinla:
+    needs: uret
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.dagit.outputs.page_url }}
+    steps:
+      - id: dagit
+        uses: actions/deploy-pages@v4

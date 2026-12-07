@@ -1,0 +1,1199 @@
+% =====================================================================
+%  BÖLÜM 3 — Birinci Basamaktan Lineer Olmayan Denklemler
+%  Kaynak: 3_KTD_Lineer Olmayan.pdf (el yazısı notlar, 25 s.)
+% =====================================================================
+\chapter{Birinci Basamaktan Lineer Olmayan Denklemler}
+\label{bol:lineerolmayan}
+
+Bölüm~\ref{bol:birinci}'de $p$ ve $q$ türevlerinin denklemde yalnızca birinci
+dereceden yer aldığı durumu inceledik. Orada karakteristik eğriler çözümü
+bilmeden çizilebiliyordu ve genel çözüm tek bir keyfi fonksiyonla
+$F(u,v)=0$ biçiminde yazılabiliyordu. Bu bölümde en genel durumu, yani
+\begin{equation}\label{eq:genelF}
+  F(x,y,z,p,q)=0
+\end{equation}
+denklemini ele alıyoruz. Burada $F$, $p$ ve $q$'ya göre lineer olmak zorunda
+değildir; örneğin $p^2+q^2=1$ ya da $pq=z$ gibi denklemler bu sınıfa girer.
+Böyle bir denklemin çözümlerini tek bir formülle vermek genellikle mümkün
+değildir. Bunun yerine çözümleri üç sınıfta toplayacağız: \emph{tam},
+\emph{genel} ve \emph{singüler} integraller. Hepsinin anahtarı, iki
+parametreli bir yüzey ailesi ve onun zarflarıdır.
+
+\begin{hedefler}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+  \item Tam, genel ve singüler integral kavramlarını ayırt etmek ve bir tam
+        integralden diğer ikisini elde etmek,
+  \item İki denklemin bağdaşabilir olup olmadığını $[F,G]=0$ koşuluyla
+        sınamak ve ortak çözümlerini bulmak,
+  \item Charpit yöntemiyle bir tam integral bulmak,
+  \item Özel tipteki denklemleri (yalnız $p,q$; yalnız $z,p,q$; ayrılabilir;
+        Clairaut) kısa yoldan çözmek ve bazı denklemleri dönüşümle bu tiplere
+        indirgemek,
+  \item Verilen bir eğriden geçen integral yüzeyini (Cauchy problemi) tam
+        integral yardımıyla bulmak.
+\end{itemize}
+\end{hedefler}
+
+\clearpage
+\begin{hatirlatma}
+Bu bölümde önceki derslerden ve bölümlerden şu bilgiler kullanılacaktır.
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt,label=\textbf{\arabic*.}]
+  \item \textbf{Bir eğri ailesinin zarfı.} $f(x,y,a)=0$ bir parametreli eğri
+        ailesinin zarfı, ailenin her eğrisine bir noktada teğet olan eğridir.
+        Zarf, iki denklem arasında $a$ yok edilerek bulunur:
+        \[
+          f(x,y,a)=0,\qquad \frac{\partial f}{\partial a}=0 .
+        \]
+        Örneğin $(x-a)^2+y^2=1$ çemberleri için $\partial f/\partial a=0$
+        bağıntısı $x=a$ verir; yerine konursa zarf $y=\pm1$ doğrularıdır.
+  \item \textbf{Yüzey ailesinin zarfı.} Aynı fikir yüzeyler için de geçerlidir.
+        Bir parametreli $f(x,y,z,a)=0$ ailesinin zarfı $f=0$, $f_a=0$
+        arasından; iki parametreli $f(x,y,z,a,b)=0$ ailesinin zarfı ise
+        $f=0$, $f_a=0$, $f_b=0$ arasından parametreler yok edilerek bulunur.
+  \item \textbf{Tam diferansiyel ve integrallenebilme.} $dz=P\,dx+Q\,dy$
+        ifadesinin, $P$ ve $Q$ yalnızca $x,y$'ye bağlıyken, bir fonksiyonun
+        diferansiyeli olması için gerek ve yeter koşul $P_y=Q_x$'tir.
+  \item \textbf{Bölüm~\ref{bol:birinci}'den.} $Pp+Qq=R$ biçimindeki Lagrange
+        denkleminin genel çözümü, yardımcı sistemin iki bağımsız ilk
+        integralinden $F(u,v)=0$ olarak bulunur. Bu yöntem $n$ bağımsız
+        değişkene aynen genişler.
+  \item \textbf{Bölüm~\ref{bol:temel}'den.} İki parametreli
+        $f(x,y,z,a,b)=0$ yüzey ailesinden $a$ ve $b$ yok edilirse birinci
+        basamaktan, genellikle lineer olmayan bir KTD elde edilir.
+\end{enumerate}
+\end{hatirlatma}
+
+% ---------------------------------------------------------------------
+\section{Isınma: \texorpdfstring{$p^2+q^2=1$}{p²+q²=1} Denklemi}
+\label{sec:eikonal}
+
+Somut bir örnekle başlayalım:
+\begin{equation}\label{eq:eikonal}
+  p^2+q^2=1 .
+\end{equation}
+Bu denklem, $z$ yüzeyinin her noktada eğiminin, yani gradyanın uzunluğunun
+$1$ olduğunu söyler. Optikte dalga cephelerini, geometride ise bir kümeye olan
+uzaklık fonksiyonunu anlatan bu denkleme \terim{eikonal denklemi} denir.
+
+\paragraph{Düzlemler.} En basit çözümler düzlemlerdir. $z=ax+cy+b$ alırsak
+$p=a$, $q=c$ olur ve denklem $a^2+c^2=1$ koşuluna dönüşür. Bu koşulu
+$a=\cos\alpha$, $c=\sin\alpha$ ile sağlayabiliriz. Böylece
+\begin{equation}\label{eq:eikonaltam}
+  z=x\cos\alpha+y\sin\alpha+b
+\end{equation}
+iki keyfi sabit ($\alpha$ ve $b$) içeren bir çözüm ailesi bulunur.
+
+\paragraph{Koni.} Bu aile denklemin bütün çözümlerini vermez. Örneğin
+$z=\sqrt{x^2+y^2}$ konisi için
+\[
+  p=\frac{x}{\sqrt{x^2+y^2}},\qquad q=\frac{y}{\sqrt{x^2+y^2}},\qquad p^2+q^2=1
+\]
+olduğundan koni de bir çözümdür, ama hiçbir $\alpha$, $b$ için düzlem değildir.
+Koni nereden geldi? \eqref{eq:eikonaltam} ailesinde $b=0$ alırsak orijinden
+geçen bir parametreli bir düzlem ailesi kalır. Bu ailenin zarfı için
+\[
+  z=x\cos\alpha+y\sin\alpha,\qquad 0=-x\sin\alpha+y\cos\alpha
+\]
+denklemleri arasında $\alpha$'yı yok ederiz. İkinci denklemden
+$(\cos\alpha,\sin\alpha)$ vektörü $(x,y)$ ile aynı doğrultudadır; birinciye
+konursa $z=\pm\sqrt{x^2+y^2}$ bulunur. Yani koni, düzlemlerin zarfıdır
+(Şekil~\ref{fig:eikonal}). Hatırlatmadaki çemberler için aynı fikir
+Şekil~\ref{fig:zarf2b}'de görülüyor.
+
+\begin{figure}[tbp]
+\centering
+\begin{minipage}[b]{0.46\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd,width=6.6cm,height=5.4cm,xmin=-3.2,xmax=3.2,ymin=-1.9,ymax=1.9,
+    xlabel=$x$,ylabel=$y$,xtick=\empty,ytick=\empty,axis equal image]
+  \foreach \a in {-2.4,-1.6,...,2.4}{
+    \addplot[ktdmavi!60,thin,domain=0:360,samples=60]
+      ({\a+cos(x)},{sin(x)});
+  }
+  \addplot[ktdkirmizi,line width=1.5pt,domain=-3.2:3.2,samples=2] {1};
+  \addplot[ktdkirmizi,line width=1.5pt,domain=-3.2:3.2,samples=2] {-1};
+\end{axis}
+\end{tikzpicture}
+\caption[Çemberler ailesinin zarfı]{$(x-a)^2+y^2=1$ çemberleri (mavi) ve
+zarfları $y=\pm1$ (kırmızı).}
+\label{fig:zarf2b}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.50\linewidth}\panelaltyazi
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=6.6cm,height=6cm,view={120}{20},zmin=0,zmax=1.5,
+    xmin=-1.5,xmax=1.5,ymin=-1.5,ymax=1.5]
+  \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.55,
+     domain=0:1.4,y domain=0:360,samples=8,samples y=36]
+     ({x*cos(y)},{x*sin(y)},{x});
+  \addplot3[surf,color=ktdmavi,fill=ktdmavi,fill opacity=0.25,draw opacity=0.4,
+    domain=-0.2:1.4,y domain=-0.9:0.9,samples=4,samples y=4]
+    ({x*cos(0)-y*sin(0)},{x*sin(0)+y*cos(0)},{x});
+  \addplot3[surf,color=ktdyesil,fill=ktdyesil,fill opacity=0.25,draw opacity=0.4,
+    domain=-0.2:1.4,y domain=-0.9:0.9,samples=4,samples y=4]
+    ({x*cos(120)-y*sin(120)},{x*sin(120)+y*cos(120)},{x});
+  \addplot3[surf,color=ktdturuncu,fill=ktdturuncu,fill opacity=0.25,draw opacity=0.4,
+    domain=-0.2:1.4,y domain=-0.9:0.9,samples=4,samples y=4]
+    ({x*cos(240)-y*sin(240)},{x*sin(240)+y*cos(240)},{x});
+\end{axis}
+\end{tikzpicture}
+\caption[Koni, eikonal düzlemlerinin zarfı]{$z=\sqrt{x^2+y^2}$ konisi ve ona
+teğet olan üç $z=x\cos\alpha+y\sin\alpha$ düzlemi.}
+\label{fig:eikonal}
+\end{minipage}
+\end{figure}
+
+Bu küçük örnek bölümün bütün fikrini içerir. İki parametreli bir çözüm
+ailesi (düzlemler) bulduk. Parametreler arasına bir bağıntı koyarak ($b=0$)
+bir parametreli bir alt aile seçtik ve onun zarfının da çözüm olduğunu gördük.
+$b=0$ yerine başka bir $b=\phi(\alpha)$ bağıntısı seçilseydi başka bir zarf,
+dolayısıyla başka bir çözüm elde edilirdi. Şimdi bu fikri genel olarak
+tanımlayalım.
+
+% ---------------------------------------------------------------------
+\section{Tam, Genel ve Singüler İntegraller}
+\label{sec:integraller}
+
+Bölüm~\ref{bol:temel}'de gördüğümüz gibi iki parametreli bir
+\begin{equation}\label{eq:ikiparametre}
+  f(x,y,z,a,b)=0
+\end{equation}
+yüzey ailesinden $a$ ve $b$ yok edilerek \eqref{eq:genelF} biçiminde bir
+denklem elde edilir. Bu bölümde tersini soruyoruz: \eqref{eq:genelF}
+verildiğinde, onu sağlayan \eqref{eq:ikiparametre} biçimindeki aileyi
+ve bu aileden türeyen diğer çözümleri bulmak.
+
+\begin{tanim}[Tam integral][tan:tamintegral]
+\eqref{eq:genelF} denklemini sağlayan ve birbirinden bağımsız iki keyfi
+sabit içeren \eqref{eq:ikiparametre} biçimindeki her yüzey ailesine
+denklemin bir \terim[tam integral]{tam integrali} denir.
+\end{tanim}
+
+Bir denklemin birden çok tam integrali olabilir;
+$p^2+q^2=1$ için \eqref{eq:eikonaltam} bunlardan biridir.
+
+\begin{tanim}[Genel integral][tan:genelintegral]
+\eqref{eq:ikiparametre} tam integralinde $b=\phi(a)$ alınarak elde edilen
+\[
+  f\big(x,y,z,a,\phi(a)\big)=0
+\]
+bir parametreli alt ailesinin zarfına, yani
+\begin{equation}\label{eq:genelintegral}
+  f\big(x,y,z,a,\phi(a)\big)=0,\qquad \frac{d}{da}\,f\big(x,y,z,a,\phi(a)\big)=0
+\end{equation}
+denklemleri arasından $a$ yok edilerek bulunan yüzeye denklemin bir
+\terim[genel integral]{genel integrali} denir. Burada $\phi$ keyfi bir
+fonksiyondur. $b=\phi(a)$ de $a$'ya bağlı olduğundan ikinci denklemdeki türev
+zincir kuralıyla alınır: $f_a+\phi'(a)\,f_b=0$.
+\end{tanim}
+
+Genel integral neden bir çözümdür? Zarf, alt ailenin her yüzeyine bir eğri
+boyunca teğettir. Teğet oldukları noktalarda zarf ile o yüzeyin $x,y,z$
+değerleri ve teğet düzlemleri, yani $p,q$ değerleri aynıdır. Alt ailedeki
+yüzey denklemi sağladığından zarf da aynı noktada denklemi sağlar. Zarfın
+her noktası böyle bir değme noktası olduğu için zarf her yerde çözümdür.
+
+\begin{notkutusu}
+$\phi$'nin her seçimi \eqref{eq:genelintegral} ile bir yüzey verir. Ancak
+lineer olmayan denklemlerde $a$'yı genel olarak yok etmek mümkün olmadığından
+genel integrali, Lagrange denklemindeki $F(u,v)=0$ gibi, tek bir keyfi
+fonksiyonla açık biçimde yazamayız. Ayrıca tam integral genel integralin
+özel bir hâli \emph{değildir}; ikisi ayrı sınıflardır.
+\end{notkutusu}
+
+\eqref{eq:genelintegral}'teki iki denklem birlikte, alt ailenin her yüzeyi
+üzerinde bir eğri tanımlar: yüzeyin zarfa değdiği eğri. Bu eğriye denklemin
+bir \terim[karakteristik eğri]{karakteristik eğrisi} denir. Dolayısıyla genel integral yüzeyleri,
+karakteristik eğrilerin örüldüğü yüzeyler olarak düşünülebilir. Bu,
+Bölüm~\ref{bol:birinci}'deki resmin lineer olmayan karşılığıdır.
+
+\begin{tanim}[Singüler integral][tan:singuler]
+\eqref{eq:ikiparametre} tam integral ailesinin kendisinin bir zarfı varsa,
+\begin{equation}\label{eq:singulerzarf}
+  f(x,y,z,a,b)=0,\qquad \frac{\partial f}{\partial a}=0,\qquad
+  \frac{\partial f}{\partial b}=0
+\end{equation}
+denklemleri arasından $a$ ve $b$ yok edilerek bulunan yüzeye denklemin
+\terim[singüler integral]{singüler integrali} denir.
+\end{tanim}
+
+Singüler integral de, aynı teğetlik gerekçesiyle, denklemi sağlar. Ancak
+tam ve genel integrallerden farklı olarak hiçbir keyfi sabit ya da fonksiyon
+içermez.
+
+\begin{uyari}
+\eqref{eq:singulerzarf} ile bulunan her yüzey gerçek bir zarf olmayabilir.
+Örneğin ailenin tekil noktalarının geometrik yeri de bu denklemlerden çıkabilir.
+Bu nedenle bulunan yüzeyin denklemi sağlayıp sağlamadığı her zaman ayrıca
+kontrol edilmelidir.
+\end{uyari}
+
+Singüler integrali tam integrali bilmeden, doğrudan denklemden de bulabiliriz.
+$F(x,y,z,p,q)=0$ denkleminin bir singüler integrali varsa bu yüzey
+\begin{equation}\label{eq:singulerF}
+  F(x,y,z,p,q)=0,\qquad \frac{\partial F}{\partial p}=0,\qquad
+  \frac{\partial F}{\partial q}=0
+\end{equation}
+denklemleri arasından $p$ ve $q$ yok edilerek de elde edilir.
+
+\begin{ornek}[Üç tip integral bir arada][orn:kureler]
+$z^2(1+p^2+q^2)=1$ denkleminin tam, genel ve singüler integrallerini
+inceleyiniz.
+
+\cozum \emph{Tam integral.} $a,b$ keyfi sabitler olmak üzere merkezi
+$xy$-düzleminde olan birim küreler
+\begin{equation}\label{eq:birimkure}
+  (x-a)^2+(y-b)^2+z^2=1
+\end{equation}
+denklemi sağlar. Gerçekten de $x$ ve $y$'ye göre türev alınırsa
+$zp=-(x-a)$ ve $zq=-(y-b)$ bulunur. Buradan
+\[
+  z^2(1+p^2+q^2)=z^2+(x-a)^2+(y-b)^2=1
+\]
+olur. \eqref{eq:birimkure} iki keyfi sabit içerdiğinden bir tam integraldir.
+
+\emph{Bir genel integral.} Örneğin $b=a$ seçelim. Bu, merkezleri $y=x$
+doğrusu üzerinde olan küreler ailesidir:
+\[
+  (x-a)^2+(y-a)^2+z^2=1,\qquad -2(x-a)-2(y-a)=0 .
+\]
+İkinci denklemden $a=(x+y)/2$ bulunur. Birinciye konursa
+\[
+  (x-y)^2+2z^2=2
+\]
+elde edilir. Bu, ekseni $y=x$ doğrusu olan bir silindirdir. Silindirin
+denklemi sağladığını doğrudan kontrol edebiliriz. Her iki yanın $x$ ve $y$'ye
+göre türevi alınırsa
+\[
+  2zp=-(x-y),\qquad 2zq=x-y
+\]
+olur. Bu iki eşitliğin karelerini toplayıp $4z^2$ ile bölersek ve silindir
+denkleminden gelen $(x-y)^2=2-2z^2$ eşitliğini kullanırsak
+\[
+  p^2+q^2=\frac{(x-y)^2}{2z^2}=\frac{1-z^2}{z^2},\qquad
+  z^2(1+p^2+q^2)=z^2+1-z^2=1
+\]
+elde ederiz.
+
+\emph{Singüler integral.} \eqref{eq:birimkure} ailesinin $a$ ve $b$'ye göre
+türevleri $x-a=0$ ve $y-b=0$ verir. Yerine konursa $z^2=1$, yani
+\[
+  z=1\quad\text{ve}\quad z=-1
+\]
+düzlemleri bulunur. Bu düzlemler bütün kürelere tepe ve dip noktalarında
+teğettir (Şekil~\ref{fig:kureler3}) ve $p=q=0$ olduğundan denklemi sağlarlar.
+Aynı sonuca \eqref{eq:singulerF} ile de ulaşırız: $F_p=2z^2p=0$ ve
+$F_q=2z^2q=0$ denklemleri $p=q=0$ verir ve $F=0$ denklemi $z^2=1$ olur.
+\cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=9cm,height=6.6cm,view={115}{18},
+    xmin=-2.6,xmax=2.6,ymin=-2.6,ymax=2.6,zmin=-1.3,zmax=1.3,
+    xtick=\empty,ytick=\empty,ztick=\empty]
+  \addplot3[surf,fill=ktdkirmizi!25,draw=ktdkirmizi!45,opacity=0.35,
+     domain=-2.4:2.4,y domain=-2.4:2.4,samples=5,samples y=5] {1};
+  \addplot3[surf,fill=ktdkirmizi!25,draw=ktdkirmizi!45,opacity=0.35,
+     domain=-2.4:2.4,y domain=-2.4:2.4,samples=5,samples y=5] {-1};
+  \foreach \a/\b in {-1.3/-1.3,1.3/-1.3,-1.3/1.3,1.3/1.3}{
+    \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.85,
+      domain=0:180,y domain=0:360,samples=14,samples y=24,z buffer=sort]
+      ({\a+sin(x)*cos(y)},{\b+sin(x)*sin(y)},{cos(x)});
+  }
+\end{axis}
+\end{tikzpicture}
+\caption[Birim küreler ve singüler integral]{$z^2(1+p^2+q^2)=1$
+denkleminin tam integralinden dört küre ve singüler integral olan
+$z=\pm1$ düzlemleri. Düzlemler her küreye tepe ve dip noktasında teğettir.}
+\label{fig:kureler3}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Bağdaşabilir Sistemler}
+\label{sec:bagdasabilir}
+
+Lineer olmayan genel bir denklemi çözmek için kullanacağımız Charpit
+yönteminin arkasında, iki denklemin ortak bir çözümü olması fikri yatar.
+Önce bu fikri inceleyelim. Birinci basamaktan iki denklem verilmiş olsun:
+\begin{equation}\label{eq:FG}
+  F(x,y,z,p,q)=0,\qquad G(x,y,z,p,q)=0 .
+\end{equation}
+
+\begin{tanim}[Bağdaşabilir sistem][tan:bagdasabilir]
+$F=0$ ve $G=0$ denklemlerinin bir parametreli ortak bir çözüm ailesi
+varsa, yani $F=0$ denkleminin bir parametreli bir çözüm ailesinin her üyesi
+$G=0$ denklemini de sağlıyorsa \eqref{eq:FG} sistemine
+\terim{bağdaşabilir sistem} denir.
+\end{tanim}
+
+Nasıl sınarız? Jacobi determinantı
+\[
+  J=\jak{F,G}{p,q}=F_pG_q-G_pF_q
+\]
+sıfırdan farklıysa \eqref{eq:FG} sisteminden $p$ ve $q$ çözülebilir:
+\begin{equation}\label{eq:pqcozum}
+  p=\varphi(x,y,z),\qquad q=\psi(x,y,z) .
+\end{equation}
+Sistemin ortak çözümü olması, $dz=\varphi\,dx+\psi\,dy$ ifadesinin
+integrallenebilmesi demektir. Üç değişkenli $P\,dx+Q\,dy+R\,dz=0$ biçiminde
+bir ifadenin integrallenebilme koşulu
+\[
+  P(Q_z-R_y)+Q(R_x-P_z)+R(P_y-Q_x)=0
+\]
+şeklindedir. $P=\varphi$, $Q=\psi$, $R=-1$ alınırsa koşul
+\begin{equation}\label{eq:integrallenebilme}
+  \varphi_y+\psi\,\varphi_z=\psi_x+\varphi\,\psi_z
+\end{equation}
+olur. Bunu $F$ ve $G$ cinsinden yazmak için \eqref{eq:FG}'daki iki denklemin
+$x$, $y$ ve $z$'ye göre türevlerini alıp $\varphi_y$, $\varphi_z$, $\psi_x$,
+$\psi_z$'yi çözeriz. Örneğin $x$'e göre türev
+\[
+  F_x+F_p\,\varphi_x+F_q\,\psi_x=0,\qquad G_x+G_p\,\varphi_x+G_q\,\psi_x=0
+\]
+verir; buradan
+\[
+  \psi_x=\frac{1}{J}\big(F_xG_p-G_xF_p\big)
+\]
+bulunur. Benzer hesaplar diğer türevleri verir. Hepsi
+\eqref{eq:integrallenebilme}'de yerine konup $J$ ile çarpılırsa sonuç kısa
+bir gösterimle yazılabilir.
+
+\begin{teorem}[Bağdaşabilirlik koşulu][teo:bagdasabilir]
+\index{bağdaşabilirlik koşulu!bağdaşabilir sistemler için}%
+$J=\jak{F,G}{p,q}\neq0$ olsun. \eqref{eq:FG} sisteminin bağdaşabilir olması
+için gerek ve yeter koşul, $F=0$ ve $G=0$ denklemleri gereğince
+\begin{equation}\label{eq:kroseFG}
+  [F,G]\equiv \jak{F,G}{x,p}+p\,\jak{F,G}{z,p}
+  +\jak{F,G}{y,q}+q\,\jak{F,G}{z,q}=0
+\end{equation}
+olmasıdır. Buradaki $[F,G]$ ifadesine $F$ ile $G$'nin
+\terim[kroşe]{kroşesi} (Jacobi parantezi) denir.
+\end{teorem}
+
+\begin{ornek}[Ortak çözüm][orn:ortakcozum]
+$xp=yq$ ve $z(xp+yq)=2xy$ denklemlerinin bağdaşabilir olduğunu gösteriniz ve
+ortak çözümlerini bulunuz.
+
+\cozum $F=xp-yq$ ve $G=z(xp+yq)-2xy$ alalım. Gerekli kısmi türevler
+\[
+  F_x=p,\ \ F_y=-q,\ \ F_z=0,\ \ F_p=x,\ \ F_q=-y,
+\]
+\[
+  G_x=zp-2y,\ \ G_y=zq-2x,\ \ G_z=xp+yq,\ \ G_p=zx,\ \ G_q=zy
+\]
+olup Jacobi determinantları
+\[
+  \jak{F,G}{x,p}=2xy,\qquad \jak{F,G}{z,p}=-x^2p-xyq,
+\]
+\[
+  \jak{F,G}{y,q}=-2xy,\qquad \jak{F,G}{z,q}=xyp+y^2q
+\]
+bulunur. \eqref{eq:kroseFG}'ye konursa
+\[
+  [F,G]=2xy-x^2p^2-xypq-2xy+xypq+y^2q^2=y^2q^2-x^2p^2
+\]
+olur. $F=0$ denkleminden $xp=yq$ olduğundan $[F,G]=0$ sağlanır; sistem
+bağdaşabilirdir. Şimdi $p$ ve $q$'yu çözelim:
+\[
+  xp=yq,\quad xp+yq=\frac{2xy}{z}\quad\Longrightarrow\quad
+  p=\frac yz,\quad q=\frac xz .
+\]
+Buradan
+\[
+  dz=\frac yz\,dx+\frac xz\,dy\quad\Longrightarrow\quad z\,dz=y\,dx+x\,dy=d(xy)
+\]
+olur ve integralleme ortak çözümü verir:
+\[
+  z^2=2xy+c . \formulbitti
+\]
+\end{ornek}
+
+Bu örnekte $J=F_pG_q-G_pF_q=2xyz$ olup $x,y,z\neq0$ iken sıfırdan farklıdır;
+bu yüzden $p$ ve $q$'yu çözebildik. Bulunan ortak çözüm tek bir keyfi sabit
+($c$) içerir. Charpit yöntemi tam da bu özellikten yararlanır.
+
+% ---------------------------------------------------------------------
+\section{Charpit Yöntemi}
+\label{sec:charpit}
+
+Şimdi \eqref{eq:genelF} denkleminin bir tam integralini bulmak istiyoruz.
+Charpit'in fikri şudur: \eqref{eq:genelF} ile bağdaşabilir olan ve içinde bir
+keyfi sabit bulunan ikinci bir
+\begin{equation}\label{eq:Gcharpit}
+  G(x,y,z,p,q,a)=0
+\end{equation}
+denklemi bulalım. Sonra iki denklemden $p=p(x,y,z,a)$ ve $q=q(x,y,z,a)$
+çözülür ve
+\[
+  dz=p(x,y,z,a)\,dx+q(x,y,z,a)\,dy
+\]
+integrallenir. İntegralleme ikinci bir sabit $b$ getirir ve sonuç
+$f(x,y,z,a,b)=0$ biçiminde bir tam integraldir.
+
+$G$'yi bulmak için \eqref{eq:kroseFG} koşulunu $G$'nin bilinmeyen olduğu bir
+denklem olarak okuruz. Açarak düzenlersek
+\[
+  F_p\,G_x+F_q\,G_y+(pF_p+qF_q)\,G_z-(F_x+pF_z)\,G_p-(F_y+qF_z)\,G_q=0
+\]
+bulunur. Bu, $x,y,z,p,q$ beş bağımsız değişkenli ve $G$ bilinmeyenli
+\emph{lineer} bir Lagrange denklemidir. Bölüm~\ref{bol:birinci}'deki $n$
+değişkenli Lagrange yönteminden yardımcı sistemi yazabiliriz.
+
+\begin{tanim}[Charpit denklemleri][tan:charpit]
+\begin{equation}\label{eq:charpit}
+  \frac{dx}{F_p}=\frac{dy}{F_q}=\frac{dz}{pF_p+qF_q}
+  =\frac{dp}{-(F_x+pF_z)}=\frac{dq}{-(F_y+qF_z)}
+\end{equation}
+sistemine $F(x,y,z,p,q)=0$ denkleminin \terim{Charpit yardımcı denklemleri}
+denir.
+\end{tanim}
+
+Bu sistemin her ilk integrali, \eqref{eq:genelF} ile bağdaşabilir bir $G$
+verir. Bize \emph{tek} bir ilk integral yeterlidir. Ama $p$ ve $q$'yu
+çözebilmek için bu ilk integralin $p$'yi ya da $q$'yu (ya da ikisini birden)
+içermesi gerekir. Pratikte en basit oranlar seçilir; çoğu zaman $dp$ ya da
+$dq$ içeren oranlar işi kolaylaştırır.
+
+\begin{yontem}[Charpit yöntemi]
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item Denklemi $F(x,y,z,p,q)=0$ biçiminde yazın ve $F_x$, $F_y$, $F_z$,
+        $F_p$, $F_q$ türevlerini hesaplayın.
+  \item \eqref{eq:charpit} Charpit denklemlerini kurun.
+  \item Bu sistemden $p$ ya da $q$'yu içeren, mümkün olduğunca basit bir
+        ilk integral $G(x,y,z,p,q)=a$ bulun.
+  \item $F=0$ ve $G=a$ denklemlerinden $p$ ve $q$'yu çözün.
+  \item $dz=p\,dx+q\,dy$ ifadesini integralleyin: tam integral
+        $f(x,y,z,a,b)=0$ bulunur.
+  \item İstenirse \eqref{eq:singulerzarf} ile singüler integrali, $b=\phi(a)$
+        ile genel integrali elde edin.
+\end{enumerate}
+\end{yontem}
+
+\begin{ornek}[Charpit yöntemi][orn:charpit1]
+$p^2x+q^2y=z$ denkleminin bir tam integralini bulunuz.
+
+\cozum $x,y,z>0$ ve $a\ge0$ bölgesinde çalışalım. $F=p^2x+q^2y-z$ olup
+\[
+  F_x=p^2,\quad F_y=q^2,\quad F_z=-1,\quad F_p=2px,\quad F_q=2qy
+\]
+bulunur. Charpit denklemleri
+\[
+  \frac{dx}{2px}=\frac{dy}{2qy}=\frac{dz}{2(p^2x+q^2y)}
+  =\frac{dp}{p-p^2}=\frac{dq}{q-q^2}
+\]
+şeklindedir. İlk ve dördüncü oranın pay ve paydalarını sırasıyla $p^2$ ve
+$2px$ ile, ikinci ve beşinci oranınkileri sırasıyla $q^2$ ve $2qy$ ile çarpıp
+payları ve paydaları ayrı ayrı toplarsak
+\[
+  \frac{p^2\,dx+2px\,dp}{2p^3x+2px(p-p^2)}=\frac{q^2\,dy+2qy\,dq}{2q^3y+2qy(q-q^2)}
+\]
+yani
+\[
+  \frac{d(p^2x)}{p^2x}=\frac{d(q^2y)}{q^2y}
+\]
+elde edilir. İntegralleme $p^2x=a\,q^2y$ verir. Bu, verilen denklemle
+bağdaşabilir ikinci denklemdir. İki denklemden
+\[
+  p^2x+q^2y=z,\quad p^2x=a\,q^2y\quad\Longrightarrow\quad
+  p=\sqrt{\frac{az}{(1+a)x}},\qquad q=\sqrt{\frac{z}{(1+a)y}}
+\]
+bulunur. $dz=p\,dx+q\,dy$ ifadesinde değişkenleri ayırırsak
+\[
+  \sqrt{1+a}\,\frac{dz}{\sqrt z}=\sqrt{\frac ax}\,dx+\frac{dy}{\sqrt y}
+\]
+olur. Her iki yanı integralleyip $2$'ye bölersek tam integral
+\[
+  \sqrt{(1+a)z}=\sqrt{ax}+\sqrt{y}+b
+\]
+şeklinde elde edilir. Burada $a$ ve $b$ keyfi sabitlerdir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Tam ve singüler integral][orn:charpit2]
+$pq+x(2y+1)p+(y^2+y)q-(2y+1)z=0$ denkleminin tam integralini ve varsa
+singüler integralini bulunuz.
+
+\cozum $F$ sol taraf olmak üzere
+\[
+  F_x=(2y+1)p,\quad F_y=2xp+(2y+1)q-2z,\quad F_z=-(2y+1),
+\]
+\[
+  F_p=q+x(2y+1),\qquad F_q=p+y^2+y
+\]
+bulunur. Charpit denklemlerinde $dp$'nin paydası
+\[
+  -(F_x+pF_z)=-\big[(2y+1)p-(2y+1)p\big]=0
+\]
+olduğundan $dp=0$, yani $p=a$ uygun bir ilk integraldir. $p=a$ verilen
+denklemde yerine konup $q$ çözülürse
+\[
+  q=\frac{(2y+1)(z-ax)}{y^2+y+a}
+\]
+bulunur. Böylece
+\[
+  dz=a\,dx+\frac{(2y+1)(z-ax)}{y^2+y+a}\,dy
+\]
+olur. $d(z-ax)=dz-a\,dx$ olduğundan bu ifade
+\[
+  \frac{d(z-ax)}{z-ax}=\frac{(2y+1)\,dy}{y^2+y+a}
+\]
+biçiminde yazılabilir. İntegralleme
+$\ln|z-ax|=\ln|y^2+y+a|+\ln|b|$ verir; yani tam integral
+\[
+  z=ax+b\,(y^2+y+a)
+\]
+şeklindedir. Singüler integral için $a$ ve $b$'ye göre türev alalım:
+\[
+  0=x+b,\qquad 0=y^2+y+a .
+\]
+Buradan $b=-x$ ve $a=-(y^2+y)$ olur. Tam integralde yerine konursa
+\[
+  z=-x\,(y^2+y)
+\]
+bulunur. Doğrudan kontrol: $p=-(y^2+y)$ ve $q=-x(2y+1)$ için denklemin sol
+yanı sıfırdır. O hâlde bu yüzey denklemin singüler integralidir. \cozumbitti
+\end{ornek}
+
+% ---------------------------------------------------------------------
+\section{Özel Tip Denklemler}
+\label{sec:ozeltip}
+
+Charpit denklemleri her zaman kolay çözülmez. Ancak bazı özel tiplerde
+uygun ilk integral hemen görülür. Bu kısımda bu tipleri sırayla inceliyoruz.
+Her birinde Charpit denklemleri yazılır ve en basit oran seçilir.
+
+\subsection{Yalnızca \texorpdfstring{$p$}{p} ve \texorpdfstring{$q$}{q} içeren denklemler}
+\label{sec:Fpq}
+
+$x,y,z$ açıkça yer almıyorsa denklem
+\begin{equation}\label{eq:Fpq}
+  F(p,q)=0
+\end{equation}
+biçimindedir. Bu durumda $F_x=F_y=F_z=0$ olduğundan Charpit denklemlerinin
+son iki oranının paydası sıfırdır:
+\[
+  \frac{dx}{F_p}=\frac{dy}{F_q}=\frac{dz}{pF_p+qF_q}=\frac{dp}{0}=\frac{dq}{0} .
+\]
+Buradan $dp=0$ ve $dq=0$ bulunur. $p=a$ alınırsa $q$, $F(a,q)=0$
+denkleminden $q=Q(a)$ olarak çözülür. Böylece $dz=a\,dx+Q(a)\,dy$ olur ve
+tam integral
+\begin{equation}\label{eq:Fpqcozum}
+  z=ax+Q(a)\,y+b
+\end{equation}
+şeklindedir. Kısacası \emph{$p$ yerine $a$, $q$ yerine $Q(a)$ yazılmış
+düzlemler} denklemin tam integralini oluşturur. $q=a$ ile başlamak da aynı
+sonucu verir. Isınma kısmındaki $p^2+q^2=1$ denklemi bu tiptendir.
+
+\begin{ornek}[Yalnız $p$ ve $q$][orn:Fpq]
+$p^3-2pq+3q=5$ denkleminin bir tam integralini bulunuz.
+
+\cozum Denklem yalnızca $p$ ve $q$'yu içerir. $q$'ya göre birinci, $p$'ye göre
+üçüncü dereceden olduğundan $p=a$ almak daha uygundur. O zaman
+\[
+  a^3-2aq+3q=5\quad\Longrightarrow\quad q=\frac{5-a^3}{3-2a}
+\]
+bulunur. Tam integral
+\[
+  z=ax+\frac{5-a^3}{3-2a}\,y+b
+\]
+olup $a$ ve $b$ keyfi sabitlerdir ($a\neq\tfrac32$). \cozumbitti
+\end{ornek}
+
+\subsection{Bağımsız değişkenleri içermeyen denklemler}
+\label{sec:Fzpq}
+
+$x$ ve $y$ açıkça yer almıyorsa denklem
+\begin{equation}\label{eq:Fzpq}
+  F(z,p,q)=0
+\end{equation}
+biçimindedir. $F_x=F_y=0$ olduğundan Charpit denklemlerinin son iki oranı
+\[
+  \frac{dp}{-pF_z}=\frac{dq}{-qF_z}
+\]
+olur. Buradan $dp/p=dq/q$, yani
+\begin{equation}\label{eq:paq}
+  p=aq
+\end{equation}
+bulunur. Bu değer \eqref{eq:Fzpq}'de yerine konursa denklemden $q=Q(z,a)$
+çözülür ve $dz=Q(z,a)(a\,dx+dy)$ olur. Değişkenler ayrılarak
+\[
+  \int\frac{dz}{Q(z,a)}=ax+y+b
+\]
+tam integrali bulunur.
+
+\begin{ornek}[Yalnız $z$, $p$ ve $q$][orn:Fzpq]
+$p^2z^2+q^2=1$ denkleminin bir tam integralini bulunuz.
+
+\cozum Denklem bağımsız değişkenleri içermediğinden $p=aq$ alırız. Denklemde
+yerine konursa
+\[
+  q^2\,(1+a^2z^2)=1\quad\Longrightarrow\quad q=\frac{1}{\sqrt{1+a^2z^2}},
+  \qquad p=\frac{a}{\sqrt{1+a^2z^2}}
+\]
+bulunur. Buradan $dz=p\,dx+q\,dy$ ifadesi
+\[
+  \sqrt{1+a^2z^2}\;dz=a\,dx+dy
+\]
+biçimini alır. Sol taraf için $\int\sqrt{1+u^2}\,du$ formülü kullanılırsa
+($u=az$) integralleme sonunda
+\[
+  az\sqrt{1+a^2z^2}+\ln\!\Big(az+\sqrt{1+a^2z^2}\Big)=2a\,(ax+y+b)
+\]
+tam integrali elde edilir. \cozumbitti
+\end{ornek}
+
+\subsection{Değişkenlerine ayrılabilir denklemler}
+\label{sec:ayrilabilir}
+
+Denklem
+\begin{equation}\label{eq:ayrilabilir}
+  f(x,p)=g(y,q)
+\end{equation}
+biçiminde, yani bir yanda yalnızca $x$ ve $p$, diğer yanda yalnızca $y$ ve $q$
+olacak şekilde yazılabiliyorsa \terim{değişkenlerine ayrılabilir} denir.
+$F=f(x,p)-g(y,q)$ için $F_z=0$, $F_x=f_x$, $F_p=f_p$ olduğundan Charpit
+denklemlerinin birinci ve dördüncü oranından
+\[
+  \frac{dx}{f_p}=\frac{dp}{-f_x}\quad\Longrightarrow\quad f_x\,dx+f_p\,dp=0
+\]
+bulunur. Bu, $df(x,p)=0$ demektir; yani $f(x,p)=a$. Denklem gereği
+$g(y,q)=a$ da sağlanır. İki denklemden $p=p(x,a)$ ve $q=q(y,a)$ çözülürse
+tam integral
+\begin{equation}\label{eq:ayrilabilircozum}
+  z=\int p(x,a)\,dx+\int q(y,a)\,dy+b
+\end{equation}
+şeklindedir. Fikir, ADD'lerdeki değişkenlere ayırma yönteminin aynısıdır:
+her iki taraf aynı sabite eşitlenir.
+
+\begin{ornek}[Ayrılabilir denklem][orn:ayrilabilir]
+$p^2y(1+x^2)=qx^2$ denkleminin bir tam integralini bulunuz.
+
+\cozum Denklemi
+\[
+  \frac{p^2(1+x^2)}{x^2}=\frac qy
+\]
+biçiminde yazarsak sol taraf yalnızca $x$ ve $p$'yi, sağ taraf yalnızca $y$ ve
+$q$'yu içerir. Her iki tarafı $a^2$'ye eşitleyelim:
+\[
+  p=\frac{ax}{\sqrt{1+x^2}},\qquad q=a^2y .
+\]
+\eqref{eq:ayrilabilircozum} formülüyle tam integral
+\[
+  z=a\sqrt{1+x^2}+\frac{a^2y^2}{2}+b
+\]
+olarak bulunur. \cozumbitti
+\end{ornek}
+
+\subsection{Clairaut denklemi}
+\label{sec:clairaut}
+
+Bir denklem
+\begin{equation}\label{eq:clairaut}
+  z=px+qy+f(p,q)
+\end{equation}
+biçiminde yazılabiliyorsa bu denkleme \terim{Clairaut denklemi} denir. Bu,
+adi diferansiyel denklemlerden bildiğimiz $y=xy'+f(y')$ Clairaut denkleminin
+iki değişkenli karşılığıdır.
+$F=px+qy+f(p,q)-z$ için $F_x=p$, $F_y=q$, $F_z=-1$ olduğundan
+\[
+  F_x+pF_z=0,\qquad F_y+qF_z=0
+\]
+bulunur. Yani Charpit denklemlerinde $dp=0$ ve $dq=0$ olur: $p=a$, $q=b$.
+Bunlar \eqref{eq:clairaut}'de yerine konursa tam integral
+\begin{equation}\label{eq:clairautcozum}
+  z=ax+by+f(a,b)
+\end{equation}
+olarak doğrudan yazılır. Kural çok basittir: \emph{$p$ yerine $a$, $q$ yerine
+$b$ yazın}. Bu tam integral bir düzlem ailesidir ve çoğu zaman bir singüler
+integrali, yani bu düzlemlerin zarfını da vardır.
+
+\begin{ornek}[Clairaut denklemi][orn:clairaut]
+$p^2-q^2-z+xp+yq=0$ denkleminin bir tam integralini ve singüler integralini
+bulunuz.
+
+\cozum Denklem $z=xp+yq+p^2-q^2$ biçiminde yazılabildiğinden Clairaut
+tipindedir. Tam integral
+\[
+  z=ax+by+a^2-b^2
+\]
+olur. Bu düzlem ailesinin zarfı için $a$ ve $b$'ye göre türev alalım:
+\[
+  0=x+2a,\qquad 0=y-2b\quad\Longrightarrow\quad a=-\frac x2,\quad b=\frac y2 .
+\]
+Bu değerler tam integralde yerine konursa
+\[
+  z=-\frac{x^2}{2}+\frac{y^2}{2}+\frac{x^2}{4}-\frac{y^2}{4}
+  \quad\Longrightarrow\quad 4z=y^2-x^2
+\]
+bulunur. Bu bir hiperbolik paraboloittir (eyer yüzeyi). $p=-x/2$ ve $q=y/2$
+için denklemi sağladığı kolayca görülür; o hâlde singüler integraldir
+(Şekil~\ref{fig:eyer}). \cozumbitti
+\end{ornek}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=9cm,height=6.8cm,view={130}{28},
+    xmin=-2.2,xmax=2.2,ymin=-2.2,ymax=2.2,zmin=-1.4,zmax=1.4,
+    xtick=\empty,ytick=\empty,ztick=\empty]
+  \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.85,
+     domain=-2:2,y domain=-2:2,samples=25,samples y=25] {(y^2-x^2)/4};
+  \addplot3[surf,fill=ktdyesil!40,draw=ktdyesil!70,opacity=0.45,
+     domain=0.2:1.8,y domain=-0.8:0.8,samples=3,samples y=3]
+     {-0.5*(x-1)+0*y-0.25};
+  \addplot3[only marks,mark=*,mark size=1.6pt,ktdkirmizi] coordinates {(1,0,-0.25)};
+\end{axis}
+\end{tikzpicture}
+\caption[Clairaut denkleminin singüler integrali]{$z=xp+yq+p^2-q^2$
+denkleminin singüler integrali $4z=y^2-x^2$ (eyer yüzeyi) ve tam integralden
+bir düzlem ($a=-\tfrac12$, $b=0$). Düzlem yüzeye kırmızı noktada teğettir.}
+\label{fig:eyer}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Özel Tiplere Dönüştürülebilen Denklemler}
+\label{sec:donusum}
+
+Lineer olmayan denklemlerin çoğu yukarıdaki dört tipten birine doğrudan
+uymaz. Ancak bazıları uygun bir değişken değiştirmesiyle bu tiplere indirgenir.
+Kullanacağımız temel araç zincir kuralıdır. Yeni değişkenlerin türevlerini
+\[
+  p_1=\pd{z}{x_1},\qquad q_1=\pd{z}{y_1}
+\]
+ile gösterelim.
+
+\paragraph{I. $F(x^mp,\ y^nq)=0$ tipi.} $m\neq1$ için $x_1=x^{1-m}$
+dönüşümü yapılırsa
+\[
+  p=\pd{z}{x_1}\,\frac{dx_1}{dx}=(1-m)\,x^{-m}\,p_1
+  \quad\Longrightarrow\quad x^mp=(1-m)\,p_1
+\]
+olur. $m=1$ ise $x_1=\ln x$ alınır ve $xp=p_1$ bulunur. $y$ için de
+benzer şekilde $n\neq1$ ise $y_1=y^{1-n}$, $n=1$ ise $y_1=\ln y$ alınır.
+Her durumda denklem $F_1(p_1,q_1)=0$ biçimine, yani yalnızca $p_1$ ve $q_1$
+içeren tipe dönüşür.
+
+\paragraph{II. $F(z^kp,\ z^kq)=0$ tipi.} $k\neq-1$ için $z_1=z^{k+1}$
+alınırsa
+\[
+  \pd{z_1}{x}=(k+1)\,z^kp,\qquad \pd{z_1}{y}=(k+1)\,z^kq
+\]
+olur ve denklem yeni bilinmeyen $z_1$ için yine $F_1(p_1,q_1)=0$ tipine
+dönüşür. $k=-1$ ise $z_1=\ln z$ alınır; bu durumda $\partial z_1/\partial x=p/z$
+olur. Logaritma içeren dönüşümlerde ilgili değişkenlerin pozitif olduğu bir
+bölgede çalışılır.
+
+\paragraph{III. $F(x^mz^kp,\ y^nz^kq)=0$ tipi.} I ve II'deki dönüşümler
+art arda uygulanır; sonuç yine $F_1(p_1,q_1)=0$ tipidir.
+
+\paragraph{IV. $F(z,\ x^mp,\ y^nq)=0$ tipi.} Yalnızca I'deki dönüşümler
+uygulanır; denklem $F_1(z,p_1,q_1)=0$, yani bağımsız değişkenleri içermeyen
+tipe dönüşür.
+
+\paragraph{V. $f(x,\ z^kp)=g(y,\ z^kq)$ tipi.} II'deki dönüşümle
+$f_1(x,p_1)=g_1(y,q_1)$ biçimine, yani değişkenlerine ayrılabilir tipe
+dönüşür. Bu beş tip Tablo~\ref{tab:donusumler}'de özetlenmiştir.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Özel tiplere dönüştürülebilen denklemler}
+\label{tab:donusumler}
+\begin{tabular}{@{}l l l@{}}
+  \toprule
+  Denklem & Dönüşüm & Vardığı tip \\
+  \midrule
+  $F(x^mp,\,y^nq)=0$ & $x_1=x^{1-m}$ ya da $\ln x$; $y_1$ benzer & $F_1(p_1,q_1)=0$ \\
+  $F(z^kp,\,z^kq)=0$ & $z_1=z^{k+1}$ ya da $\ln z$ & $F_1(p_1,q_1)=0$ \\
+  $F(x^mz^kp,\,y^nz^kq)=0$ & I ve II birlikte & $F_1(p_1,q_1)=0$ \\
+  $F(z,\,x^mp,\,y^nq)=0$ & yalnız I & $F_1(z,p_1,q_1)=0$ \\
+  $f(x,\,z^kp)=g(y,\,z^kq)$ & yalnız II & $f_1(x,p_1)=g_1(y,q_1)$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{ornek}[Dönüşümle çözüm][orn:donusum1]
+$x,y,z>0$ bölgesinde $2x^4p^2-yzq-3z^2=0$ denkleminin bir tam integralini
+bulunuz.
+
+\cozum Charpit denklemlerini doğrudan kurmak mümkündür, ancak bunlardan bir
+ilk integral bulmak oldukça zordur. Bunun yerine denklemi $z^2$'ye bölelim:
+\[
+  2\Big(\frac{x^2p}{z}\Big)^2-\frac{yq}{z}-3=0 .
+\]
+Bu, Tablo~\ref{tab:donusumler}'deki III. tipin $m=2$, $n=1$, $k=-1$ hâlidir.
+Dönüşümler
+\[
+  x_1=x^{-1},\qquad y_1=\ln y,\qquad z_1=\ln z
+\]
+olur. Zincir kuralıyla
+\[
+  p_1=\pd{z_1}{x_1}=\frac{p/z}{-x^{-2}}=-\frac{x^2p}{z},\qquad
+  q_1=\pd{z_1}{y_1}=\frac{q/z}{1/y}=\frac{yq}{z}
+\]
+bulunur. Denklem $2p_1^2-q_1-3=0$ biçimini alır. Bu yalnızca $p_1$ ve $q_1$
+içerdiğinden $p_1=a$ ve $q_1=2a^2-3$ alınır:
+\[
+  z_1=a\,x_1+(2a^2-3)\,y_1+b .
+\]
+Eski değişkenlere dönüp $x$ ile çarparsak tam integral
+\[
+  x\ln z=a+(2a^2-3)\,x\ln y+bx
+\]
+olarak elde edilir. \cozumbitti
+\end{ornek}
+
+\begin{ornek}[Ayrılabilir tipe dönüşüm][orn:donusum2]
+$2(y^3+y^2)\big[(1+x^4)p+xq+xz^3\big]+xz^3(3y^2+2y)=0$ denkleminin bir tam
+integralini bulunuz.
+
+\cozum Denklemi $z^3$'e bölersek $z^{-3}p$ ve $z^{-3}q$ birlikte ortaya
+çıkar. Bu, V. tipin $k=-3$ hâlidir; $z_1=z^{-2}$ alalım. Zincir kuralıyla
+\[
+  p_1=-2z^{-3}p,\qquad q_1=-2z^{-3}q
+\]
+olur. Denklem $z^3$'e bölünüp bunlar yerine konursa
+\[
+  (y^3+y^2)\big[(1+x^4)p_1+xq_1-2x\big]=x\,(3y^2+2y)
+\]
+bulunur. Her iki yanı $x(y^3+y^2)$'ye bölüp düzenlersek
+\[
+  \frac{(1+x^4)p_1-2x}{x}=\frac{3y^2+2y}{y^3+y^2}-q_1
+\]
+elde edilir. Sol taraf yalnızca $x,p_1$'i, sağ taraf yalnızca $y,q_1$'i
+içerir. Her ikisini $a$'ya eşitleyelim:
+\[
+  p_1=\frac{(a+2)\,x}{1+x^4},\qquad q_1=\frac{3y^2+2y}{y^3+y^2}-a .
+\]
+$dz_1=p_1\,dx+q_1\,dy$ integrallenirse
+\[
+  z_1=\frac{a+2}{2}\arctan x^2+\ln(y^3+y^2)-ay+b
+\]
+bulunur. $z_1=z^{-2}$ olduğundan tam integral
+\[
+  z=\Big[\frac{a+2}{2}\arctan x^2+\ln(y^3+y^2)-ay+b\Big]^{-1/2}
+\]
+şeklindedir. \cozumbitti
+\end{ornek}
+
+Hangi dönüşümün uygulanacağını görmenin pratik bir yolu vardır: $p$'nin
+yanında hangi $x$ kuvveti, $q$'nun yanında hangi $y$ kuvveti ve her ikisinin
+yanında hangi $z$ kuvveti bulunduğuna bakılır. Gerekirse denklem önce uygun
+bir ifadeyle bölünür ya da çarpılır; yukarıdaki iki örnekte $z^2$ ve $z^3$ ile
+bölmek bu kuvvetleri ortaya çıkarmıştı. Kuvvetler belirlendikten sonra
+Tablo~\ref{tab:donusumler}'deki ilgili satır seçilir. Dönüşümden sonra elde
+edilen tam integralde eski değişkenlere dönmeyi unutmamak gerekir.
+
+% ---------------------------------------------------------------------
+\section{Cauchy Problemi}
+\label{sec:cauchy3}
+
+Bölüm~\ref{bol:birinci}'de yarı lineer denklemler için sorduğumuz soruyu
+şimdi \eqref{eq:genelF} için soruyoruz. Parametrik denklemleri
+\begin{equation}\label{eq:gamma3}
+  \Gamma:\quad x=x(t),\qquad y=y(t),\qquad z=z(t)
+\end{equation}
+olan bir eğri verilsin. \eqref{eq:genelF}'i sağlayan ve $\Gamma$'dan geçen
+bir integral yüzeyi arıyoruz. Lineer olmayan durumda bu yüzeyin varlığını ve
+tekliğini incelemek zordur; burada tam integrale dayanan pratik bir yöntem
+veriyoruz.
+
+\paragraph{Fikir.} Aranan yüzey üç türden biri olabilir: tam integralin bir
+üyesi, singüler integral ya da bir genel integral. İlk ikisi özel durumlardır
+ve $\Gamma$ genellikle bunların üzerinde yatmaz. Bu yüzden yüzeyi bir genel
+integral, yani tam integralin bir parametreli bir alt ailesinin zarfı olarak
+ararız. Zarf $\Gamma$'dan geçiyorsa, $\Gamma$'nın her noktasında alt aileden
+bir yüzey vardır ki bu yüzey o noktada hem $\Gamma$'ya değer hem de
+$\Gamma$'ya teğettir. Bunu formüllere dökelim. $\Gamma$ noktaları tam
+integralde yerine konunca
+\begin{equation}\label{eq:cauchy3a}
+  f\big(x(t),y(t),z(t),a,b\big)=0
+\end{equation}
+olur. Teğetlik ise bu denklemin $t$'ye göre çift katlı köke sahip olması,
+yani
+\begin{equation}\label{eq:cauchy3b}
+  \frac{d}{dt}\,f\big(x(t),y(t),z(t),a,b\big)=0
+\end{equation}
+denkleminin de sağlanması demektir.
+
+\begin{yontem}[Lineer olmayan denklemde Cauchy problemi]
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item Denklemin bir tam integrali $f(x,y,z,a,b)=0$ bulunur.
+  \item $\Gamma$'nın parametrik denklemleri yerine konarak
+        \eqref{eq:cauchy3a} yazılır.
+  \item \eqref{eq:cauchy3a} ile \eqref{eq:cauchy3b} arasından $t$ yok
+        edilir; $\psi(a,b)=0$ bağıntısı bulunur. Bu bağıntıdan $b=\phi(a)$
+        çözülür.
+  \item $f\big(x,y,z,a,\phi(a)\big)=0$ alt ailesinin zarfı, yani
+        \eqref{eq:genelintegral}, aranan çözümdür.
+\end{enumerate}
+\end{yontem}
+
+Polinom denklemlerde 3. adım çoğu zaman bir diskriminantın sıfıra eşitlenmesi
+demektir: \eqref{eq:cauchy3a} $t$'ye göre ikinci dereceden bir denklem ise
+çift katlı kök için diskriminantı sıfır olmalıdır. 4. adımda da benzer bir
+durum ortaya çıkabilir.
+
+\begin{ornek}[Bir eğriden geçen integral yüzeyi][orn:cauchy3]
+$(p^2+q^2)\,x=pz$ denkleminin $x=0$, $z^2=4y$ eğrisinden geçen integral
+yüzeyini bulunuz.
+
+\cozum Charpit yöntemiyle denklemin bir tam integralinin
+\begin{equation}\label{eq:cauchy3tam}
+  z^2=a^2x^2+(ay+b)^2
+\end{equation}
+olduğu gösterilebilir (Alıştırma~\ref{alis:cauchytam}). Doğrudan kontrol
+için türev alınırsa $zp=a^2x$ ve $zq=a(ay+b)$ bulunur. Buradan
+\[
+  z^2(p^2+q^2)=a^4x^2+a^2(ay+b)^2=a^2z^2
+\]
+yani $p^2+q^2=a^2$ olur. O hâlde $(p^2+q^2)\,x=a^2x=pz$ sağlanır.
+
+Verilen eğriyi $x=0$, $y=t^2$, $z=2t$ biçiminde parametreleyelim. Tam
+integralde yerine koyarsak
+\[
+  4t^2=(at^2+b)^2\quad\Longrightarrow\quad a^2t^4+(2ab-4)\,t^2+b^2=0
+\]
+bulunur. Bu, $t^2$'ye göre ikinci dereceden bir denklemdir. Teğetlik için
+çift katlı kök gerekir; diskriminant sıfır olmalıdır:
+\[
+  (2ab-4)^2-4a^2b^2=0\quad\Longrightarrow\quad 16-16ab=0
+  \quad\Longrightarrow\quad ab=1 .
+\]
+Böylece $b=1/a$ ve alt aile
+\[
+  z^2=a^2x^2+\Big(ay+\frac1a\Big)^2,\quad\text{yani}\quad
+  a^4(x^2+y^2)+a^2(2y-z^2)+1=0
+\]
+olur. Bu, $a^2$'ye göre ikinci dereceden bir denklemdir. Zarfı $a$'ya göre
+türev alarak bulmak yerine yine diskriminantı sıfıra eşitleyebiliriz
+(zarf, iki komşu yüzeyin çakıştığı yerdir). Sonuç olarak aranan çözüm
+\[
+  (2y-z^2)^2=4(x^2+y^2)
+\]
+yüzeyidir. Kontrol: $x=0$ ve $z^2=4y$ için sol taraf $(2y-4y)^2=4y^2$, sağ
+taraf da $4y^2$ olur. \cozumbitti
+\end{ornek}
+
+Bu örnekte yüzeyin $z>0$ kısmını $z^2=2y+2\sqrt{x^2+y^2}$ biçiminde açık
+olarak da yazabiliriz. $x=0$ ve $y>0$ için bu ifade $z^2=4y$ verir; yani
+yüzey $\Gamma$'yı gerçekten içerir (Şekil~\ref{fig:cauchy3}).
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ktd3d,width=9cm,height=6.8cm,view={125}{22},
+    xmin=-2,xmax=2,ymin=-1.2,ymax=2.2,zmin=0,zmax=3.2,
+    xtick=\empty,ytick=\empty,ztick=\empty]
+  \addplot3[surf,shader=interp,colormap name=ktd,opacity=0.8,
+     domain=-1.8:1.8,y domain=-1:2,samples=31,samples y=31]
+     {sqrt(2*y+2*sqrt(x^2+y^2))};
+  \addplot3[ktdkirmizi,line width=1.8pt,samples=40,domain=0:1.414,samples y=1]
+     ({0},{x^2},{2*x});
+  \node[ktdkirmizi,font=\small] at (axis cs:0,2.1,3.15) {$\Gamma$};
+\end{axis}
+\end{tikzpicture}
+\caption[Lineer olmayan denklemde Cauchy problemi]{$(p^2+q^2)x=pz$
+denkleminin $\Gamma$: $x=0$, $z^2=4y$ eğrisinden (kırmızı) geçen integral
+yüzeyi $(2y-z^2)^2=4(x^2+y^2)$; yüzeyin $z>0$ kısmı gösterilmiştir.}
+\label{fig:cauchy3}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Bölüm Özeti}
+
+\begin{ozet}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+  \item İki keyfi sabit içeren çözüm ailesi \textbf{tam integral}dir. Bir
+        parametreli alt ailelerinin zarfları \textbf{genel integral}leri,
+        ailenin kendi zarfı ise \textbf{singüler integral}i verir.
+  \item $\jak{F,G}{p,q}\neq0$ iken $F=0$ ve $G=0$ denklemleri ancak ve ancak
+        (bu denklemler gereğince) $[F,G]=0$ ise \textbf{bağdaşabilir}dir.
+  \item \textbf{Charpit yöntemi}, $F=0$ ile bağdaşabilir ve bir keyfi sabit
+        içeren ikinci bir denklemi, Charpit denklemlerinin bir ilk
+        integrali olarak bulur.
+  \item Özel tiplerde ilk integral hemen görülür. Uygun bir dönüşümle başka
+        denklemler de bu tiplere indirgenebilir.
+  \item \textbf{Cauchy probleminde} tam integralden, $\Gamma$'ya teğet olma
+        koşuluyla bir alt aile seçilir ve bunun zarfı alınır.
+\end{itemize}
+\end{ozet}
+
+Bu bölümde gördüğümüz özel tipleri ve her biri için seçilen ilk integrali
+Tablo~\ref{tab:ozeltipler}'de bir arada veriyoruz. Bir denklemle karşılaşıldığında önce
+bu tiplerden birine uyup uymadığına, sonra dönüşümle bir tipe indirgenip
+indirgenemeyeceğine bakmak; ancak bunlar işe yaramazsa Charpit denklemlerini
+doğrudan çözmeye çalışmak iyi bir stratejidir.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Özel tipler ve tam integralleri}
+\label{tab:ozeltipler}
+\begin{tabular}{@{}l l l@{}}
+  \toprule
+  Tip & Seçilen ilk integral & Tam integral \\
+  \midrule
+  $F(p,q)=0$ & $p=a$,\ $q=Q(a)$ & $z=ax+Q(a)\,y+b$ \\[3pt]
+  $F(z,p,q)=0$ & $p=aq$ & $\displaystyle\int\frac{dz}{Q(z,a)}=ax+y+b$ \\[8pt]
+  $f(x,p)=g(y,q)$ & $f=g=a$ & $z=\int p\,dx+\int q\,dy+b$ \\[3pt]
+  $z=px+qy+f(p,q)$ & $p=a$,\ $q=b$ & $z=ax+by+f(a,b)$ \\
+  \bottomrule
+\end{tabular}
+\end{table}
+
+% ---------------------------------------------------------------------
+\section{Alıştırmalar}
+\label{sec:alistirma3}
+
+\noindent Zorluk düzeyleri: \zorlukaciklama. Cevaplar kitabın sonundadır.
+
+\subsection*{Tam, genel ve singüler integraller}
+
+\begin{alistirma}{1}
+$z=ax+by+a^2+b^2$ ailesinin hangi denklemin tam integrali olduğunu bulunuz.
+Bu denklemin singüler integralini elde ediniz.
+\cevap{$a=p$, $b=q$ olduğundan denklem $z=px+qy+p^2+q^2$ (Clairaut).
+Singüler integral: $x+2a=0$, $y+2b=0$ ile $z=-(x^2+y^2)/4$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$z=ax+by+ab$ ailesinin $z=px+qy+pq$ denkleminin tam integrali olduğunu
+gösteriniz ve singüler integralini bulunuz.
+\cevap{$p=a$, $q=b$ yerine konunca denklem sağlanır. $x+b=0$, $y+a=0$
+koşullarından singüler integral $z=-xy$ bulunur.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$p^2+q^2=1$ denkleminin \eqref{eq:eikonaltam} tam integralinden
+$b=\alpha$ seçerek bir genel integral bulunuz. Denklemin singüler integrali
+var mıdır?
+\cevap{$z=x\cos\alpha+y\sin\alpha+\alpha$ ve $0=-x\sin\alpha+y\cos\alpha+1$
+arasından $\alpha$ yok edilerek bulunan yüzey. Bu, $(\sin\alpha,-\cos\alpha,\alpha)$
+helisinin teğet doğrularının ördüğü yüzeydir. $f_b=1\neq0$ olduğundan singüler integral yoktur.}
+\end{alistirma}
+
+\subsection*{Bağdaşabilir sistemler}
+
+\begin{alistirma}{2}
+$xp-yq=x$ ve $x^2p+q=xz$ denklemlerinin bağdaşabilir olduğunu gösteriniz ve
+ortak çözümlerini bulunuz.
+\cevap{$p=\dfrac{1+yz}{1+xy}$, $q=\dfrac{x(z-x)}{1+xy}$ olup
+\eqref{eq:integrallenebilme} sağlanır. $z=x+w$ yazılınca $dw/w=d(xy)/(1+xy)$
+olur; ortak çözüm $z=x+c\,(1+xy)$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$p=yz$ ve $q=xz$ denklemlerinin bağdaşabilir olduğunu gösteriniz ve ortak
+çözümlerini bulunuz.
+\cevap{$\varphi=yz$, $\psi=xz$ için \eqref{eq:integrallenebilme}'in iki
+yanı da $z+xyz$'dir. $dz/z=y\,dx+x\,dy$ olduğundan $z=c\,e^{xy}$.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$F=p-\varphi(x,y,z)$ ve $G=q-\psi(x,y,z)$ için $[F,G]=0$ koşulunun
+\eqref{eq:integrallenebilme} integrallenebilme koşuluna dönüştüğünü
+gösteriniz.
+\cevap{$F_p=1$, $F_q=0$, $G_p=0$, $G_q=1$ olduğundan Jacobi
+determinantları $\psi_x$, $\psi_z$, $-\varphi_y$, $-\varphi_z$ olur ve
+$[F,G]=\psi_x+p\,\psi_z-\varphi_y-q\,\varphi_z$ bulunur. $p=\varphi$,
+$q=\psi$ yazılınca \eqref{eq:integrallenebilme} elde edilir.}
+\end{alistirma}
+
+\subsection*{Charpit yöntemi}
+
+\begin{alistirma}{2}
+$px+qy=pq$ denkleminin bir tam integralini Charpit yöntemiyle bulunuz.
+\cevap{Charpit denklemlerinden $dp/p=dq/q$, yani $p=aq$. Denklemden
+$q=(ax+y)/a$, $p=ax+y$ olup $z=\dfrac{(ax+y)^2}{2a}+b$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$z^2=pqxy$ denkleminin bir tam integralini bulunuz.
+\cevap{Örneğin $z=b\,x^{a}y^{1/a}$. (Charpit ile ya da $x_1=\ln x$,
+$y_1=\ln y$, $z_1=\ln z$ dönüşümüyle $p_1q_1=1$ elde edilir.)}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$(p^2+q^2)\,x=pz$ denkleminin \eqref{eq:cauchy3tam} tam integralini Charpit
+yöntemiyle elde ediniz.\label{alis:cauchytam}
+\cevap{$dp/(-q^2)=dq/(pq)$ oranlarından $p\,dp+q\,dq=0$, yani
+$p^2+q^2=a^2$ bulunur. Bu, denklemde yerine konunca $zp=a^2x$ verir;
+$q$ ise $p^2+q^2=a^2$ eşitliğinden çekilir. $z\,dz=zp\,dx+zq\,dy$ ifadesi düzenlenip
+integrallenirse $\sqrt{z^2-a^2x^2}=ay+b$, yani $z^2=a^2x^2+(ay+b)^2$
+bulunur.}
+\end{alistirma}
+
+\subsection*{Özel tipler}
+
+\begin{alistirma}{1}
+$pq=1$ denkleminin bir tam integralini bulunuz. Singüler integrali var mıdır?
+\cevap{$z=ax+\dfrac ya+b$. $b$'ye göre türev $1=0$ verdiğinden singüler
+integral yoktur.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$p+q=pq$ denkleminin bir tam integralini bulunuz.
+\cevap{$p=a$, $q=\dfrac{a}{a-1}$ olup $z=ax+\dfrac{a}{a-1}\,y+b$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$p^2+q^2=z$ denkleminin bir tam integralini bulunuz.
+\cevap{$p=aq$ ile $q=\sqrt{z/(1+a^2)}$ olur; $4(1+a^2)\,z=(ax+y+b)^2$.}
+\end{alistirma}
+
+\begin{alistirma}{1}
+$p^2+q^2=x+y$ denkleminin bir tam integralini bulunuz.
+\cevap{$p^2-x=y-q^2=a$ ile
+$z=\tfrac23(x+a)^{3/2}+\tfrac23(y-a)^{3/2}+b$.}
+\end{alistirma}
+
+\begin{alistirma}{2}
+$z=px+qy+\sqrt{1+p^2+q^2}$ denkleminin tam ve singüler integrallerini
+bulunuz. Singüler integral hangi yüzeydir?
+\cevap{$p$ yerine $a$, $q$ yerine $b$ yazılarak tam integral
+$z=ax+by+\sqrt{1+a^2+b^2}$ bulunur. Zarf koşullarından singüler integral olarak $z=\sqrt{1-x^2-y^2}$, yani
+$x^2+y^2+z^2=1$ birim küresinin üst ($z>0$) yarısı elde edilir.}
+\end{alistirma}
+
+\begin{alistirma}{3}
+$x^2p^2+y^2q^2=z^2$ denklemini uygun bir dönüşümle çözünüz.
+\cevap{III. tipin $m=n=1$, $k=-1$ hâli: $x_1=\ln x$, $y_1=\ln y$, $z_1=\ln z$ ile
+$p_1^2+q_1^2=1$ olur. Tam integral $z=c\,x^{a}y^{\sqrt{1-a^2}}$.}
+\end{alistirma}
+
+\subsection*{Cauchy problemi}
+
+\begin{alistirma}{3}
+$z=px+qy+pq$ denkleminin $x=0$, $z=y^2$ eğrisinden geçen integral yüzeyini
+bulunuz.
+\cevap{Tam integral $z=ax+by+ab$. $x=0$, $y=t$, $z=t^2$ için
+$t^2-bt-ab=0$; çift kök koşulu $b(b+4a)=0$. $b=0$ dalı $z=ax$ ailesini
+verir; bu ailenin zarfı $x=z=0$ doğrusudur, $\Gamma$'dan geçen bir yüzey
+değildir. Bu yüzden $b=-4a$ alınır. Zarf $z=(x-4y)^2/16$.}
+\end{alistirma}
+
+% ---------------------------------------------------------------------
+\begin{kaynaklar}
+\videokaynak{``Nonlinear PDE of order one: General method of solution:
+  Charpit's method. Lect.~11''}
+  {https://www.youtube.com/watch?v=sIjtDrRJvnY}
+  {Charpit denklemlerinin kurulması ve çözümlü örnekler (İngilizce).}
+\videokaynak{``Solving a Fully Nonlinear First Order PDE''}
+  {https://www.youtube.com/watch?v=fDfryViAY8s}
+  {Lineer olmayan bir denklemin adım adım çözümü (İngilizce).}
+\videokaynak{``Clairaut's Form of Partial Differential Equation''}
+  {https://www.youtube.com/watch?v=a5wOyV414Gs}
+  {Clairaut denklemi, tam ve singüler integral (İngilizce).}
+\webkaynak{Ankara Üniversitesi Açık Ders --- ``Nonlinear Partial
+  Differential Equations of the First Order''}
+  {https://acikders.ankara.edu.tr/mod/resource/view.php?id=158107}
+  {Tam, genel ve singüler integraller; $z^2(1+p^2+q^2)=1$ örneği.}
+\webkaynak{Ankara Üniversitesi Açık Ders --- ``Charpit Method''}
+  {https://acikders.ankara.edu.tr/mod/resource/view.php?id=158474}
+  {Bağdaşabilirlik koşulu, Charpit denklemleri ve iki çözümlü örnek.}
+\webkaynak{K.~R.~Hiremath (IIT Jodhpur) --- ``Charpit's method'' ve
+  ``Clairaut equations''}
+  {https://home.iitj.ac.in/~k.r.hiremath/teaching/Lecture-notes-PDEs/node10.html}
+  {Charpit yöntemi ve özel tipler; Clairaut için node14 sayfasına bakınız.}
+\end{kaynaklar}

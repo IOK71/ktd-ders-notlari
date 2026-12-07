@@ -1,0 +1,56 @@
+% =====================================================================
+%  uyg-ek.sty — "Çözümlü Alıştırmalar" kitabına özgü ek ortamlar
+%  ktd-stil.sty'den SONRA yüklenir. Ana kitabın görünümünü aynen kullanır.
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{uyg-ek}[2026/12/07 KTD cozumlu alistirmalar eki]
+
+% --- Ders notlarına (ana kitaba) atıf -------------------------------
+% Ana kitabın etiketleri ana-etiketler.aux dosyasından "A-" önekiyle okunur.
+% \dn{teo:lagrange}  -> ana kitaptaki numara (bağlantısız)
+% \dneq{eq:lin1}     -> (1.3) biçiminde denklem numarası
+\RequirePackage{xr}
+\RequirePackage{tikz-3dplot}
+\externaldocument[A-]{ana-etiketler}
+\newcommand{\dn}[1]{\ref*{A-#1}}
+\newcommand{\dneq}[1]{\textup{(\ref*{A-#1})}}
+\newcommand{\dnsayfa}[1]{\pageref*{A-#1}}
+
+% --- Alıştırma (soru) kutusu ------------------------------------------
+% \begin{soru}{2} ... \end{soru}
+% Numara ana kitaptaki alıştırma numarasıyla aynıdır (bölüm içinde sırayla artar).
+\definecolor{ktdyildiz}{HTML}{F5C27A}
+\newtcolorbox{sorukutu}[1]{enhanced,breakable,sharp corners=south,arc=2mm,
+  boxrule=0.6pt,colback=ktdacikmavi,colframe=ktdmavi,
+  left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,
+  fonttitle=\sffamily\bfseries,before skip=16pt,after skip=4pt,
+  title={Alıştırma~\thealistirma\hfill{\color{ktdyildiz}%
+    \ifcase#1\or\ding{72}\or\ding{72}\ding{72}\or\ding{72}\ding{72}\ding{72}\fi}}}
+\NewDocumentEnvironment{soru}{m}
+  {\par\needspace{12\baselineskip}\refstepcounter{alistirma}\begin{sorukutu}{#1}}
+  {\end{sorukutu}}
+
+% --- Çözüm adımları ---------------------------------------------------
+% \adim{Karakteristik denklem}  -> "1. adım: Karakteristik denklem."
+\newcounter{adim}
+\AddToHook{env/sorukutu/begin}{\setcounter{adim}{0}}
+\newcommand{\adim}[1]{\par\smallskip\stepcounter{adim}\noindent
+  {\sffamily\bfseries\color{ktdmavi}\arabic{adim}.\,adım\ifx\relax#1\relax\else: #1\fi.}\ }
+% Sağlama paragrafı
+\newcommand{\saglama}{\par\smallskip\noindent{\sffamily\bfseries\color{ktdyesil}Sağlama.}\ }
+
+% --- Sonuç kutusu (her çözümün sonunda) -------------------------------
+\newtcolorbox{sonuc}[1][Sonuç]{enhanced,unbreakable,sharp corners=south,arc=2mm,
+  boxrule=0.6pt,colback=ktdacikyesil,colframe=ktdyesil,
+  left=2.5mm,right=2.5mm,top=1mm,bottom=1mm,
+  fonttitle=\sffamily\bfseries\small,before skip=8pt,after skip=10pt,
+  before upper={\raggedright},title={#1}}
+
+% --- Bölüm içi kısım başlıkları (numarasız; içindekilere ve sayfa başlığına) ---
+\newcommand{\kisim}[1]{\par\needspace{18\baselineskip}\section*{#1}\addcontentsline{toc}{section}{#1}\markright{#1}}
+
+% Bölüm girişindeki "kullanılan sonuçlar" kutusu
+\newtcolorbox{kullanilan}{ktdserit=ktdturuncu,
+  title={\ding{46}~Bu bölümün çözümlerinde başvurulan sonuçlar}}
+
+\endinput

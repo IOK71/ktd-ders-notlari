@@ -1,0 +1,20 @@
+% =====================================================================
+%  KISMİ TÜREVLİ DENKLEMLER — Çözümlü Alıştırmalar, I. Dönem (Bölüm 1–4)
+%  Tek başına derlenebilen SADE dosya: kapak, önsöz ve içindekiler yoktur;
+%  yalnızca bölüm metni basılır.
+%  Derlemek için:  latexmk ktd-cozumler-donem1.tex
+%  Ders notlarına yapılan atıfların numaraları ana-etiketler.aux dosyasından okunur.
+% =====================================================================
+\documentclass[11pt,twoside,openright]{book}
+\usepackage{ktd-stil}
+\usepackage{uyg-ek}
+
+\begin{document}
+\mainmatter
+\setcounter{chapter}{0}
+\include{bolumler/cozum01}   % Temel Kavramlar ve KTD'lerin Oluşumu
+\include{bolumler/cozum02}   % Birinci Basamaktan Lineer ve Yarı Lineer Denklemler
+\include{bolumler/cozum03}   % Birinci Basamaktan Lineer Olmayan Denklemler
+\include{bolumler/cozum04}   % Yüksek Basamaktan Lineer Denklemler
+
+\end{document}

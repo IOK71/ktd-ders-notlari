@@ -1,0 +1,4 @@
+$pdf_mode = 4;          # lualatex
+$lualatex = 'lualatex -interaction=nonstopmode -halt-on-error -file-line-error %O %S';
+$makeindex = 'upmendex -s ktd-dizin.ist %O -o %D %S';
+@default_files = ('ktd.tex');   # yalnız 'latexmk' yazılınca tüm kitap derlenir
